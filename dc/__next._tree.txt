@@ -1,8 +1,8 @@
 :HL["/_next/static/chunks/00hauf48k97ge.css","style"]
-:HL["/_next/static/chunks/02rz6wl_m0--2.css","style"]
+:HL["/_next/static/chunks/2ax3o-bgrt5t3.css","style"]
 :HL["/_next/static/chunks/0r-_40xg9gbbo.css","style"]
 :HL["/_next/static/media/051742360c26797e-s.p.1bkzbscqrt8rl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/6a5386fd6038edbe-s.p.3_z45zcoc-xoz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/ab57efd000576a30-s.p.3fofz6dws3mg0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/b8d1f0a88dfecec3-s.p.1e3bxj0ebt1gg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"kanal","param":{"type":"d","key":"dc","siblings":["brain","changelog","claude-code","codex","copilot-cli","de","docs","gemini-cli","guardrails","hermes","impressum","kimi-code","me","merch","mistral-vibe","opencode","orchestrator","privacy","terms","usage","vintage","widerruf"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"KGEfjoo7bAje_DKfLR12Y"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"kanal","param":{"type":"d","key":"dc","siblings":["brain","changelog","claude-code","codex","copilot-cli","de","docs","gemini-cli","guardrails","hermes","impressum","kimi-code","me","merch","mistral-vibe","opencode","orchestrator","privacy","terms","usage","vintage","widerruf"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"wWCyuchR2fCPZFwjgBlSi"}
