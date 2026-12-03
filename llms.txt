@@ -1,0 +1,61 @@
+# OpenCognit
+
+> OpenCognit is an agent development environment (ADE): a desktop app for Linux, Windows and macOS (beta, Apple Silicon) that runs AI coding CLIs — Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode, Mistral Vibe, Kimi Code and Hermes — side by side in their real terminals, with guardrails that check every shell command before it runs. It runs locally, has no account and no telemetry, and uses the CLI subscriptions you already have.
+
+Key facts:
+
+- **What it is:** A workspace for directing, running and reviewing several coding agents in parallel — terminal grid and focus view, threads with approvals, an orchestrator that delegates to sub-sessions, a task board, a code editor with Git, a built-in browser preview and a graph view of the project.
+- **Not a model provider:** OpenCognit does not resell tokens or proxy model access. Each agent uses the plan you already have with that CLI.
+- **Guardrails:** Every CLI gets a hook that sends each shell command and file change to OpenCognit before it runs. Rules can block, ask for approval or warn; commits are scanned for secrets; look-alike package names are caught before install. If the check is unreachable, the command is blocked (fail closed).
+- **Your configuration stays untouched:** Hooks and instructions live in OpenCognit's own mirror folders; ~/.claude, ~/.codex and the others are not modified.
+- **Privacy:** Everything runs locally. The only network calls are the update check and a price list for the usage page. No account, no telemetry.
+- **Pricing:** Free version without time limit (up to 4 agents at the same time, 2 projects, all CLIs, guardrails and orchestrator). Pro is a one-time purchase (no subscription) with unlimited agents and projects and 12 months of updates; the license key is checked offline.
+- **License:** Proprietary — not open source.
+- **Website:** https://opencognit.com · Manual: https://opencognit.com/docs/en · Full manual as text: https://opencognit.com/llms-full.txt
+
+## Pages
+
+- [What is an agent development environment (ADE)?](https://opencognit.com/agent-development-environment/)
+- [Brain](https://opencognit.com/brain/)
+- [Claude Code](https://opencognit.com/claude-code/)
+- [Codex](https://opencognit.com/codex/)
+- [Copilot CLI](https://opencognit.com/copilot-cli/)
+- [Gemini CLI](https://opencognit.com/gemini-cli/)
+- [Guardrails](https://opencognit.com/guardrails/)
+- [Hermes](https://opencognit.com/hermes/)
+- [Kimi Code](https://opencognit.com/kimi-code/)
+- [Mistral Vibe](https://opencognit.com/mistral-vibe/)
+- [Opencode](https://opencognit.com/opencode/)
+- [Orchestrator](https://opencognit.com/orchestrator/)
+- [Usage](https://opencognit.com/usage/)
+- [Changelog](https://opencognit.com/changelog/)
+
+## Manual
+
+- [Introduction](https://opencognit.com/docs/en/): OpenCognit is the desktop control center for your coding agents — several projects, several CLIs, one window.
+- [Getting started](https://opencognit.com/docs/en/getting-started): Install OpenCognit, set up your CLIs and open your first project.
+
+## Using OpenCognit
+
+- [Workspaces & grid](https://opencognit.com/docs/en/workspaces): Several projects and CLIs side by side — without window chaos.
+- [Workflow](https://opencognit.com/docs/en/workflow): Give a task, review the result, accept it — with the task bar, review card, inbox and status bar.
+- [Threads & approvals](https://opencognit.com/docs/en/threads): Conversations with agents where every step is visible and risky actions wait for you.
+- [Conductor](https://opencognit.com/docs/en/orchestrator): An agent that starts other agents and hands them tasks.
+- [Harness](https://opencognit.com/docs/en/harness): What your agents know, what they work with and what they may do — the same for Claude Code, Codex, Gemini CLI, Kimi and Hermes.
+- [Graph](https://opencognit.com/docs/en/kosmos): Five views of your project — knowledge, planning, tasks live, result and the code itself. Each answers one question.
+- [Editor, search & Git](https://opencognit.com/docs/en/editor-git): Edit files — next to the terminals or on their own, with before/after —, search the project, review changes and commit.
+- [Tasks & routines](https://opencognit.com/docs/en/tasks): Task board with dependencies and recurring routines.
+- [Dictation](https://opencognit.com/docs/en/dictation): Speak your tasks instead of typing — hold Ctrl+Space, speak, release. Recognition runs locally on your computer.
+- [Remote control from your phone](https://opencognit.com/docs/en/remote): Follow and drive sessions on the go and approve commands — through your own tailnet.
+- [Local models](https://opencognit.com/docs/en/local-models): Codex with Ollama on your own computer — and workspaces where cloud CLIs are blocked.
+- [Usage](https://opencognit.com/docs/en/usage): Tokens of every CLI, API value, subscription savings — and the export for billing.
+
+## Reference
+
+- [CLIs & accounts](https://opencognit.com/docs/en/clis): Which coding CLIs OpenCognit supports and how multiple accounts work.
+- [MCP servers](https://opencognit.com/docs/en/mcp): Which tool servers your CLIs have and which are connected right now — without typing /mcp.
+- [Keyboard shortcuts](https://opencognit.com/docs/en/shortcuts): All shortcuts at a glance. In the app press F1 at any time.
+- [Settings](https://opencognit.com/docs/en/settings): What you can configure in OpenCognit.
+- [License & updates](https://opencognit.com/docs/en/license): Free tier, Pro license, updates and renewal.
+- [Guardrails & agent protection](https://opencognit.com/docs/en/guardrails): How OpenCognit blocks dangerous commands or holds them for approval — for your input and for what agents run on their own.
+- [Privacy & security](https://opencognit.com/docs/en/security): What stays on your machine, what goes where, and how agents are limited.
