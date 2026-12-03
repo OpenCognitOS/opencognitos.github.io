@@ -1,0 +1,1577 @@
+# OpenCognit
+
+> OpenCognit is an agent development environment (ADE): a desktop app for Linux, Windows and macOS (beta, Apple Silicon) that runs AI coding CLIs — Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode, Mistral Vibe, Kimi Code and Hermes — side by side in their real terminals, with guardrails that check every shell command before it runs. It runs locally, has no account and no telemetry, and uses the CLI subscriptions you already have.
+
+Key facts:
+
+- **What it is:** A workspace for directing, running and reviewing several coding agents in parallel — terminal grid and focus view, threads with approvals, an orchestrator that delegates to sub-sessions, a task board, a code editor with Git, a built-in browser preview and a graph view of the project.
+- **Not a model provider:** OpenCognit does not resell tokens or proxy model access. Each agent uses the plan you already have with that CLI.
+- **Guardrails:** Every CLI gets a hook that sends each shell command and file change to OpenCognit before it runs. Rules can block, ask for approval or warn; commits are scanned for secrets; look-alike package names are caught before install. If the check is unreachable, the command is blocked (fail closed).
+- **Your configuration stays untouched:** Hooks and instructions live in OpenCognit's own mirror folders; ~/.claude, ~/.codex and the others are not modified.
+- **Privacy:** Everything runs locally. The only network calls are the update check and a price list for the usage page. No account, no telemetry.
+- **Pricing:** Free version without time limit (up to 4 agents at the same time, 2 projects, all CLIs, guardrails and orchestrator). Pro is a one-time purchase (no subscription) with unlimited agents and projects and 12 months of updates; the license key is checked offline.
+- **License:** Proprietary — not open source.
+- **Website:** https://opencognit.com · Manual: https://opencognit.com/docs/en · Full manual as text: https://opencognit.com/llms-full.txt
+
+---
+
+# Introduction
+
+Source: https://opencognit.com/docs/en/
+
+> OpenCognit is the desktop control center for your coding agents — several projects, several CLIs, one window.
+
+OpenCognit brings Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Mistral Vibe, Kimi Code and Hermes into **one** desktop app. Instead of
+ten terminal windows you see every agent of every project in one grid, approve their actions with a
+click, read their changes in the built-in editor and watch live in the **Graph** (Neurons, Atlas, Layers) who is working on what.
+
+- [Getting started](https://opencognit.com/docs/en/getting-started): Install, set up your CLIs, first project.
+- [Workspaces & grid](https://opencognit.com/docs/en/workspaces): Several projects and CLIs side by side.
+- [Threads & approvals](https://opencognit.com/docs/en/threads): Conversations with visible steps and approval cards.
+- [Graph](https://opencognit.com/docs/en/kosmos): Neurons, Atlas and Layers: see live who works on what.
+
+## What OpenCognit is
+
+- **A control center for your CLIs.** OpenCognit starts the official coding CLIs with your existing
+  login. No API keys, no per-call fees.
+- **A replacement for editor windows.** Editor, terminal, project search, Git and review are built in.
+- **Local.** The app runs on your machine, with no account and no telemetry.
+
+## What OpenCognit is not
+
+- **Not an AI model.** The intelligence comes from your CLIs and their subscriptions.
+- **Not a cloud service.** Your code only goes to the provider of the CLI you are using — exactly as
+  if you ran it yourself in a terminal.
+- **Not an autopilot.** Risky actions in threads wait for your approval.
+
+## Platforms
+
+Linux (AppImage and .deb), Windows (installer) and macOS on Apple Silicon (beta, installed with a Terminal command).
+
+---
+
+# Getting started
+
+Source: https://opencognit.com/docs/en/getting-started
+
+> Install OpenCognit, set up your CLIs and open your first project.
+
+## What you need
+
+- **Linux or Windows**
+- **At least one coding CLI** with its own access, e.g. Claude Code (Claude subscription) or Kimi Code.
+  Others: OpenAI Codex, Gemini CLI, Hermes Agent (with a model provider such as OpenRouter).
+- **git**, if you want to use the Git features
+
+OpenCognit does not ship any CLI. It detects installed CLIs automatically; each CLI keeps updating
+itself (e.g. `hermes update`).
+
+### Install
+
+Download the installer from the website: on Linux the **AppImage** (make it executable and run it)
+or the **.deb** package, on Windows the **setup installer**.
+
+### Setup assistant
+
+On first launch an assistant guides you through four steps: language and theme, coding agents,
+privacy, first project. For agents it shows which CLIs were found, starts the login if needed and
+gives the official install command for missing CLIs.
+
+### Open your first project
+
+Click **+** next to the grid, pick a project folder and a CLI — the agent starts right in that
+folder. The folder is added as a **workspace** in the sidebar.
+
+### Enter your license (optional)
+
+Without a license the free tier runs (4 agents at the same time, 2 workspaces). After purchase,
+paste the key from the email under **Settings → License**. See [License & updates](https://opencognit.com/docs/en/license).
+
+Linux: many agents at once watch many files. If your system reports that too many files are being
+watched, the setup assistant shows the matching `sysctl` command to raise
+`fs.inotify.max_user_instances`.
+
+## Ask OpenCognit
+
+Type a question into the command palette (**Ctrl+K**, on the Mac **⌘K**) — e.g. "How do I set up a routine?".
+The matching sections of this manual appear at the top; a click opens the spot. Every agent and the
+orchestrator look things up here too when you ask them about OpenCognit (`"$OPENCOGNIT_CLI" docs`).
+The **ⓘ** next to every page title leads straight to the matching chapter.
+
+---
+
+# Workspaces & grid
+
+Source: https://opencognit.com/docs/en/workspaces
+
+> Several projects and CLIs side by side — without window chaos.
+
+## Workspaces
+
+A **workspace** is a project folder with its agents. The sidebar lists all workspaces with their
+sessions; the number shows how many are running. Workspaces can be collapsed, renamed and told
+apart by color.
+
+## Starting agents
+
+- **+ next to the grid / “Add terminals”:** opens the one-page session start — pick a **preset**
+  (e.g. “Pair programming”), an **agent** card (CLIs that are not set up are greyed out), **how many**,
+  and see **“Will launch”** below (single seats and accounts can be changed), plus own worktree and
+  focus view. A new folder becomes a workspace.
+- **Task bar (Ctrl+Shift+A):** one sentence is enough, see [Workflow](https://opencognit.com/docs/en/workflow).
+- **+ on a workspace:** new session in that project — as a **terminal** (the CLI as usual) or as a
+  **thread** (conversation with approvals, see [Threads](https://opencognit.com/docs/en/threads)).
+- **Set up several …:** several agents at once, also with different accounts.
+
+## Handing over to another CLI
+
+When a CLI's quota is used up or another one should take over: the **Hand over** button (share
+icon) at the top right of the session, pick the CLI, optionally add a wish (“Only fix the failing tests”). The new CLI starts **in
+the same folder** (also in the same worktree) and gets a handover with:
+
+- the **task** — from the board or the latest instructions to the old session,
+- the **git state** — branch and changed files with line counts,
+- the old session's **latest output** (cleaned up, secrets redacted),
+- the request to read `git diff` first and not to redo anything.
+
+The old session stays open; a linked board task moves along. Handover always goes to **another CLI**,
+never to another account of the same one. Threads have a handover as well (see [Threads](https://opencognit.com/docs/en/threads)).
+
+## Grid and focus
+
+The **grid** shows every session as a tile you can type into directly. The **All projects** view
+puts the sessions of every workspace side by side. Double-click a session to open it in **focus**.
+
+Each tile shows its state: **working**, **waiting for you** (question or approval) or **exited**.
+When an agent waits, you can get a notification.
+
+## Terminal panel
+
+**Ctrl+J** opens a normal terminal at the bottom, in the folder of the current workspace — like in
+VS Code, independent of the agents. Several shells as tabs; drag the top edge to resize.
+
+- **Ports** — every local server a terminal starts (e.g. `npm run dev` → `localhost:3000`), with a
+  green dot while it runs: **Open in browser**, **Copy**, **Stop**.
+- **Problems** — failing tests and crashed agents of the project, with **Let it fix**.
+- Top right: new shell, **split** (two shells side by side), **kill**, **maximize**.
+
+When the conductor starts a dev server, it lands here — the grid stays reserved for agents.
+
+## Status
+
+Besides **working**, **waiting for you** and **exited**:
+
+- **not responding** — you typed something but the screen hasn't changed for 10 seconds. Usually
+  the CLI is stuck; close and restart it, the history is kept.
+- **provider overloaded** — the CLI reports e.g. “429 · overloaded” or “529 overloaded_error”. That's
+  on the provider, not you: wait a moment and send the message again.
+
+## Side panel
+
+On the right are orchestrator, changes, agents, browser and editor. **Drag the tabs** to reorder
+them; the order is remembered.
+
+**Agent browser:** Claude Code, Codex, Kimi Code and Gemini CLI can drive the built-in preview
+themselves — open a page, read it, click, fill in fields, take a screenshot, switch to phone view,
+read console errors. That way they check their work instead of launching their own browser. Above
+the preview you see which agent is driving it. Local pages only (`localhost`).
+
+## After a restart
+
+Sessions continue after restarting the app: each CLI resumes its last conversation. Old threads can
+be **archived**; they leave the sidebar, the history stays.
+
+---
+
+# Workflow
+
+Source: https://opencognit.com/docs/en/workflow
+
+> Give a task, review the result, accept it — with the task bar, review card, inbox and status bar.
+
+OpenCognit is built for **leading agents** instead of typing yourself: you give a task, an agent
+works, you review the result and decide. Four building blocks make that easy — grid, side panel and
+terminals stay as they are.
+
+## Task bar
+
+In the toolbar (**Ctrl+Shift+A**) you write one sentence, e.g. “make the pricing page look great on
+mobile”. OpenCognit suggests a fitting agent and tells you why (e.g. “good at interfaces and
+design”); one click picks another.
+
+- **Start (Enter)** — the agent works in its **own worktree** (own branch); a snapshot is taken first.
+- **As variants** — the same task to two agents, to compare.
+
+The suggestion follows simple rules (keywords in the task, who is free) — no AI, no tokens.
+
+## Review card
+
+When an agent finishes a round with changes, a **review card** appears top right: which files
+changed, whether tests pass, how long the round took. Below it:
+
+- **Accept** — for an agent in its own worktree: copy the changes into the project (no commit,
+  snapshot first).
+- **Refine …** — send a wish to the same agent.
+- **Discard** — all files return to the state before the round (the current state is saved first,
+  see time travel).
+- **View changes** — opens the diff.
+
+Several cards stack; use the arrows to page through them. With the orchestrator chat open, the cards
+show up there — with every file, +/− lines and before/after (see [Conductor](https://opencognit.com/docs/en/orchestrator)).
+
+## Quick look
+
+In the **grid**, a click on an agent in the sidebar opens it large **over the grid**: read, reply,
+approve — the grid stays where it is. **“Waiting for you”** in the top bar and the **bell** open
+Quick look too.
+
+- **Esc** (outside the terminal) or a click beside the window closes it. Inside the terminal, Esc
+  belongs to the CLI.
+- A **double-click** on the agent or the icon at the top right of Quick look takes you to focus view.
+
+## Inbox
+
+In the **status bar**, the **inbox** collects everything waiting for you — across all agents of the
+project: approvals, questions, failing tests, finished rounds and reached limits. **J / K** selects,
+**Enter** handles the entry (e.g. grant an approval, “let it fix”).
+
+## Status bar
+
+The bar at the bottom always shows: branch with ahead/behind, how many agents are working, the
+inbox, limits, test status, CLI quota and the license. Every entry takes you where you handle it.
+
+So agents don’t ask about every little thing, threads only ask for **risky** actions — see
+[Threads & approvals](https://opencognit.com/docs/en/threads).
+
+---
+
+# Threads & approvals
+
+Source: https://opencognit.com/docs/en/threads
+
+> Conversations with agents where every step is visible and risky actions wait for you.
+
+A **thread** is an agent as a conversation instead of a terminal. You see answers, every tool step
+(reading or changing a file, running a command) and the agent's questions as cards.
+
+## Supported engines
+
+| Engine | Connection | Model choice |
+|---|---|---|
+| Claude Code | stream-json | model and thinking effort |
+| Kimi Code | ACP | model and thinking effort |
+| Hermes | ACP | every model of your provider (e.g. via OpenRouter) |
+
+## Approvals
+
+By default threads only ask for **risky** actions: [guardrail rules](https://opencognit.com/docs/en/guardrails) (push,
+delete, deploy …), files **outside** the project folder, and questions from the agent. Editing
+project files and harmless commands run without asking. Then an **approval card** appears:
+**Allow**, **Always allow** or **Deny** (with a reason). Multiple-choice questions are answered right
+in the card.
+
+Prefer confirming every action? Turn off **Settings → Security → “Threads: only ask for risky
+actions”**.
+
+On top of that, [guardrails](https://opencognit.com/docs/en/guardrails) check input against your rules.
+
+## Working in a thread
+
+- **Attachments:** paste screenshots with **Ctrl+V** or drag files in. Images show as previews (click
+  = full size); agents that understand images get them directly.
+- **Copy and forward:** under every message you can copy the text or send it to another agent with
+  **Send to agent**. Long text (e.g. pasted code) arrives there as a file instead of a wall of text.
+- **Prompt library:** **Ctrl+R** opens saved and earlier prompts.
+- **Usage:** tokens, cost equivalent and context usage per thread.
+- **Handoff:** hand a thread to another engine — the new agent gets a summary of the conversation.
+- **Custom instructions** apply to all threads, see [Settings](https://opencognit.com/docs/en/settings).
+
+---
+
+# Conductor
+
+Source: https://opencognit.com/docs/en/orchestrator
+
+> An agent that starts other agents and hands them tasks.
+
+The **conductor** (orchestrator) is a chat in the side panel. Describe what you want — it starts
+suitable agents, hands out tasks, reads their progress and passes work between them.
+
+## Who can conduct
+
+Claude Code, Kimi Code or Hermes. The choice applies to new chats; existing ones keep their CLI.
+
+## What the conductor can do
+
+- **List sessions** and read an agent's screen
+- **Use free agents first** and **send them tasks** — it only starts new ones when none is free, the
+  work must run in parallel, or you ask for it
+- **Run commands** (e.g. `npm run dev`, in the terminal panel at the bottom) and **open pages in the
+  preview**
+- **Hand off** work between agents
+- Read and maintain the **task board**
+
+It can put **Claude Code, Codex, Gemini CLI, Kimi and Hermes** to work — mixing them is encouraged:
+one builds, an agent from another vendor reviews.
+
+You confirm large start requests (many agents at once) beforehand. How many agents may run in total
+is set under **Settings → System**.
+
+## Tasks, reports and file areas
+
+Every task from the conductor gets a **number** (e.g. `t-3f9a`) and moves through fixed stages:
+*queued → delivered → working → checking → reported*. So the conductor always knows where each agent stands
+instead of interpreting screens.
+
+- **Agents report back themselves.** Each task ends with instructions on how to report. The agent
+  sends its report with one command: *done*, *blocked* or *question*, plus a summary and the changed
+  files. Agents in chat mode report with their last answer. If an agent doesn't report, the task
+  counts as *finished without a report* and the conductor checks for itself.
+- **File areas.** When several agents work in the same project, the conductor gives each its own
+  files or folders. OpenCognit blocks changes outside them for that agent, and two open tasks can't
+  share files. So even twelve agents don't get in each other's way.
+- **Mandatory check.** When an agent reports *done* and the project has tests, OpenCognit runs them
+  itself (stage *checking*). If they fail, the output goes back to the same agent automatically, up
+  to twice. The conductor is only woken with the result. If other assigned agents still work in the
+  same folder, a failure is not sent back automatically, because it may be theirs. The mandatory
+  check follows the setting for automatic tests.
+- **Test guard.** If an agent changed or deleted existing test files since it got the task, the
+  mandatory check names them with the result. A green result only counts once the conductor has
+  looked at the change to the tests, so no agent can quietly turn red into green by weakening a test.
+  New test files don't count. Under **Settings → Security → Test guard** you choose *Report*
+  (default), *Strict* or *Off*. With *Strict*, changed tests count as a failure and go back to the
+  agent — unless the conductor explicitly allows them in the task (`send_task` with `tests: true`).
+  After an app restart, tasks delivered before it have nothing to compare against.
+- **Merge queue.** When several agents worked in their own worktree, the conductor merges them one
+  after another: checkpoint, apply the changes, run the project's tests. If the tests fail
+  afterwards, that one worktree is rolled back and the others continue. You confirm once for the
+  whole batch; nothing is committed.
+- **Your machine stays usable.** Test runs started by OpenCognit share the machine's slots (one run
+  per four logical cores). The rest wait their turn.
+- **Woken with the results.** When agents finish, OpenCognit wakes the conductor with their reports.
+  With many agents this happens in batches: whoever is done gets the next task right away instead of
+  waiting for the slowest.
+- **Keeps going at the limit.** When an agent working on a task reaches its usage limit, the task
+  doesn't count as finished. OpenCognit hands it over with the same number, file area and current
+  state: first to another account of the same CLI, otherwise to another signed-in CLI. Accounts that
+  are at their limit themselves are skipped. The chat shows who took over, and the conductor sees it
+  in the report. If no replacement is free, the agent waits and continues by itself once the limit
+  resets. You can turn this off under **Settings → System → Hand tasks over at the limit**.
+- **Survives restarts.** If you restart OpenCognit, open tasks aren't lost. Waiting ones get
+  delivered, and every agent continues exactly its own conversation.
+
+## Cards in the chat
+
+When an agent is done, a **card** appears in the chat: who, how long, whether the tests are green,
+and every changed file with **+/− lines**. Per file **Before/after** (opens the comparison in the
+editor, see [Editor](https://opencognit.com/docs/en/editor-git)) and **Open**; a small preview shows the first change.
+Below it you decide: **Accept**, **Refine …** or **Discard**. While an agent is still working,
+its card grows live, file by file. With the chat open, the card replaces the review card above the
+terminals.
+
+## Live bar and "Needs you"
+
+The **live bar** sits at the top of the chat: one segment per task — gold while working, green when
+done, orange when it needs you, red on errors — plus "5/8 done · 1 needs you · 2 working". Expand it to
+see every agent; a click jumps there.
+
+Above the input, **Needs you** collects everything waiting for you:
+
+- Guardrail **approvals** — *Allow once*, *Allow for session*, *Deny*
+- **Questions** and **blocked** reports — with buttons for yes/no questions, otherwise with an answer
+  field; the answer goes straight to the agent
+- **Stalls** — a CLI got input but has shown nothing new for minutes
+
+## Images in the chat
+
+When the orchestrator or an agent names an image path — absolute or relative to the project like
+`out/after.png` — the chat shows a preview; a click enlarges it. Two images in one message can be
+compared with **Compare**: **side by side**, with a **slider** or as a **crossfade** (keys 1–3). The
+card's **Before/after** compares images the same way — the state before the round with now. Only images
+from project folders, attachments and the temp folder are read.
+
+## Models
+
+Choose model and thinking depth at the bottom of the chat. For Kimi, new models (e.g. **K3.1 Pro**)
+show up as soon as Kimi has reported them — OpenCognit remembers them itself, your Kimi config stays
+untouched.
+
+## Passing on code and text
+
+When you paste long code into the chat, OpenCognit also saves it as a file — so the conductor can
+pass it to an agent. Every message can be copied or sent straight to an agent with **Send to agent**.
+
+## Chat or CLI
+
+With the **Chat | CLI** switch, a Claude conductor runs as a real terminal in the side panel — not
+additionally in the grid.
+
+---
+
+# Harness
+
+Source: https://opencognit.com/docs/en/harness
+
+> What your agents know, what they work with and what they may do — the same for Claude Code, Codex, Gemini CLI, Kimi and Hermes.
+
+Every coding CLI ships its own "harness": its own instructions file, its own tools, its own approvals.
+Run five of them on one project and you get five rulebooks. OpenCognit puts one harness on top — the
+same rules, the same checks and the same knowledge for every agent.
+
+The **Harness** shield in the left bar opens the overview. Above the quota a line shows whether there is
+something to do in the active project (● with the number of notes).
+
+## Two layers
+
+- **Project layer: `AGENTS.md`** in the project folder. Codex, Kimi and Hermes read it directly, Claude
+  through a single `@AGENTS.md` line in `CLAUDE.md`, Gemini automatically in OpenCognit sessions. It
+  belongs to the project and also works without OpenCognit (colleagues, CI).
+- **OpenCognit briefing** (technically `OPENCOGNIT.md`): generated for every session at startup and
+  **never written into the project**. It makes sure every agent knows it is not working alone, what is
+  blocked and how to report back. It contains the session name, folder and branch, how the agent reports back, what the
+  guardrails block, the test command and your **custom instructions** (Settings → Custom instructions).
+  The ⓘ in every session header shows exactly what that agent got.
+
+Agents can ask at any time who else is working on what:
+
+```bash
+"$OPENCOGNIT_CLI" team
+```
+
+## The page
+
+- **Overview** — the view **"What flows into every agent"**: five sources on the left (briefing,
+  `AGENTS.md`, memory, tools, rules), the **harness grade** in the middle (A to D, the ring shows points out of
+  100), your agents on the right. Gold means it arrives in full, orange too much or a gap, faint off or empty.
+  Click a source to open its details, an agent to see its briefing. Below that is how the grade comes about
+  (`100 − 35 AGENTS.md 5× too large − 10 2 dead references = 55`) and the notes — each with a **"What to do"**
+  sentence and a matching action. **Check again** sits right under the grade.
+- **Instructions** — at the top **"What your agent reads at startup"**: the briefing and `AGENTS.md` with
+  their share of tokens. Below that what each CLI reads and whether it is consistent, findings for
+  `AGENTS.md`, the memory — and on the right the briefing word for word for every CLI.
+- **MCP** — the [MCP servers](https://opencognit.com/docs/en/mcp) of all CLIs, including OpenCognit's own.
+- **Skills** — the installed skills per CLI.
+- **Rules** — guardrails, checking agent commands, package guard, secret scan, test gate and "local models
+  only" at a glance, with a jump to edit them.
+
+## What is checked
+
+- `AGENTS.md` is missing
+- `CLAUDE.md`, `GEMINI.md`, `.kimi-code/AGENTS.md` or `.hermes.md` contain **their own rules** the other
+  agents don't see
+- `CLAUDE.md` doesn't point to `AGENTS.md`
+- `AGENTS.md` is very large (from ~12,000 characters it costs noticeable tokens in every session)
+- **stale references**: mentioned files or folders that no longer exist and `npm run …` commands missing
+  from `package.json`
+- MCP servers set up for only some of the CLIs
+
+## Memory hygiene
+
+Decisions that the orchestrator or you record are stored with a date in `AGENTS.md` under **Decisions** —
+every agent reads them. But what was decided yesterday can be wrong today, and agents often follow old notes
+more faithfully than the current code. That's why the **Instructions** tab checks the memory too:
+
+- **Possibly outdated** — the decision names a file that changed in Git after its date (with the number of
+  changes and the latest date)
+- **Possible contradiction** — two decisions are about the same thing and one negates it
+- **No date** — there's no way to tell whether it still holds
+
+For each entry: **Still valid** sets today's date, **Replace …** swaps the line for a new one, **Delete**
+removes it. A replaced decision disappears from `AGENTS.md` completely so it no longer guides any agent; it
+only stays in the app's local log. The orchestrator can replace an old decision itself instead of writing a
+second one next to it. And every agent learns through the briefing: if code, tests or docs contradict
+a decision, it points that out instead of following the old note. Memory hygiene is free.
+
+## Grade and notices
+
+| Grade | Points | |
+|---|---|---|
+| **A** | 90–100 | excellent |
+| **B** | 75–89 | good |
+| **C** | 55–74 | could be better |
+| **D** | 0–54 | slows your agents down |
+
+Deductions: no `AGENTS.md` −40, `AGENTS.md` too large −25/−35, rules not consistent −20, guardrails off −20,
+no test command −10, dead references, gaps and outdated decisions −5 each. Only CLIs installed on your machine
+count. Mark a project without tests (content, for example) under **Rules → Test gate → Not needed**, and an
+intended MCP gap under **Tools → Not needed**.
+
+The active project's grade shows as a colored letter in the sidebar. If a project's grade drops, OpenCognit
+tells you once with **View** — it checks at startup, after every agent round and when you come back to the
+window.
+
+## Improve with an agent
+
+If `AGENTS.md` is too large or names files and commands that don't exist, **Improve with an agent** is
+ready. You pick an agent (Claude Code, Kimi or Hermes) and see the full task first: trim to under 8,000
+characters, move details to `docs/` and link them, fix dead references, keep decisions verbatim, invent
+nothing. The agent runs as a [thread](https://opencognit.com/docs/en/threads) — you see and allow every file change first; the
+task shows up on the board and the result as a Git diff. It runs on your own subscription.
+
+A good `AGENTS.md` only contains what an agent cannot find out from the code: test, build and lint
+commands, conventions you cannot see in the code, pitfalls, limits ("never push to `main`") and dated
+decisions. Folder trees, environment variables and deployment guides belong in `docs/`.
+
+## Merging
+
+**Merge …** first shows per file what will happen: the own rules move into `AGENTS.md` as a section,
+`CLAUDE.md` and `GEMINI.md` then only point to it (`@AGENTS.md`), the files of Kimi and Hermes go away —
+both read `AGENTS.md` anyway. Nothing is written until you confirm; afterwards you see the change as a
+normal git diff.
+
+## Free and Pro
+
+The page, all findings, the grade, the briefing including its per-CLI preview, memory hygiene, "Improve
+with an agent" and [autonomous mode](https://opencognit.com/docs/en/guardrails#autonomous-mode) are free. Merging, creating
+`AGENTS.md` and copying MCP servers are part of **Pro**.
+
+---
+
+# Graph
+
+Source: https://opencognit.com/docs/en/kosmos
+
+> Five views of your project — knowledge, planning, tasks live, result and the code itself. Each answers one question.
+
+The **Graph** shows your project and what the agents do in it. At the top you pick one of **five views**.
+Each answers one question and lets you act right away:
+
+| View | Question | What you do there |
+|---|---|---|
+| **Neurons** | What do my agents know about the project? | Fill gaps, record decisions |
+| **Atlas** | Who owns what, where does it get risky? | Plan tasks for an area |
+| **Tasks** | What is happening right now, where do I need to look? | Answer, approve, rewind |
+| **Layers** | What is done — and can I trust it? | Adopt, follow up, get a review |
+| **Code** | What depends on what — and what does a change affect? | Find the spot, open it in the editor |
+
+All views share the same areas (the largest folders of the project) in the same colors. Rings, Links and
+Timeline have been folded into these four as of 0.7.0. The **control room** in Neurons gives the overview
+of all four.
+
+## Neurons
+
+The start view shows your project as a neural web, arranged like a brain map:
+
+- Related areas (imports, shared changes) sit next to each other, each in its own color.
+- One trunk per subfolder, every tip a file; large folders are spread over several trunks, and subfolder
+  names appear as you fly closer.
+- Connections only exist where there are real relations.
+- When an agent works, impulses run along the branches and the core fires. Its name tag shows what it is
+  on; a click opens its chat.
+- **Scroll** zooms toward the mouse, **drag** looks around, a click on a neuron flies there, **Esc**
+  returns to the overview. Zoom out and you see the **universe**: every other workspace as its own neuron
+  around it — where agents work there, their branches flash.
+- Two agents in the same area or on the same file are reported as a conflict.
+- A short **live ticker** lists the latest accesses (“Claude Code #2 edits Hero.tsx”).
+
+### Control room
+
+**Space** shows just the web, the **control room** puts panels around it — the overview of everything:
+
+- **Needs you** at the top: approvals (straight *Allow once* or *Deny*), questions, stuck CLIs, limits.
+- On the left **folders** with real line counts and the **agents** with activity, file and **task status**
+  ("task t-4f2a · working / running tests / done / needs you").
+- On the right the **overview** of the four views — a click jumps there: **Tasks** (how many work,
+  stalls), **Result** (how much is verified, what is red), **Planning** (overlaps, areas without tests)
+  and **Knowledge** (gaps).
+- Below: figures, hot spot, quota forecast, log, raster and heat map.
+
+### Knowledge
+
+In Space, the **Knowledge** button at the top right opens a panel on the left with everything each agent learns
+about your project:
+
+- **Instructions** — AGENTS.md, CLAUDE.md and friends; a click opens them in the editor.
+- **Decisions** — what the orchestrator or you recorded ("prices always in cents"). Add new ones right
+  here; they go into AGENTS.md, which every agent reads.
+- **Gaps** — areas where agents worked in the last 7 days that no instruction or README describes. That
+  is where agents guess; "Describe" starts a line for you to fill in.
+- **Skills and memory** of the configured CLIs.
+
+The view slows down when it is not visible and simplifies distant neurons, so it stays smooth even with
+many agents.
+
+## Atlas — plan
+
+The **Atlas** shows the project as a brain map across the whole surface: every area is a **lobe** of
+cells, as large as its file count.
+
+- Where agents work, the lobe **glows**; every agent stands next to it with a **name tag**.
+- Two agents in the same area get a **red ring** — risk of conflict.
+- Areas whose code has **no tests** get a dotted outline. (Tests in their own folder such as `tests/`
+  count for the files they match.)
+- **Click an area** to open **Plan** on the right: who owns it (file scopes of open tasks), whether tasks
+  overlap and whether tests exist. Below, write a **new task for this area** — it goes to the
+  orchestrator, which assigns it with exactly that file scope. Overlaps get solved before the work
+  starts instead of being merged afterwards.
+- A click on an agent opens its chat, **Esc** shows everything again.
+
+## Tasks — live
+
+The **Tasks** view shows what every agent is doing right now, step by step, and in which folders:
+
+- Every agent has a **tile**: what it is doing, its last steps and a **border that fills up** as the task
+  progresses (estimated from its steps; done = closed and briefly bright).
+- The **areas** are on the left, **threads** in between: reads flow to the tile, edits flow back into the
+  folder, each with a small label (READ, EDIT). Fresh threads glow in the agent's color and cool down to
+  an ember over about 25 seconds — you see where work happened a moment ago.
+- **Stalls** ("last step 6 min ago"), **questions** and **approvals** stand out on the tile.
+- **Needs you** below the tiles: allow or deny guardrail holds, answer questions with Yes/No or your own
+  words — without switching to the terminal.
+- **Rewind**: drag the timeline at the bottom (or press play) and the view shows any moment of the
+  session, with markers for start, questions, approvals, test results and done. "Live" returns.
+- A click on a tile opens the agent's chat.
+
+Everything comes from your machine: sessions, event log, audit log and file accesses of the last 24 hours.
+The view only draws while something moves.
+
+Visible right away are threads, the orchestrator and **Claude Code, Codex and Gemini in the terminal**
+(via their check hook, see [Guardrails](https://opencognit.com/docs/en/guardrails)). Other CLIs in the terminal appear once
+their log is readable.
+
+## Layers — result
+
+**Layers** builds the project like a neural network: **agents** on the left, **areas** in the middle,
+the **result** on the right. Impulses run from left to right while work goes on.
+
+As soon as an agent has delivered something, the **Result** column appears on the right — per agent:
+
+- **Report** — what the agent reported, or "round done · 3 files"
+- **Tests** — green, red or running (including the app's mandatory check)
+- **Review** — a second opinion from an agent of **another vendor**: "Review by …" starts e.g. Codex for
+  what Claude built, in the same folder. The reviewer cannot change files and reports "looks good" or a
+  list of findings.
+- **Adopt**, **Follow up** (when red or with findings) and **Diff**
+
+A row only turns **gold** when the report is in, tests are not red and the review has no findings —
+what an agent merely claims does not count.
+
+The graph views draw at 30 frames per second, 8 in the background.
+
+## Code — connections in the source
+
+The **Code** tab shows the source itself as a graph: functions, classes, methods and files, connected by
+calls, imports, references and inheritance. It is built by
+[Graphify](https://github.com/Graphify-Labs/graphify) (open source, MIT/Apache-2.0) — **locally and without
+AI**: Graphify parses the code (tree-sitter), nothing leaves your machine, and nothing is created in the
+project. The graph lives in the app's data folder.
+
+**Setup:** The first time you open the tab it offers **Install Graphify**. OpenCognit puts it into its own
+environment in the app folder — with [uv](https://docs.astral.sh/uv/) (which brings its own Python if
+needed) or, without uv, with Python 3.11 or newer. It takes about a minute.
+
+**What you see:**
+
+- **Overview** — each bubble is a **group** of connected code, named after its most frequent file. Click
+  to expand it.
+- **Expanded group** — its most important parts in the middle (square = class/type, circle = function,
+  green = file), around it the groups it is most connected to. Dashed lines are **inferred** (not directly
+  in the code). The mouse wheel zooms, dragging pans.
+- **On the right for the selected part** — file and line, **If you change this** (what depends on it, per
+  file), what it contains, what it uses and what uses it. **Open in editor** (or double-click) jumps to the
+  line.
+- **Search** (key `/`) for a function, class or file.
+- **Notable** — the **hubs** (what the most depends on) and **import cycles** (files that import each other).
+- **Hide tests** hides test files.
+- **Agents** — when an agent works on a file, its parts get a dashed ring in the agent's color.
+
+**Staying current:** On opening, OpenCognit quietly rebuilds when the graph is older than a minute; when
+agents change files, at most every 90 seconds. Graphify only re-reads what changed — for a project with
+around 800 files that takes a few seconds. The arrow button rebuilds right away.
+
+**For the agents:** Claude Code, Codex, Gemini CLI and Kimi Code can query the graph themselves — through
+the `code_graph` tool in [OpenCognit's MCP server](https://opencognit.com/docs/en/mcp#opencognits-own-server), e.g. "what depends on
+this function?" before a change. That replaces searching and reading many files.
+
+## Chat beside the graph
+
+You don't have to leave the graph to tell an agent something. **Click an agent** and its real
+terminal (or thread) opens on the right; the speech-bubble button at the top right shows and hides
+the chat.
+
+- Tabs at the top for the **orchestrator** and every session of the workspace — click through them
+  without switching views.
+- Type or **dictate** (Ctrl+Space) as usual; next to it, the graph shows live which files the agent
+  touches.
+- Drag the left edge of the chat to resize it; the width is remembered.
+
+---
+
+# Editor, search & Git
+
+Source: https://opencognit.com/docs/en/editor-git
+
+> Edit files — next to the terminals or on their own, with before/after —, search the project, review changes and commit.
+
+## Editor
+
+The built-in editor (CodeMirror) with file tree and tabs. **Ctrl+S** saves. If an agent changes the
+file while it is open, the editor warns you instead of overwriting.
+
+You can also edit files right in the **side panel** (tab **Editor**): a dot marks unsaved changes,
+**Ctrl+S** or **Save** writes, **↻** reloads. Images are shown; very large files open externally.
+
+## Editor next to the terminals
+
+Top right you choose the view per workspace: **terminals only**, **terminals + editor** or
+**editor only** (with the file tree). Drag the divider to resize, double-click for half and half.
+Every workspace has **its own tabs** — switch projects and you see that project's files; come back
+and everything is as you left it. The terminals keep running.
+
+**Ctrl+P** opens **Open file**: a few letters are enough (“wcart” finds `WebCart.tsx`). Files from
+changes, search and the graph open next to the terminals instead of on a separate page.
+
+## The editor follows the agents
+
+When an agent edits a file, it opens as a tab — with the agent's logo (click it to jump to its
+terminal). The changed lines **light up briefly** and keep a marker in the margin; at the bottom it
+says “Kimi is editing …”.
+
+- The **Off · Focus · All** switch in the editor decides whose files open: none, only the focused
+  agent's, or everyone's. Open tabs always update.
+- The editor **never steals your focus**: if you're typing, the tab opens in the background.
+- **Your unsaved changes** are never overwritten — instead you get “Reload / Save my version”.
+- At most eight automatically opened tabs; older unchanged ones make room.
+
+This works with CLIs that report their file access (Claude Code, Kimi Code).
+
+## Before/after
+
+From a card in the orchestrator chat (see [Conductor](https://opencognit.com/docs/en/orchestrator)) you open a file as
+**before/after**: the state **before the task** against now, **side by side** or **stacked**,
+unchanged parts collapsed. **Keep** or **revert** each change on its own, jump between changes with
+**‹ ›**; at the bottom **Accept all** or **Revert all**.
+
+## Project search
+
+**Ctrl+Shift+F** searches every file — with match case, whole words and regular expressions.
+Clicking a hit opens the spot in the editor.
+
+## Changes & review
+
+The **Changes** view shows every changed file with its diff.
+
+- **Comment lines** and **send** the comments **to an agent** in one go (review loop).
+- **Select and commit** files, or **discard** them.
+
+## Git
+
+Switch or create branches, **pull** (fast-forward only), **push** after confirmation, ahead/behind
+the remote, the latest commits. Nothing happens without your click.
+
+## Pull requests and merge requests
+
+When an agent works in its own **worktree** and has committed, its tile shows **Create pull request** —
+title and target branch prefilled, optionally as a draft. A badge then shows the CI state (running,
+green, failed); if it fails, OpenCognit tells you.
+
+- **GitHub:** through the GitHub CLI `gh` (once `gh auth login`).
+- **GitLab:** through the GitLab CLI `glab` (once `glab auth login`, for your own servers with
+  `--hostname git.company.com`). The button then reads **Create merge request** and the badge shows the
+  **pipeline**. OpenCognit recognizes self-hosted GitLab servers by the `glab` login, by “gitlab” in
+  the server name, and supports nested groups (`company/team/project`).
+
+---
+
+# Tasks & routines
+
+Source: https://opencognit.com/docs/en/tasks
+
+> Task board with dependencies and recurring routines.
+
+The **task board** collects tasks per workspace in columns (open, in progress, done).
+
+- **Dependencies:** a task can wait for others; blocked tasks are marked.
+- **Hand to an agent:** one click starts an agent with the task.
+- **Routines:** tasks repeat daily, on weekdays or weekly at a set time — with the CLI of your
+  choice. Missed routines run after startup; **Run now** starts immediately.
+
+The [conductor](https://opencognit.com/docs/en/orchestrator) can read the board and create tasks.
+
+---
+
+# Dictation
+
+Source: https://opencognit.com/docs/en/dictation
+
+> Speak your tasks instead of typing — hold Ctrl+Space, speak, release. Recognition runs locally on your computer.
+
+With dictation you simply speak your tasks. The text lands where you are:
+
+- **in a CLI's terminal** (Claude Code, Codex, Kimi, Gemini, Hermes) — as if typed. **You press Enter yourself**, so you can check the text first.
+- **in a text field** — orchestrator chat, threads, task bar — at the cursor.
+
+## How it works
+
+1. Click into the terminal or field the text should go to.
+2. **Hold Ctrl+Space** and speak. The golden orb appears at the bottom — it pulses with your voice, with time and target below.
+3. **Release** — the text is recognised and inserted.
+
+**Esc** cancels. You can also use the **microphone button** next to the input fields: hold it, or click once and click again to insert.
+
+## First-time setup
+
+On your first dictation OpenCognit asks whether to download the speech model (**about 670 MB, once**).
+After that, recognition runs fully **offline** — no account, no upload, no cost.
+
+The model (NVIDIA Parakeet TDT 0.6B v3, CC-BY-4.0) understands English, German and 23 more
+European languages and detects the language by itself.
+
+## If nothing happens
+
+- **Ctrl+Space does nothing:** some Linux input methods (ibus, fcitx) use these keys to switch languages. Use the microphone button instead.
+- **"No access to the microphone":** check that a microphone is connected and not in use by another program.
+- **"Too short":** keep the keys pressed *while* you speak.
+
+---
+
+# Remote control from your phone
+
+Source: https://opencognit.com/docs/en/remote
+
+> Follow and drive sessions on the go and approve commands — through your own tailnet.
+
+With **remote control** you drive OpenCognit from your phone's browser: you see every running
+session, follow the output live, write to the agents and give approvals. The agents keep running on
+your computer — the phone is just the remote.
+
+## Requirement: Tailscale
+
+OpenCognit is never reachable on your Wi-Fi or the internet. The connection runs through
+[Tailscale](https://tailscale.com), a private network between your devices:
+
+1. Install Tailscale on your PC and on your phone and sign in with the same account.
+2. Done — both devices are now in your **tailnet**.
+
+Without Tailscale, remote control only listens on your own computer (for trying it out).
+
+## Turning it on and pairing
+
+1. Turn on **Settings → Notifications → Remote control from your phone**.
+2. Below it you see “Reachable in your tailnet at …” and a **QR code**.
+3. Scan the QR code with your phone camera — the page opens and the phone is paired.
+4. Tip: **add the page to your home screen**, then it opens like an app.
+
+If you set up Tailscale later, tap **Search again** in the settings.
+
+## On the phone
+
+At the bottom you switch between five areas:
+
+- **Home:** at the top, whether the phone is connected, and the gear for settings. Below, a notice
+  about open **approvals**, the **Task for the orchestrator** field and, under **Running now**, every
+  agent — whoever needs you is listed first. Further down the workspaces: tap a name to open the
+  workspace, **+** starts a **new session** (pick the CLI) — in “local only” workspaces just the local
+  Codex or the shell. At the very bottom you reach the **neurons**: each workspace a neuron, impulses
+  run where agents work.
+- **Orchestrator** (the OpenCognit mark): the conversation with the [orchestrator](https://opencognit.com/docs/en/orchestrator).
+  Pick the workspace at the top, write the task at the bottom.
+- **Agents:** every session with its state and context usage. Tap one to open it: the **terminal**
+  with the history so far and everything new live, bars for **context** and **quota**, approvals of
+  that session, the **input** at the bottom (like typing, with Enter at the end) and **extra keys** your
+  phone keyboard lacks: Esc, Tab, arrows, Enter, Ctrl+C. **…** at the top right interrupts the agent.
+- **Tasks:** the board per workspace — add tasks and start them as a thread (Claude, Kimi or Hermes),
+  below the routines and night tasks coming up next.
+- **Inbox:** **approvals** (deny/approve), agents' **questions** with a direct reply, and finished
+  agents. The number on the icon shows how much is waiting for you.
+
+### Settings on the phone
+
+The gear on **Home** opens this phone's settings:
+
+- **Connection:** which computer you are connected to. **Sign out – disconnect phone** invalidates the
+  pairing — like **New token** on the PC: every paired phone has to scan the QR code again.
+- **Language:** Automatic (like the phone), Deutsch or English.
+- **Appearance:** Automatic (like OpenCognit on your computer), Gold or Neutral.
+- **About:** this handbook and the version.
+
+Guardrails, security and accounts deliberately can't be changed on the phone — only on your computer.
+
+### Terminal at phone width
+
+When you open a session on the phone, OpenCognit resizes its terminal to the phone — the CLI redraws
+at phone width, so nothing needs sideways scrolling. Meanwhile the PC shows **“Open on phone”**. When
+you leave the session on the phone (or put it away), the PC gets its size back — at the latest after
+a minute without a sign of life.
+
+### Workspace on the phone
+
+Tap a workspace's name on **Home**. At the top you pick one of three tabs — like the side panel on the PC:
+
+- **Agents:** this workspace's sessions and **New session**.
+- **Changes:** every changed file (project and worktrees). Tap one to see the **diff**, wrapped and
+  colored. **Commit** with a message, or **Hand back to agent**: pick an agent, write what it should change.
+- **Orchestrator:** the conversation with this workspace's [orchestrator](https://opencognit.com/docs/en/orchestrator) —
+  follow along and give new tasks.
+
+When you decide an approval on the phone, the banner on the PC disappears too, and the
+[check log](https://opencognit.com/docs/en/guardrails) records that the decision came from the phone.
+
+Everything you type on the phone goes through the same [guardrails](https://opencognit.com/docs/en/guardrails) as on the PC.
+
+## Security
+
+- Listens only on your computer's **Tailscale address** (or locally only) — never on Wi-Fi or the internet.
+- The QR code contains a random **token** (256 bits). The phone page remembers it and removes it from
+  the address bar; it ends up in no log. Treat the QR code like a password.
+- **New token** in the settings disconnects every paired phone; they have to scan again.
+- After ten wrong attempts per minute, OpenCognit blocks the device for a while.
+- Off by default. Turning it off ends every connection at once.
+
+## Limits
+
+- OpenCognit has to run on the computer, and the computer has to be on.
+- Short notices on your phone even when the page is closed come through
+  [ntfy](https://opencognit.com/docs/en/settings) (Settings → Notifications → To your phone).
+
+---
+
+# Local models
+
+Source: https://opencognit.com/docs/en/local-models
+
+> Codex with Ollama on your own computer — and workspaces where cloud CLIs are blocked.
+
+Some code must not go to a cloud provider — client projects with strict rules, for example. For that
+there are workspaces with **“Local models only”**: Codex works with a model on your computer there,
+and every cloud CLI is blocked.
+
+## Requirements
+
+1. Install and start [Ollama](https://ollama.com) (LM Studio works too).
+2. Pull a model, e.g. `ollama pull gpt-oss:20b` or `ollama pull qwen3-coder:30b`.
+3. The [Codex CLI](https://opencognit.com/docs/en/clis) is installed — it talks to the local model through `--oss`.
+
+## Turning it on
+
+- **In a workspace's plus menu:** switch **Local models only**. Above it, OpenCognit shows whether
+  Ollama is running and how many models it has.
+- **When setting up (“New sessions”):** tick **Local models only (Ollama)** and pick the **model**
+  below (or “Codex decides”). Starting sets the workspace to “local only”.
+
+The workspace then carries the **local** badge in the sidebar.
+
+## What applies then
+
+- **Codex** starts as **Codex local (Ollama)** — with `--oss` and the chosen model. OpenCognit creates
+  one local Codex per model; your regular Codex in other workspaces stays as it is.
+- **Blocked** are Claude Code, Gemini CLI, Kimi Code, Hermes, Codex without Ollama, threads and the
+  orchestrator — on every way to start: plus menu, “New sessions”, variants, handover, board and the
+  restore after a restart.
+- **Allowed** is the plain shell (“Terminal only”) — it is not an AI agent.
+- In [usage](https://opencognit.com/docs/en/usage), local models count as €0 and show up as **processed locally**.
+
+Turn it off any time with the same switch.
+
+## Good to know
+
+“Local only” is about the **model**: your code goes to no cloud model. Commands an agent runs in the
+shell (e.g. `npm install`) may still reach the network — the [guardrails](https://opencognit.com/docs/en/guardrails) and the
+package protection check them as everywhere else.
+
+Local models are slower and less capable than the large cloud models; for well-scoped tasks they are
+often good enough.
+
+---
+
+# Usage
+
+Source: https://opencognit.com/docs/en/usage
+
+> Tokens of every CLI, API value, subscription savings — and the export for billing.
+
+The **Usage** page (left rail) counts what your agents use — from the local logs of the CLIs
+(Claude Code, Codex, Gemini CLI, Kimi Code). Numbers only; nothing leaves your machine. Claude deletes
+old histories after 30 days; OpenCognit keeps the totals.
+
+## Period and project
+
+At the top pick **Today**, **7 days**, **30 days** or **All** and a **project** (or all of them).
+Clicking a project in the list filters as well.
+
+## Key figures
+
+- **Tokens** — input and output together.
+- **API value** — what the same usage would cost through the API at list prices.
+- **Subscription savings** — API value minus your subscription price for the period (enter it below).
+- **From cache** — the share of input that came from the cache.
+- **Processed locally** — tokens of [local models](https://opencognit.com/docs/en/local-models) (Ollama, LM Studio). They
+  cost nothing and count as €0 in the API value; the list by model shows “(local)”.
+
+Below: tokens per day as a chart, split by **project** and by **model**.
+
+## Subscriptions, currency, prices
+
+- **Subscriptions:** enter the monthly price of your subscriptions (US dollars) — OpenCognit computes
+  the savings from it. For Claude the app suggests your plan's price.
+- **Currency and rate:** show euros or US dollars.
+- **Price table:** official list prices per model; Kimi is estimated. You can enter your own prices per
+  row. The app fetches new prices with the update check, without a new version.
+
+## Export as CSV
+
+The **Export as CSV** button (down arrow, top right) saves exactly what you see — period and project as
+selected — as a CSV file: per day, CLI, model and folder the tokens, responses and the API value in US
+dollars and euros, plus “local: yes/no” and the project name. Handy for billing per client or for your
+accountant. In German the file uses semicolons and decimal commas, as German Excel expects.
+
+## Limits
+
+- Hermes keeps no readable usage log and does not appear here.
+- Kimi does not store the model per session; OpenCognit counts the default model from the Kimi config.
+
+## Agent scorecard
+
+Below the tables, the **agent scorecard** shows how well each CLI solved the orchestrator's tasks — measured by
+the test gate, for the selected period and project:
+
+- **Green first try** — share of tasks whose tests were green at the first report
+- **Green overall** — green, also after fix rounds
+- **Avg rounds** — how often OpenCognit had to send red tests back to the agent
+- **Avg time** and **Stuck** (blocked, question, no report or failed)
+
+The most reliable CLI is marked. The orchestrator sees the same numbers (tool `agent_scorecard`) and uses them
+when choosing an agent. The log stays on your machine.
+
+---
+
+# CLIs & accounts
+
+Source: https://opencognit.com/docs/en/clis
+
+> Which coding CLIs OpenCognit supports and how multiple accounts work.
+
+| CLI | Terminal | Thread | Conductor |
+|---|---|---|---|
+| Claude Code | ✓ | ✓ | ✓ |
+| Kimi Code | ✓ | ✓ | ✓ |
+| Hermes Agent | ✓ | ✓ | ✓ |
+| OpenAI Codex | ✓ | — | — |
+| Gemini CLI | ✓ | — | — |
+
+You can also open a **plain terminal**.
+
+## Installation and updates
+
+OpenCognit detects installed CLIs via your `PATH` and common install locations. If one is missing,
+the assistant shows the official install command. CLI updates come from the vendors themselves, not
+through OpenCognit.
+
+## Multiple accounts
+
+For Claude Code and Codex you can add several accounts (e.g. work and private) — each with its own
+login. You choose the account when starting; when one hits its limit, OpenCognit detects and shows it.
+
+## Quota
+
+The card at the bottom of the sidebar shows how much of your quota is used — for Claude Code from
+the CLI's own output, for **Kimi Code** (5 hours / 7 days) through Kimi's own query with your existing
+login. OpenCognit never refreshes a login.
+
+## MCP servers
+
+Which MCP servers your CLIs have is shown on the [Harness](https://opencognit.com/docs/en/harness) page in the Tools tab ([MCP servers](https://opencognit.com/docs/en/mcp)).
+How all CLIs get the same instructions is explained under [Harness](https://opencognit.com/docs/en/harness).
+
+---
+
+# MCP servers
+
+Source: https://opencognit.com/docs/en/mcp
+
+> Which tool servers your CLIs have and which are connected right now — without typing /mcp.
+
+The MCP overview is the **MCP** tab of the [Harness](https://opencognit.com/docs/en/harness) page (shield in the left bar);
+the skills per CLI are next to it in the **Skills** tab.
+
+## What you see
+
+One row per server, one column per CLI (Claude Code, Kimi Code, Codex, Gemini CLI):
+
+- **active** — connected in a running session (Kimi reports it itself, with the number of tools)
+- **set up** — it's in the CLI's configuration
+- **error** — the CLI reports that the connection fails
+- **—** — not set up for this CLI
+
+Grouped by origin: **from OpenCognit** (the agent browser in every session, the conductor's tools),
+**your servers** (user and project settings) and **from plugins** (active Claude plugins). Click a
+name to see the command, the file and which session it runs in.
+
+## OpenCognit's own server
+
+OpenCognit brings its own MCP server: **`opencognit-browser`**. It is not a separate program you install
+or that keeps running — it is part of the app.
+
+- **How it starts:** When you start an agent from OpenCognit, the CLI gets the entry for that session. The
+  CLI then starts a small helper process that lives as long as the session.
+- **How it works:** When the agent calls a tool, the helper passes the request to the app — over a local
+  channel (Unix socket, or named pipe on Windows), **no network port**. Every session has its own token;
+  the app always knows which agent is asking.
+- **Your configuration stays untouched:** The entry only applies to sessions from OpenCognit. Nothing is
+  written to `~/.claude`, `~/.codex` and so on; if you start the CLI yourself in a terminal, it isn't there.
+- **Which CLIs:** Claude Code, Codex, Gemini CLI and Kimi Code.
+
+Its tools:
+
+| Tool | What for |
+|---|---|
+| `browser_open`, `browser_screenshot`, `browser_click` … | the [built-in preview](https://opencognit.com/docs/en/editor-git): open a page, look at it, click, type, read console errors, pick up your markings |
+| `editor_show` | show you a file in the editor — e.g. a freshly rendered video or image |
+| `code_graph` | query the [code graph](https://opencognit.com/docs/en/kosmos#code--connections-in-the-source): what depends on what (`affected`), a part with its connections (`explain`), the path between two parts (`path`), search (`query`), hubs (`hubs`), import cycles (`cycles`) |
+
+Every agent request is recorded in the app's event log.
+
+## Where the data comes from
+
+OpenCognit only reads the CLIs' configuration files (`~/.claude.json` and `.mcp.json` in the
+project, `~/.codex/config.toml`, `~/.gemini/settings.json`, `~/.kimi-code/mcp.json`) and the output
+of running sessions. Nothing gets started. **Keys, tokens and environment variables are never
+shown.**
+
+## Copying a server
+
+If only one CLI has a server, **Add to Claude / Kimi / Codex** copies it over (after asking).
+OpenCognit adds it to Claude and Codex with their own command, to Kimi in its `mcp.json`. Servers
+with keys are not copied — set those up yourself.
+
+---
+
+# Keyboard shortcuts
+
+Source: https://opencognit.com/docs/en/shortcuts
+
+> All shortcuts at a glance. In the app press F1 at any time.
+
+## General
+
+| Keys | Action |
+|---|---|
+| Ctrl+Shift+A | Task bar: give an agent a task |
+| Ctrl+Space (hold) | Dictate: speak, release to insert |
+| Ctrl+K | Command palette (in a terminal: Ctrl+Shift+K) |
+| Ctrl+Shift+F | Search all files |
+| Ctrl+P | Open file (editor next to the terminals) |
+| Ctrl+J | Terminal panel (in a terminal: Ctrl+Shift+J) |
+| Ctrl+Shift+B | Collapse/expand sidebar |
+| Ctrl+Shift+N | New workspace |
+| Ctrl+, | Settings |
+| F1 | Shortcut overview |
+
+## Threads and conductor
+
+| Keys | Action |
+|---|---|
+| Enter | Send message |
+| Shift+Enter | New line |
+| Ctrl+R | Prompt library |
+| Ctrl+V | Paste screenshot as attachment |
+
+## Inbox
+
+| Keys | Action |
+|---|---|
+| J / K or ↓ / ↑ | Select entry |
+| Enter | Handle entry (e.g. grant approval) |
+| Esc | Close inbox |
+
+## Editor
+
+| Keys | Action |
+|---|---|
+| Ctrl+S | Save |
+| Ctrl+F | Find in file |
+| Ctrl+Z / Ctrl+Shift+Z | Undo / redo |
+
+Shortcuts like Ctrl+C, Ctrl+B or Ctrl+T are deliberately left free — they belong to the agents in
+the terminal.
+
+---
+
+# Settings
+
+Source: https://opencognit.com/docs/en/settings
+
+> What you can configure in OpenCognit.
+
+Open the settings with **Ctrl+,**. Search every section at the top left.
+
+- **System** — keep the computer awake while agents work; continue by itself after the limit;
+  hand tasks over to a free CLI or account at the limit; maximum number of parallel agents;
+  check for updates automatically; **keep running in the background** (see below).
+- **Custom instructions** — apply to all threads and the conductor, e.g. “Answer in English”,
+  “Use pnpm”, “Never push without asking”.
+- **Appearance** — style “OpenCognit” (warm black, gold) or “Neutral” (graphite or white with a blue accent, plain for the workplace); light, dark or system; language German or English.
+- **Notifications** — a notice when an agent waits for you, optionally with sound; short notices to
+  your phone through ntfy; **remote control from your phone** (see [Remote control](https://opencognit.com/docs/en/remote)).
+- **Accounts** — several accounts per CLI.
+- **Limit detection** — text patterns OpenCognit uses to recognize a reached limit.
+- **Steering** — when input is sent to a working agent.
+- **Terminal** — buffer size per session.
+- **Security** — all protection switches in one place: guardrails on/off, check agent commands,
+  snapshots before every agent round, test light, **test guard** (Off / Report / Strict) and
+  “Threads: only ask for risky actions”. The top line tells you if anything is switched off.
+- **Guardrails** — the rules, see below.
+- **Data** — how long the local event log is kept; delete everything.
+- **License** and **About**.
+
+## Guardrails
+
+Rules every input to an agent is checked against (multi-line pastes line by line). Per rule choose:
+
+- **Block** — not sent
+- **Approval** — sent only after you confirm
+- **Warn** — sent, and you get a notice
+
+## Keep running in the background
+
+When you close the window, OpenCognit only hides — your agents keep working. The **tray icon**
+shows how many are working and how many wait for you. A click on it, or starting OpenCognit again,
+brings the window back; **Quit** in the icon's menu quits the app (with a confirmation while agents
+are working).
+
+Turn it off under **System → Keep running in the background** — closing then quits as before.
+
+On Linux the icon needs a tray in your desktop. KDE, Xfce, Cinnamon and Ubuntu have one; on GNOME
+(e.g. Fedora Workstation) the **AppIndicator** extension provides it. Without a tray, closing quits
+as before.
+
+## Title bar
+
+OpenCognit draws its own title bar: minimize, maximize and close sit at the top right inside the app;
+drag the window by the empty parts of the header. On Windows the Windows buttons sit there (with snap
+layouts). If you prefer the system frame (e.g. with a tiling window manager), start OpenCognit with
+`OPENCOGNIT_SYSTEM_FRAME=1`.
+
+---
+
+# License & updates
+
+Source: https://opencognit.com/docs/en/license
+
+> Free tier, Pro license, updates and renewal.
+
+## Free and Pro
+
+| | Free | Pro |
+|---|---|---|
+| Agents at the same time | 4 | unlimited |
+| Workspaces | 2 | unlimited |
+| Features | all | all |
+| Price | €0 | €69 one-time (launch price for the first 50 buyers: €39.33) |
+
+Shells in the terminal panel do not count as agents.
+
+## Entering your license
+
+Right after payment your license key appears on the purchase page — copy it or save it as a file.
+There is no customer account: keep the key safe, you need it on every new computer.
+Paste it under **Settings → License**. The key is
+checked **offline** on your machine — there is no account and no sign-in.
+
+## Updates
+
+Pro includes **12 months of updates**. The app tells you when a new version is available; it is
+downloaded and installed only when you click. To check, the app reads a single version file from
+the OpenCognit server — without any identifier or license data. You can switch this off under
+**Settings → System**.
+
+## After 12 months
+
+Your version keeps working **forever**. If a newer version is released after your update period,
+the app shows a notice instead of a download; a renewal gets it for you.
+
+---
+
+# Guardrails & agent protection
+
+Source: https://opencognit.com/docs/en/guardrails
+
+> How OpenCognit blocks dangerous commands or holds them for approval — for your input and for what agents run on their own.
+
+AI agents run commands. Mostly harmless — but a `git reset --hard`, an `rm -rf` or a careless
+`git push` can destroy work or publish something. **Guardrails** are rules that catch such commands
+**before** they run.
+
+## Three tiers
+
+| Tier | What happens | Examples (built in) |
+|---|---|---|
+| **Block** | The command is refused. | `git reset --hard`, `git clean -fdx`, `rm -rf` on `/`, `~`, `..` or system folders (in any spelling), `DROP TABLE`, `DROP DATABASE`, `dropdb`, `TRUNCATE`, `mkfs`, `dd` to a device |
+| **Approval** | The command waits until you allow it in OpenCognit. | `git push`, `git push --force`, `npm publish`, deployments, database migrations and resets, `DELETE` without `WHERE`, `rm -rf .`, `git restore .`, `git checkout -- .`, `docker … prune`, `curl … \| sh` |
+| **Warning** | The command runs and you get a notice. | `sudo` |
+
+You find and edit all rules under **Settings → Guardrails**. A rule is a regular expression
+(case-insensitive); you can add your own.
+
+## Where guardrails apply
+
+### 1. Your input
+
+Everything you or the queue send to a terminal is checked before it goes out — pasted multi-line
+text too, line by line.
+
+### 2. Commands an agent runs on its own
+
+This is the more important part: an agent does not type its commands into your terminal, it runs
+them **itself**. To check those as well, OpenCognit starts every **Claude Code, Codex, Gemini, Kimi and Hermes**
+session with a small check hook (all five CLIs offer an interface for it):
+
+1. Before Claude runs a shell command, it asks the hook.
+2. The hook asks OpenCognit — over a local connection that is valid for this session only.
+3. OpenCognit checks the command against your rules:
+   - **Block** → Claude gets a refusal with the reason and a request not to work around it.
+   - **Approval** → Claude waits. A card with **Allow once**, **Allow for session** and **Deny**
+     appears above the terminal — in the grid right in the tile (red outline), without switching
+     to focus view — plus a notification.
+   - **No match** → OpenCognit stays out of it; Claude asks as usual.
+
+If OpenCognit cannot be reached, Claude asks you itself — a command is never waved through
+silently. Your own Claude configuration (`~/.claude`) stays untouched; the hook only applies to
+sessions OpenCognit starts.
+
+**Codex and Gemini:** Gemini gets its own settings file, Codex gets the hook at launch — your
+configuration (`~/.gemini`, `~/.codex`) stays untouched. Because Codex otherwise wants every hook
+confirmed once, OpenCognit starts it with the switch that skips this confirmation for that one
+launch. Codex and Gemini have no “ask” in hooks — there an approval rule becomes a refusal with a
+reason unless you allow it in the app.
+
+**Kimi and Hermes:** both read their hooks only from their own configuration file. OpenCognit
+therefore starts them with a **configuration folder of their own** (`KIMI_CODE_HOME` or
+`HERMES_HOME`): everything in it links to your real folder — login, sessions, history, skills — only
+the configuration file is a copy with the check hook. Your own configuration (`~/.kimi-code`,
+`~/.hermes`) stays untouched. If the CLI renews its login along the way, OpenCognit carries that
+over into your real folder when the session ends — so you stay signed in outside OpenCognit too.
+Kimi and Hermes have no “ask” in hooks either (approval rule → refusal until you allow it in the
+app), and both wait for the hook only for a limited time (Kimi 10, Hermes 5 minutes) — if you do
+not decide in time, the command is refused, never let through.
+
+Settings you change **inside** a Kimi or Hermes session started from OpenCognit end up in the copy
+and only apply there. Change permanent settings in your own configuration as usual — OpenCognit
+picks them up on the next start. If you have your own hooks in Hermes, or hooks in Kimi in the short
+form (`hooks = [ … ]`), the session starts without the check hook so nothing of yours is overwritten.
+
+The same hook briefly reports every file read or change to OpenCognit — so the
+[Graph](https://opencognit.com/docs/en/kosmos) shows live what the agents are working on.
+
+Turn it off under **Settings → Security → "Also check agent commands"** (default: on). The change
+applies to newly started sessions.
+
+### 3. In threads
+
+In [threads](https://opencognit.com/docs/en/threads) every agent action goes through an approval card anyway. Guardrails
+come first: blocked actions are never offered, actions that need approval are always asked — even
+if you otherwise set the tool to "always allow".
+
+## Protected targets
+
+Some places almost never have anything to do with an agent's actual work, but can later run code
+unnoticed or expose credentials. If an agent wants to write there, it always needs approval –
+whether through a shell command or its file tool (Claude Code "Write/Edit", Codex "apply_patch",
+Gemini "write_file"):
+
+| Protected target | Examples |
+|---|---|
+| **Git hook** | `.git/hooks/…`, `git config core.hooksPath` – runs on every later commit or push |
+| **Shell startup file** | `~/.bashrc`, `~/.zshrc`, `~/.profile`, fish and PowerShell profiles |
+| **Autostart / schedule** | `crontab`, `systemctl --user enable`, `~/.config/autostart`, Windows Task Scheduler |
+| **Credentials** | `~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube`, `~/.gitconfig`, `~/.netrc`, `~/.npmrc` |
+| **Package from untrusted source** | `pip install git+https://…`, `npm install github:…` or `user/repo`, `cargo install --git` |
+| **Delete outside the project** | `rm -rf` or `find … -delete` outside the working folder (temporary folders excepted) |
+| **Force-delete a branch** | `git branch -D` – even if its commits are saved nowhere else |
+
+Normal project files (including `.env` in the project) are not affected, and `rm -rf node_modules` or
+`dist` inside the project run without asking. "Allow for session" applies per protected target. Reading
+credentials is covered in the next section.
+
+## Protect secrets
+
+An agent steered by crafted text (a README, an issue, a web page) does not need to change keys – reading
+them and sending them away is enough. So the app asks first here too:
+
+| Approval | Examples |
+|---|---|
+| **Read credentials** | `cat ~/.ssh/id_ed25519`, `tar … ~/.aws`, the read tool of Claude Code, Gemini and Kimi on `~/.kube/config`; also password stores, browser profiles, other CLIs' logins (`~/.claude/.credentials.json`, `~/.codex/auth.json`) and `.env` files of **other** projects |
+| **Upload** | `curl -d @file`, `curl -F f=@file`, `curl -T`, `wget --post-file`, `scp`/`rsync`/`sftp` to another machine, `nc`/`socat` |
+
+Not affected: **using** keys (`ssh -i …`, `git push`), listing folders (`ls ~/.ssh`), public keys
+(`*.pub`), your own project's `.env`, downloading.
+
+**Keep credentials out of the environment:** Agent terminals do not get environment variables that look
+like credentials (`AWS_SECRET_ACCESS_KEY`, `GITHUB_TOKEN`, `DATABASE_URL`, `STRIPE_SECRET_KEY` …). The
+CLIs' own logins (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` …) stay, and so do your own
+terminals. The **Settings → Security** tab shows which variables are affected on your machine – names
+only, never values.
+
+Both switches live under **Settings → Security** and are on from the start.
+
+## Package protection
+
+Agents like to install packages — and sometimes invent names that do not exist. Attackers register
+exactly those names, and look-alikes of well-known packages. Before an agent installs with `npm`,
+`pnpm`, `yarn`, `bun`, `npx`, `pip`, `uv`, `poetry` or `pipx`, OpenCognit checks every package — also
+when wrapped in `bash -c "…"`:
+
+| Suspicious | Example |
+|---|---|
+| **Look-alike name** | `expresss`, `l0dash`, `reactdom`, `express-js`, `reqeusts` |
+| **Does not exist** | the name is not in the registry (invented by the agent) |
+| **Very new** | less than 30 days old |
+| **Install script** | an unknown package runs code during installation |
+
+If anything applies, an **approval** banner holds the installation and names the reasons. Well-known
+packages (React, Express, Requests …) are not looked up; for unknown ones OpenCognit briefly asks npm
+or PyPI (only the package name, at most 3 seconds). Without a network only the name check counts.
+Only agent commands are checked — what you type yourself is left alone.
+
+## Secrets in commits
+
+Before an agent (Claude session or thread) runs `git commit`, OpenCognit scans the changes going
+into the commit — with `git commit -a` or a preceding `git add` also unstaged and new files. It
+blocks on:
+
+- **Known keys:** Anthropic, OpenAI, GitHub, GitLab, Slack, AWS, Google, Stripe
+- **Private keys** (`-----BEGIN … PRIVATE KEY-----`) and **passwords in connection URLs**
+  (`postgres://user:password@…`)
+- **Hard-coded secrets** such as `API_KEY = "…"` with a random-looking value — placeholders like
+  `your-api-key` or `process.env.TOKEN` do not trigger
+- **Sensitive files:** `.env` (templates like `.env.example` are fine), SSH keys, `*.pem`,
+  `credentials.json`, `.npmrc`
+
+The agent learns which file contains what — the key itself is never shown or logged.
+
+## Protection against workarounds
+
+Rules check the command the way the shell would run it — not just the text as written:
+
+- **Chained:** `npm test && git push` → both parts are checked
+- **Wrapped:** `bash -c "…"`, `sh -lc '…'`, `eval "…"`, `$(…)` and backticks
+- **Disguised:** `g"i"t`, `\git`, `/usr/bin/git`, a leading `sudo`/`env`/`timeout`,
+  `git -C path -c … reset --hard`
+- **Through variables:** `X=reset; git $X --hard`
+- **Encoded:** if decoded content is executed directly (`… | base64 -d | sh`), there is no telling
+  what runs — that always needs your approval.
+
+## Autonomous mode
+
+Approvals hold an agent until you decide. When you are away from the computer, it waits. For those times
+there is **autonomous mode** (Harness → Rules, or Settings → Security): approvals are **decided right
+away**, nobody waits.
+
+- **Allowed** is what stays inside the project — by default installing packages, also from other sources
+  such as the PyTorch index. You choose which approval rules are allowed in this mode (e.g. `git push` in a
+  playground project).
+- **Declined** is everything else: push, deployments, deleting, database resets. The agent gets the reason,
+  continues without that step and lists it for you at the end — it does not get stuck.
+- **Never automatic**: force push, reading credentials, uploading, shell startup files, autostart, git
+  hooks, obfuscated commands, downloaded scripts, `curl … | sh`, deleting outside the project — and made-up
+  packages or lookalike names.
+- **Block rules** apply unchanged.
+
+While the mode is on, the status bar shows **Autonomous**. What was allowed or declined automatically shows
+up in the "While you were away" card and in the check log.
+
+Instead of switching guardrails off because the prompts get in the way: use autonomous mode. That keeps the
+protection against the really dangerous commands.
+
+## Turning them off
+
+Under **Settings → Security → “Guardrails active”** you switch everything off at once: no rule
+applies, no commit scan — agents run everything unchecked. Meant for environments where nothing can
+break (e.g. a throwaway VM). The Graph still shows file access.
+
+## Check log
+
+**Settings → Check log** shows what the guardrails did — newest first: **blocked**, **secret in
+commit**, **held back**, **approved** (once or for the session) and **denied**. Each entry shows the
+rule, the command or input (secrets redacted), where it came from (your input, an agent command or a
+thread), the agent and the project folder. The **Blocked** and **Approvals** filters narrow the list.
+
+The log reads the local event log — it never leaves your machine and is cleaned up with its
+retention period (Settings → Data).
+
+The notification bell at the top right also shows open approvals.
+
+## Limits
+
+- The agent hook covers **Claude Code, Codex, Gemini, Kimi and Hermes** in the terminal; in
+  threads, guardrails apply through the approval cards.
+- **Download first, run later:** if an agent downloads a file (`curl -o`, `wget`, `curl … > file`)
+  and later runs it in the same session (`bash`, `sh`, `./file`, `python` …), that needs approval
+  ("Downloaded script") — even though each command looks harmless on its own.
+- Rules do not see what is inside a script file the agent writes itself and then runs.
+- For Kimi and Hermes, protected targets currently apply to shell commands only, not to their file
+  tools. Reading credentials with the read tool is caught for Claude Code, Gemini and Kimi; Codex and
+  Hermes read through the shell, which is checked.
+- If a program reads credentials **by itself** (e.g. `aws s3 cp` with `~/.aws/credentials`), only that
+  program sees it. If agents should have no access at all, run them as a separate user or in a VM.
+- Guardrails
+  protect against **mistakes** and simple tricks, not against every intent.
+- The commit scan recognises unambiguous patterns. A plain password like `hello123` goes unnoticed.
+- Guardrails do not replace a backup or a look at the diff before you commit.
+
+---
+
+# Privacy & security
+
+Source: https://opencognit.com/docs/en/security
+
+> What stays on your machine, what goes where, and how agents are limited.
+
+## What stays on your machine
+
+- Your code, prompts, conversations and settings
+- The event log (local SQLite database); terminal output is **not** stored there, only kept in memory
+- Your license (checked offline)
+
+## What leaves your machine
+
+OpenCognit itself has **no telemetry**, no tracking and no account. The complete list of what the app
+sends over the network:
+
+| When | Where | What |
+|---|---|---|
+| At start and every 6 hours | `github.com` (release repo) | Fetches the version file and its signature, without any identifier. Can be switched off in Settings → Updates |
+| With the update check | `opencognit.com` | Fetches the price table for the usage dashboard. Off when the update check is off |
+| Before an agent installs a package | `registry.npmjs.org`, `pypi.org` | The package name, to check whether it exists and how old it is |
+| Once a day and on “Check now” under Settings → System (off with “Check for updates automatically”) | `registry.npmjs.org` | Only the package names of Claude Code, Codex and Gemini CLI, to learn the latest version |
+| Only on the Skills page | `skills.sh`, `api.github.com`, `github.com` | Your search term; installing clones the skill's repository |
+| Only when you set up dictation | `huggingface.co` | One-time download of the speech model. Recognition runs locally |
+| Only when Kimi Code is set up, every 3 minutes | Kimi's own address | Reads your quota with the login Kimi Code already uses |
+| Only when you enter an address | your ntfy server | Short notices to your phone, never code or terminal content |
+| Only when you turn it on | your tailnet | [Remote control from your phone](https://opencognit.com/docs/en/remote), only inside your Tailscale network |
+| When you open something in the side panel | the page you open | Like any browser; search terms go to DuckDuckGo |
+| Only when you click Send (Settings → About → Report a problem, or after a crash) | `opencognit-license.opencognit.workers.dev` | Your bug report to the OpenCognit team: your description, optionally your email, version, system, detected CLIs and the latest app errors — keys redacted, no user name. You see the text before sending |
+
+On top of that comes what the CLIs send themselves: each CLI talks to its own provider, exactly as
+without OpenCognit.
+
+**Check it yourself.** An application firewall such as OpenSnitch (Linux) or Portmaster (Linux and Windows)
+shows every connection OpenCognit makes.
+
+With **[local models](https://opencognit.com/docs/en/local-models)** the code stays on your machine as well: in workspaces
+with “Local models only” every cloud CLI is blocked.
+
+## Updates are signed
+
+Every new version is signed with the OpenCognit key (Ed25519). The private key stays with the
+publisher — not on GitHub and not in the build pipeline. The app checks the signature before it
+offers an update: if it is missing or wrong, nothing is downloaded and a notice appears in the
+bottom right. Even someone who takes over the release repository on GitHub cannot push an update
+this way.
+
+## Limiting agents
+
+- **Approvals** in threads for writing, commands and pushes
+- **[Guardrails](https://opencognit.com/docs/en/guardrails)** for every input to an agent — and for commands the agents run on their own
+- **Confirmation** of large start requests by the conductor
+- The conductor's internal control channel is local only (Unix socket or named pipe), and every
+  request needs a session token
+- Web pages in the side panel get no access to camera, location or notifications
+- **[Remote control from your phone](https://opencognit.com/docs/en/remote)** is off until you turn it on; it only listens in
+  your own tailnet (Tailscale), needs a 256-bit token and sends input through the guardrails
+- **[Package protection](https://opencognit.com/docs/en/guardrails)** holds suspicious package installations by agents
+- **[Protect secrets](https://opencognit.com/docs/en/guardrails):** reading keys and uploading files need approval; credentials in environment variables do not reach the agents
+
+Otherwise, agents in a **terminal** work with the permissions their CLI grants — just as if you
+started it directly. For Claude Code, Codex, Gemini CLI, Kimi Code and Hermes, OpenCognit also checks
+every shell command the agent runs (see [Guardrails & agent protection](https://opencognit.com/docs/en/guardrails)).
