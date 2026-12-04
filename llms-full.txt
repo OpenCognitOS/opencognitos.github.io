@@ -84,7 +84,7 @@ folder. The folder is added as a **workspace** in the sidebar.
 
 ### Enter your license (optional)
 
-Without a license the free tier runs (4 agents at the same time, 2 workspaces). After purchase,
+Without a license the free tier runs (4 agents at the same time, 2 projects; a collection folder like ~/code does not count). After purchase,
 paste the key from the email under **Settings → License**. See [License & updates](https://opencognit.com/docs/en/license).
 
 Linux: many agents at once watch many files. If your system reports that too many files are being
@@ -538,11 +538,11 @@ Each answers one question and lets you act right away:
 
 | View | Question | What you do there |
 |---|---|---|
+| **Graphify** | What depends on what — and what does a change affect? | Find the spot, open it in the editor |
 | **Neurons** | What do my agents know about the project? | Fill gaps, record decisions |
 | **Atlas** | Who owns what, where does it get risky? | Plan tasks for an area |
 | **Tasks** | What is happening right now, where do I need to look? | Answer, approve, rewind |
 | **Layers** | What is done — and can I trust it? | Adopt, follow up, get a review |
-| **Code** | What depends on what — and what does a change affect? | Find the spot, open it in the editor |
 
 All views share the same areas (the largest folders of the project) in the same colors. Rings, Links and
 Timeline have been folded into these four as of 0.7.0. The **control room** in Neurons gives the overview
@@ -648,9 +648,9 @@ what an agent merely claims does not count.
 
 The graph views draw at 30 frames per second, 8 in the background.
 
-## Code — connections in the source
+## Graphify — connections in the source
 
-The **Code** tab shows the source itself as a graph: functions, classes, methods and files, connected by
+The **Graphify** tab (first on the left) shows the source itself as a graph: functions, classes, methods and files, connected by
 calls, imports, references and inheritance. It is built by
 [Graphify](https://github.com/Graphify-Labs/graphify) (open source, MIT/Apache-2.0) — **locally and without
 AI**: Graphify parses the code (tree-sitter), nothing leaves your machine, and nothing is created in the
@@ -681,7 +681,9 @@ around 800 files that takes a few seconds. The arrow button rebuilds right away.
 
 **For the agents:** Claude Code, Codex, Gemini CLI and Kimi Code can query the graph themselves — through
 the `code_graph` tool in [OpenCognit's MCP server](https://opencognit.com/docs/en/mcp#opencognits-own-server), e.g. "what depends on
-this function?" before a change. That replaces searching and reading many files.
+this function?" before a change. That replaces searching and reading many files. The
+[orchestrator](https://opencognit.com/docs/en/orchestrator) has `code_graph` too: ask it in the chat, e.g. "What depends on the store?" —
+and it names the affected files in the tasks it gives the agents.
 
 ## Chat beside the graph
 
@@ -1117,7 +1119,7 @@ Its tools:
 |---|---|
 | `browser_open`, `browser_screenshot`, `browser_click` … | the [built-in preview](https://opencognit.com/docs/en/editor-git): open a page, look at it, click, type, read console errors, pick up your markings |
 | `editor_show` | show you a file in the editor — e.g. a freshly rendered video or image |
-| `code_graph` | query the [code graph](https://opencognit.com/docs/en/kosmos#code--connections-in-the-source): what depends on what (`affected`), a part with its connections (`explain`), the path between two parts (`path`), search (`query`), hubs (`hubs`), import cycles (`cycles`) |
+| `code_graph` | query the [code graph](https://opencognit.com/docs/en/kosmos#graphify--connections-in-the-source): what depends on what (`affected`), a part with its connections (`explain`), the path between two parts (`path`), search (`query`), hubs (`hubs`), import cycles (`cycles`) |
 
 Every agent request is recorded in the app's event log.
 
