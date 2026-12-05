@@ -1,0 +1,1 @@
+var e=new URL(`opencognit-Ckaq_Ut6.svg`,import.meta.url).href;export{e as t};
