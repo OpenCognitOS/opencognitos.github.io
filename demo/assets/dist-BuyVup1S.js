@@ -1,1 +1,0 @@
-export{n as javascript}from"./dist-B7crhmEY.js";

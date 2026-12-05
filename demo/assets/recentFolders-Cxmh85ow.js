@@ -1,1 +1,0 @@
-var e=`opencognit.recent-folders`;function t(){try{let t=JSON.parse(localStorage.getItem(e)??`[]`);return Array.isArray(t)?t.filter(e=>typeof e==`string`):[]}catch{return[]}}function n(n){let r=[n,...t().filter(e=>e!==n)].slice(0,6);try{localStorage.setItem(e,JSON.stringify(r))}catch{}return r}export{n,t};
