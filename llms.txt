@@ -51,6 +51,7 @@ Key facts:
 - [Dictation](https://opencognit.com/docs/en/dictation): Speak your tasks instead of typing — hold Ctrl+Space, speak, release. Recognition runs locally on your computer.
 - [Remote control from your phone](https://opencognit.com/docs/en/remote): Follow and drive sessions on the go and approve commands — through your own tailnet.
 - [Local models](https://opencognit.com/docs/en/local-models): Codex with Ollama on your own computer — and workspaces where cloud CLIs are blocked.
+- [Artifacts](https://opencognit.com/docs/en/artifacts): Pages, reports, diagrams, images and videos from your agents in one place, with versions.
 - [Usage](https://opencognit.com/docs/en/usage): Tokens of every CLI, API value, subscription savings — and the export for billing.
 
 ## Reference
