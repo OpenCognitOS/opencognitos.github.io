@@ -1,1 +1,0 @@
-var e=new Set,t={emit(t){for(let n of e)n(t)},subscribe(t){return e.add(t),()=>{e.delete(t)}}},n=new Set,r={emit(e){for(let t of n)t(e)},subscribe(e){return n.add(e),()=>{n.delete(e)}}},i=new Set,a={emit(e){for(let t of i)t(e)},subscribe(e){return i.add(e),()=>{i.delete(e)}}};export{r as n,t as r,a as t};
