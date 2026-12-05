@@ -1258,26 +1258,28 @@ Source: https://opencognit.com/docs/en/license
 |---|---|---|
 | Agents at the same time | 4 | unlimited |
 | Workspaces | 2 | unlimited |
-| Features | all | all |
-| Price | €0 | €69 one-time (launch price for the first 50 buyers: €39.33) |
+| Features | all core features | all |
+| Price | $0 | $129 one-time |
 
-Shells in the terminal panel do not count as agents.
+Shells in the terminal panel do not count as agents. In euro countries Pro costs €129;
+Stripe shows your local currency at checkout.
+
+Pro is a **one-time purchase** — no subscription. It includes **12 months of updates**; the version you bought keeps working **forever**.
 
 ## Entering your license
 
 Right after payment your license key appears on the purchase page — copy it or save it as a file.
-There is no customer account: keep the key safe, you need it on every new computer.
+You also get it by email. There is no customer account: keep the key safe, you need it on every new computer.
 Paste it under **Settings → License**. The key is
 checked **offline** on your machine — there is no account and no sign-in.
 
 ## Updates
 
-Pro includes **12 months of updates**. The app tells you when a new version is available; it is
-downloaded and installed only when you click. To check, the app reads a single version file from
-the OpenCognit server — without any identifier or license data. You can switch this off under
-**Settings → System**.
+The app tells you when a new version is available; it is downloaded and installed only when you
+click. To check, the app reads a single version file from the OpenCognit server — without any
+identifier or license data. You can switch this off under **Settings → System**.
 
-## After 12 months
+## After your update period
 
 Your version keeps working **forever**. If a newer version is released after your update period,
 the app shows a notice instead of a download; a renewal gets it for you.
