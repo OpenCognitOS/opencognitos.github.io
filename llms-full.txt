@@ -424,7 +424,8 @@ something to do in the active project (● with the number of notes).
 ## Two layers
 
 - **Project layer: `AGENTS.md`** in the project folder. Codex, Kimi and Hermes read it directly, Claude
-  through a single `@AGENTS.md` line in `CLAUDE.md`, Gemini automatically in OpenCognit sessions. It
+  through a single `@AGENTS.md` line in `CLAUDE.md`, Gemini automatically in OpenCognit sessions. If that line is
+  missing, Claude still gets `AGENTS.md` in OpenCognit sessions — added to its briefing, without changing the project. It
   belongs to the project and also works without OpenCognit (colleagues, CI).
 - **OpenCognit briefing** (technically `OPENCOGNIT.md`): generated for every session at startup and
   **never written into the project**. It makes sure every agent knows it is not working alone, what is
@@ -976,6 +977,85 @@ often good enough.
 
 ---
 
+# Artifacts
+
+Source: https://opencognit.com/docs/en/artifacts
+
+> Pages, reports, diagrams, images and videos from your agents in one place, with versions.
+
+The **Artifacts** page (left rail) collects what your agents build for you: a page, a report, a
+diagram, an image, a video, audio or a PDF. Every CLI except Hermes can save them (Claude Code, Codex,
+Gemini CLI, Kimi Code, OpenCode, Copilot CLI, Mistral Vibe).
+
+## How an artifact is made
+
+Ask the agent, for example: "Build the analysis as a page and save it as an artifact." It uses the
+`artifact_save` tool from OpenCognit's [MCP server](https://opencognit.com/docs/en/mcp) — either with a file from the project
+or with HTML, Markdown or SVG directly.
+
+- **Same title = new version.** If the agent saves again under the same title (in the same project), a
+  new version is added. OpenCognit keeps the last 20.
+- **Allowed:** `.html`, `.md`, `.svg`, images (`.png`, `.jpg`, `.webp`, `.gif`, `.avif`), videos (`.mp4`,
+  `.webm`, `.mov`), audio (`.mp3`, `.wav`, `.ogg`, `.m4a`) and `.pdf`, up to 100 MB.
+- The agent learns about it automatically through the [OpenCognit briefing](https://opencognit.com/docs/en/harness). It needs
+  agent checks turned on (Settings → Guardrails), like the preview.
+
+## Make something new
+
+Tiles at the top of the page start a **web page, report, diagram, slide deck or dashboard**. Pick a
+project and an agent and describe what you want. OpenCognit starts a new session; the agent builds one
+self-contained file, saves it and opens it.
+
+## Grid, list and board
+
+Switch the view at the top right and sort by last change, name or project.
+
+- **Grid** shows cards with a preview, **List** one row per artifact with kind, agent, project and
+  versions.
+- **Board** lays every artifact out as a frame on an open canvas. Drag the header to move a frame,
+  drag the corner to resize it; OpenCognit remembers where it is. Drag the canvas, hold the right or middle mouse button or scroll to pan,
+  **Ctrl + scroll** zooms. Bottom right: zoom levels, **Show all** (`⇧ 1`) and **Next / previous
+  artifact** (`N` / `⇧ N`).
+- Pages sit on the board as a still image. **▶ Interact** runs their scripts (still sandboxed), a
+  double-click opens the artifact full size.
+- The **…** menu on every card: open, rename, open in editor, save as file, delete.
+
+## Variants on one board
+
+When an agent builds several versions or examples, it saves them under the same `board` name
+(`artifact_save` with `board: "<title>"`). Open one of them and you see **Board (count)** at the top:
+all variants side by side, free to move and zoom, the open one highlighted. A click selects another,
+**Single** shows it full size with versions and origin. Ask the agent for example:
+“Build three variants of the landing page and put them on the board ‘Landing page’.”
+
+## Viewing
+
+At the top you filter by kind (pages, reports, images & videos, diagrams), project and agent, or search
+by title. A click opens the artifact large:
+
+- **Pages run sandboxed:** scripts and styles work, but the page can't load anything from the network,
+  send anything away or reach your files or the app. So a page has to be a single file (CSS, JavaScript
+  and images embedded).
+- Switch between **desktop and phone width**.
+- Click **versions** on the right; **Compare with previous version** shows two side by side.
+- **Origin:** agent, session (one click jumps there), project and source file.
+
+## Working on it
+
+- **Ask the agent for a change** sends your request to the session that built the artifact. It saves
+  the result as a new version.
+- **Open in editor** shows the source file in the project (if the agent saved a file).
+- **Save as file** copies the selected version to a place of your choice.
+- **Delete** removes the artifact with all versions. The file in the project stays.
+
+## Where the data lives
+
+Only on your computer, in the OpenCognit user folder (`artifacts/`) — not in the project, not in a
+cloud. OpenCognit copies the file when it's saved; later changes in the project don't change the
+artifact.
+
+---
+
 # Usage
 
 Source: https://opencognit.com/docs/en/usage
@@ -1111,7 +1191,7 @@ or that keeps running — it is part of the app.
   the app always knows which agent is asking.
 - **Your configuration stays untouched:** The entry only applies to sessions from OpenCognit. Nothing is
   written to `~/.claude`, `~/.codex` and so on; if you start the CLI yourself in a terminal, it isn't there.
-- **Which CLIs:** Claude Code, Codex, Gemini CLI and Kimi Code.
+- **Which CLIs:** every CLI except Hermes — Claude Code, Codex, Gemini CLI, Kimi Code, OpenCode, Copilot CLI and Mistral Vibe.
 
 Its tools:
 
@@ -1119,6 +1199,7 @@ Its tools:
 |---|---|
 | `browser_open`, `browser_screenshot`, `browser_click` … | the [built-in preview](https://opencognit.com/docs/en/editor-git): open a page, look at it, click, type, read console errors, pick up your markings |
 | `editor_show` | show you a file in the editor — e.g. a freshly rendered video or image |
+| `artifact_save` | save a result on the [Artifacts](https://opencognit.com/docs/en/artifacts) page — page, report, diagram, image, video; same title = new version |
 | `code_graph` | query the [code graph](https://opencognit.com/docs/en/kosmos#graphify--connections-in-the-source): what depends on what (`affected`), a part with its connections (`explain`), the path between two parts (`path`), search (`query`), hubs (`hubs`), import cycles (`cycles`) |
 
 Every agent request is recorded in the app's event log.
