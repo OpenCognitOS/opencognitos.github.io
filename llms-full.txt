@@ -850,7 +850,7 @@ Without Tailscale, remote control only listens on your own computer (for trying 
 
 ## Turning it on and pairing
 
-1. Turn on **Settings → Notifications → Remote control from your phone**.
+1. Turn on **Settings → Remote control**.
 2. Below it you see “Reachable in your tailnet at …” and a **QR code**.
 3. Scan the QR code with your phone camera — the page opens and the phone is paired.
 4. Tip: **add the page to your home screen**, then it opens like an app.
