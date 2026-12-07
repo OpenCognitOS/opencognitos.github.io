@@ -834,7 +834,7 @@ Source: https://opencognit.com/docs/en/remote
 
 > Follow and drive sessions on the go and approve commands — through your own tailnet.
 
-With **remote control** you drive OpenCognit from your phone's browser: you see every running
+With **remote control** you drive OpenCognit from your phone, with the [OpenCognit app for Android](https://opencognit.com/app/) or in your phone's browser: you see every running
 session, follow the output live, write to the agents and give approvals. The agents keep running on
 your computer — the phone is just the remote.
 
@@ -852,8 +852,10 @@ Without Tailscale, remote control only listens on your own computer (for trying 
 
 1. Turn on **Settings → Remote control**.
 2. Below it you see “Reachable in your tailnet at …” and a **QR code**.
-3. Scan the QR code with your phone camera — the page opens and the phone is paired.
-4. Tip: **add the page to your home screen**, then it opens like an app.
+3. In the **OpenCognit app**, tap **Pair with your computer** and scan the QR code — the phone is paired.
+   Without the app, the phone camera works too: the page opens in the browser.
+4. After pairing, the app explains the essentials in three short pages and asks whether it may
+   notify you.
 
 If you set up Tailscale later, tap **Search again** in the settings.
 
@@ -883,7 +885,7 @@ At the bottom you switch between five areas:
 The gear on **Home** opens this phone's settings:
 
 - **Connection:** which computer you are connected to. **Sign out – disconnect phone** invalidates the
-  pairing — like **New token** on the PC: every paired phone has to scan the QR code again.
+  pairing — like **Disconnect all phones** on the PC: every paired phone has to scan the QR code again.
 - **Language:** Automatic (like the phone), Deutsch or English.
 - **Appearance:** Automatic (like OpenCognit on your computer), Gold or Neutral.
 - **About:** this handbook and the version.
@@ -917,15 +919,17 @@ Everything you type on the phone goes through the same [guardrails](https://open
 - Listens only on your computer's **Tailscale address** (or locally only) — never on Wi-Fi or the internet.
 - The QR code contains a random **token** (256 bits). The phone page remembers it and removes it from
   the address bar; it ends up in no log. Treat the QR code like a password.
-- **New token** in the settings disconnects every paired phone; they have to scan again.
+- **Disconnect all phones** in the settings ends every pairing (after a confirmation); the phones have to scan again.
 - After ten wrong attempts per minute, OpenCognit blocks the device for a while.
 - Off by default. Turning it off ends every connection at once.
 
 ## Limits
 
 - OpenCognit has to run on the computer, and the computer has to be on.
-- Short notices on your phone even when the page is closed come through
-  [ntfy](https://opencognit.com/docs/en/settings) (Settings → Notifications → To your phone).
+- **Notifications** come with the Android app: approvals, questions and finished agents, also with
+  the screen locked. The app keeps a quiet connection to your computer open for this — no cloud in
+  between. On some phones (e.g. Xiaomi) you also have to allow the app to **autostart**.
+- Without the app, short notices come through [ntfy](https://opencognit.com/docs/en/settings) (Settings → Notifications → To your phone).
 
 ---
 
