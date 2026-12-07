@@ -18,6 +18,7 @@ Key facts:
 - [What is an agent development environment (ADE)?](https://opencognit.com/agent-development-environment/)
 - [Agent Workflows](https://opencognit.com/agent-workflows/)
 - [Agentic Ide](https://opencognit.com/agentic-ide/)
+- [App](https://opencognit.com/app/)
 - [Brain](https://opencognit.com/brain/)
 - [Claude Code](https://opencognit.com/claude-code/)
 - [Code Graph](https://opencognit.com/code-graph/)
