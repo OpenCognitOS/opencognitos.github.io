@@ -853,11 +853,22 @@ Without Tailscale, remote control only listens on your own computer (for trying 
 1. Turn on **Settings → Remote control**.
 2. Below it you see “Reachable in your tailnet at …” and a **QR code**.
 3. In the **OpenCognit app**, tap **Pair with your computer** and scan the QR code — the phone is paired.
-   Without the app, the phone camera works too: the page opens in the browser.
+   Without the app, the phone camera works too: the same app opens in the browser, same look,
+   same features. That's how remote control works on an **iPhone**.
 4. After pairing, the app explains the essentials in three short pages and asks whether it may
    notify you.
 
 If you set up Tailscale later, tap **Search again** in the settings.
+
+## iPhone
+
+There is no app in the App Store. On an iPhone, remote control runs as a web app that your computer
+serves itself — no server of ours in between:
+
+1. Install **Tailscale** on the iPhone and sign in with the same account as on your computer.
+2. Scan the QR code with the **Camera**. The app opens in Safari and is paired right away.
+3. In Safari, tap **Share → Add to Home Screen**. From then on it starts like an app, full screen
+   with its own icon.
 
 ## On the phone
 
@@ -929,7 +940,7 @@ Everything you type on the phone goes through the same [guardrails](https://open
 - **Notifications** come with the Android app: approvals, questions and finished agents, also with
   the screen locked. The app keeps a quiet connection to your computer open for this — no cloud in
   between. On some phones (e.g. Xiaomi) you also have to allow the app to **autostart**.
-- Without the app, short notices come through [ntfy](https://opencognit.com/docs/en/settings) (Settings → Notifications → To your phone).
+- On an iPhone and without the app, short notices come through [ntfy](https://opencognit.com/docs/en/settings) (Settings → Notifications → To your phone).
 
 ---
 
@@ -1335,7 +1346,7 @@ layouts). If you prefer the system frame (e.g. with a tiling window manager), st
 
 Source: https://opencognit.com/docs/en/license
 
-> Free tier, Pro license, updates and renewal.
+> Free tier, Pro license and updates.
 
 ## Free and Pro
 
@@ -1349,7 +1360,7 @@ Source: https://opencognit.com/docs/en/license
 Shells in the terminal panel do not count as agents. In euro countries Pro costs €129;
 Stripe shows your local currency at checkout.
 
-Pro is a **one-time purchase** — no subscription. It includes **12 months of updates**; the version you bought keeps working **forever**.
+Pro is a **one-time purchase** — no subscription. It includes **every update, forever** — there is nothing to renew.
 
 ## Entering your license
 
@@ -1363,11 +1374,6 @@ checked **offline** on your machine — there is no account and no sign-in.
 The app tells you when a new version is available; it is downloaded and installed only when you
 click. To check, the app reads a single version file from the OpenCognit server — without any
 identifier or license data. You can switch this off under **Settings → System**.
-
-## After your update period
-
-Your version keeps working **forever**. If a newer version is released after your update period,
-the app shows a notice instead of a download; a renewal gets it for you.
 
 ---
 

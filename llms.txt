@@ -61,6 +61,6 @@ Key facts:
 - [MCP servers](https://opencognit.com/docs/en/mcp): Which tool servers your CLIs have and which are connected right now — without typing /mcp.
 - [Keyboard shortcuts](https://opencognit.com/docs/en/shortcuts): All shortcuts at a glance. In the app press F1 at any time.
 - [Settings](https://opencognit.com/docs/en/settings): What you can configure in OpenCognit.
-- [License & updates](https://opencognit.com/docs/en/license): Free tier, Pro license, updates and renewal.
+- [License & updates](https://opencognit.com/docs/en/license): Free tier, Pro license and updates.
 - [Guardrails & agent protection](https://opencognit.com/docs/en/guardrails): How OpenCognit blocks dangerous commands or holds them for approval — for your input and for what agents run on their own.
 - [Privacy & security](https://opencognit.com/docs/en/security): What stays on your machine, what goes where, and how agents are limited.
