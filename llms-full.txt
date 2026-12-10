@@ -60,7 +60,8 @@ Source: https://opencognit.com/docs/en/getting-started
 
 - **Linux or Windows**
 - **At least one coding CLI** with its own access, e.g. Claude Code (Claude subscription) or Kimi Code.
-  Others: OpenAI Codex, Gemini CLI, Hermes Agent (with a model provider such as OpenRouter).
+  Others: OpenAI Codex, Gemini CLI, Hermes Agent (with a model provider such as OpenRouter), OpenCode,
+  GitHub Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor and Grok.
 - **git**, if you want to use the Git features
 
 OpenCognit does not ship any CLI. It detects installed CLIs automatically; each CLI keeps updating
@@ -261,6 +262,10 @@ A **thread** is an agent as a conversation instead of a terminal. You see answer
 | Claude Code | stream-json | model and thinking effort |
 | Kimi Code | ACP | model and thinking effort |
 | Hermes | ACP | every model of your provider (e.g. via OpenRouter) |
+| Gemini CLI, OpenCode, Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor, Grok | ACP | the models the CLI offers |
+
+Codex runs in the terminal only. Every thread gets the agent toolbox — preview, artifacts, editor and
+code graph — like a terminal session.
 
 ## Approvals
 
@@ -311,8 +316,10 @@ Claude Code, Kimi Code or Hermes. The choice applies to new chats; existing ones
 - **Hand off** work between agents
 - Read and maintain the **task board**
 
-It can put **Claude Code, Codex, Gemini CLI, Kimi and Hermes** to work — mixing them is encouraged:
-one builds, an agent from another vendor reviews.
+It can put **every installed CLI** to work — Claude Code, Codex, Gemini CLI, Kimi, Hermes, OpenCode,
+Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor and Grok — and picks by strength. Mixing them is
+encouraged: one builds, an agent from another vendor reviews. With the command check on, it starts
+Grok as a thread, so every step is checked.
 
 You confirm large start requests (many agents at once) beforehand. How many agents may run in total
 is set under **Settings → System**.
@@ -412,7 +419,7 @@ additionally in the grid.
 
 Source: https://opencognit.com/docs/en/harness
 
-> What your agents know, what they work with and what they may do — the same for Claude Code, Codex, Gemini CLI, Kimi and Hermes.
+> What your agents know, what they work with and what they may do — the same for every CLI.
 
 Every coding CLI ships its own "harness": its own instructions file, its own tools, its own approvals.
 Run five of them on one project and you get five rulebooks. OpenCognit puts one harness on top — the
@@ -423,7 +430,7 @@ something to do in the active project (● with the number of notes).
 
 ## Two layers
 
-- **Project layer: `AGENTS.md`** in the project folder. Codex, Kimi and Hermes read it directly, Claude
+- **Project layer: `AGENTS.md`** in the project folder. Codex, Kimi, Hermes and the other CLIs read it directly, Claude
   through a single `@AGENTS.md` line in `CLAUDE.md`, Gemini automatically in OpenCognit sessions. If that line is
   missing, Claude still gets `AGENTS.md` in OpenCognit sessions — added to its briefing, without changing the project. It
   belongs to the project and also works without OpenCognit (colleagues, CI).
@@ -1078,7 +1085,7 @@ Source: https://opencognit.com/docs/en/usage
 > Tokens of every CLI, API value, subscription savings — and the export for billing.
 
 The **Usage** page (left rail) counts what your agents use — from the local logs of the CLIs
-(Claude Code, Codex, Gemini CLI, Kimi Code). Numbers only; nothing leaves your machine. Claude deletes
+(Claude Code, Codex, Gemini CLI, Kimi Code, OpenCode, Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Grok). Numbers only; nothing leaves your machine. Claude deletes
 old histories after 30 days; OpenCognit keeps the totals.
 
 ## Period and project
@@ -1114,7 +1121,8 @@ accountant. In German the file uses semicolons and decimal commas, as German Exc
 
 ## Limits
 
-- Hermes keeps no readable usage log and does not appear here.
+- Hermes and Cursor keep no readable usage log and do not appear here.
+- Kiro stores no tokens; OpenCognit counts its rounds per model and folder.
 - Kimi does not store the model per session; OpenCognit counts the default model from the Kimi config.
 
 ## Agent scorecard
@@ -1138,13 +1146,28 @@ Source: https://opencognit.com/docs/en/clis
 
 > Which coding CLIs OpenCognit supports and how multiple accounts work.
 
-| CLI | Terminal | Thread | Conductor |
-|---|---|---|---|
-| Claude Code | ✓ | ✓ | ✓ |
-| Kimi Code | ✓ | ✓ | ✓ |
-| Hermes Agent | ✓ | ✓ | ✓ |
-| OpenAI Codex | ✓ | — | — |
-| Gemini CLI | ✓ | — | — |
+| CLI | Terminal | Command check in the terminal | Thread | Orchestrator chat |
+|---|---|---|---|---|
+| Claude Code | ✓ | ✓ | ✓ | ✓ |
+| OpenAI Codex | ✓ | ✓ | — | — |
+| Gemini CLI | ✓ | ✓ | ✓ | — |
+| Kimi Code | ✓ | ✓ | ✓ | ✓ |
+| Hermes Agent | ✓ | ✓ | ✓ | ✓ |
+| OpenCode | ✓ | ✓ | ✓ | — |
+| GitHub Copilot CLI | ✓ | ✓ | ✓ | — |
+| Mistral Vibe | ✓ | ✓ | ✓ | — |
+| Qwen Code | ✓ | ✓ | ✓ | — |
+| Kiro | ✓ | ✓ | ✓ | — |
+| Cursor | ✓ | ✓ | ✓ | — |
+| Grok | ✓ | — | ✓ | — |
+
+**Orchestrator chat** means the CLI the orchestrator itself runs on. The orchestrator can put every
+CLI in this table to work.
+
+**Grok** runs in the terminal without the command check: its current version runs every session in
+one shared background service, which ignores per-session settings. Your input is still checked. With
+the command check on, start Grok as a thread — there every step is checked — and the orchestrator
+does that by itself.
 
 You can also open a **plain terminal**.
 
@@ -1162,8 +1185,15 @@ login. You choose the account when starting; when one hits its limit, OpenCognit
 ## Quota
 
 The card at the bottom of the sidebar shows how much of your quota is used — for Claude Code from
-the CLI's own output, for **Kimi Code** (5 hours / 7 days) through Kimi's own query with your existing
-login. OpenCognit never refreshes a login.
+the CLI's own output; for **Codex**, **Kimi Code** (5 hours / 7 days), **Kiro** (credits) and **Grok**
+(day, week or month, depending on your plan) through each CLI's own query with your existing login.
+OpenCognit never refreshes a login.
+
+## Signing in
+
+Every CLI signs in by itself: start it once in a terminal (for example `kiro-cli login`, `agent login`
+for Cursor, or `qwen`). OpenCognit shows whether a CLI is signed in; if a thread needs a login, you see
+the CLI's own message.
 
 ## MCP servers
 
@@ -1183,7 +1213,7 @@ the skills per CLI are next to it in the **Skills** tab.
 
 ## What you see
 
-One row per server, one column per CLI (Claude Code, Kimi Code, Codex, Gemini CLI):
+One row per server, one column per CLI (every CLI except Hermes):
 
 - **active** — connected in a running session (Kimi reports it itself, with the number of tools)
 - **set up** — it's in the CLI's configuration
@@ -1206,7 +1236,8 @@ or that keeps running — it is part of the app.
   the app always knows which agent is asking.
 - **Your configuration stays untouched:** The entry only applies to sessions from OpenCognit. Nothing is
   written to `~/.claude`, `~/.codex` and so on; if you start the CLI yourself in a terminal, it isn't there.
-- **Which CLIs:** every CLI except Hermes — Claude Code, Codex, Gemini CLI, Kimi Code, OpenCode, Copilot CLI and Mistral Vibe.
+- **Which CLIs:** in the terminal every CLI except Hermes, Cursor and Grok — Claude Code, Codex, Gemini CLI, Kimi Code, OpenCode,
+  Copilot CLI, Mistral Vibe, Qwen Code and Kiro; in threads every engine.
 
 Its tools:
 
@@ -1408,8 +1439,9 @@ text too, line by line.
 ### 2. Commands an agent runs on its own
 
 This is the more important part: an agent does not type its commands into your terminal, it runs
-them **itself**. To check those as well, OpenCognit starts every **Claude Code, Codex, Gemini, Kimi and Hermes**
-session with a small check hook (all five CLIs offer an interface for it):
+them **itself**. To check those as well, OpenCognit starts every terminal session of **Claude Code,
+Codex, Gemini, Kimi, Hermes, OpenCode, Copilot CLI, Mistral Vibe, Qwen Code, Kiro and Cursor** with a
+small check hook (each of these CLIs offers an interface for it):
 
 1. Before Claude runs a shell command, it asks the hook.
 2. The hook asks OpenCognit — over a local connection that is valid for this session only.
@@ -1444,6 +1476,15 @@ Settings you change **inside** a Kimi or Hermes session started from OpenCognit 
 and only apply there. Change permanent settings in your own configuration as usual — OpenCognit
 picks them up on the next start. If you have your own hooks in Hermes, or hooks in Kimi in the short
 form (`hooks = [ … ]`), the session starts without the check hook so nothing of yours is overwritten.
+
+**OpenCode, Copilot CLI, Mistral Vibe, Qwen Code, Kiro and Cursor:** same principle — OpenCode gets
+a plugin, the others a configuration folder or settings file of their own for that session (Kiro an
+agent of its own named `opencognit`, based on your default agent). Your own configuration stays
+untouched. OpenCode, Copilot, Qwen Code and Cursor can ask you themselves; for Mistral Vibe and Kiro an
+approval rule becomes a refusal until you allow it in the app.
+
+**Grok** has no command check in the terminal (its shared background service ignores per-session
+settings); only your input is checked there. Run Grok as a thread to have every step checked.
 
 The same hook briefly reports every file read or change to OpenCognit — so the
 [Graph](https://opencognit.com/docs/en/kosmos) shows live what the agents are working on.
@@ -1588,8 +1629,8 @@ The notification bell at the top right also shows open approvals.
 
 ## Limits
 
-- The agent hook covers **Claude Code, Codex, Gemini, Kimi and Hermes** in the terminal; in
-  threads, guardrails apply through the approval cards.
+- The agent hook covers every CLI in the terminal except **Grok**; in threads, guardrails apply
+  through the approval cards for every engine.
 - **Download first, run later:** if an agent downloads a file (`curl -o`, `wget`, `curl … > file`)
   and later runs it in the same session (`bash`, `sh`, `./file`, `python` …), that needs approval
   ("Downloaded script") — even though each command looks harmless on its own.

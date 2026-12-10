@@ -45,7 +45,7 @@ Key facts:
 - [Workflow](https://opencognit.com/docs/en/workflow): Give a task, review the result, accept it — with the task bar, review card, inbox and status bar.
 - [Threads & approvals](https://opencognit.com/docs/en/threads): Conversations with agents where every step is visible and risky actions wait for you.
 - [Conductor](https://opencognit.com/docs/en/orchestrator): An agent that starts other agents and hands them tasks.
-- [Harness](https://opencognit.com/docs/en/harness): What your agents know, what they work with and what they may do — the same for Claude Code, Codex, Gemini CLI, Kimi and Hermes.
+- [Harness](https://opencognit.com/docs/en/harness): What your agents know, what they work with and what they may do — the same for every CLI.
 - [Graph](https://opencognit.com/docs/en/kosmos): Five views of your project — knowledge, planning, tasks live, result and the code itself. Each answers one question.
 - [Editor, search & Git](https://opencognit.com/docs/en/editor-git): Edit files — next to the terminals or on their own, with before/after —, search the project, review changes and commit.
 - [Tasks & routines](https://opencognit.com/docs/en/tasks): Task board with dependencies and recurring routines.
