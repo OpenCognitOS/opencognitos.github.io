@@ -1353,7 +1353,7 @@ Source: https://opencognit.com/docs/en/license
 | | Free | Pro |
 |---|---|---|
 | Agents at the same time | 4 | unlimited |
-| Workspaces | 2 | unlimited |
+| Projects | 2 | unlimited |
 | Features | all core features | all |
 | Price | $0 | $129 one-time |
 
