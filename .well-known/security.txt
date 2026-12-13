@@ -1,0 +1,5 @@
+Contact: mailto:support@opencognit.com
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://opencognit.com/.well-known/security.txt
+Policy: https://opencognit.com/security/
