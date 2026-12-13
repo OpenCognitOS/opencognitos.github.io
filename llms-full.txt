@@ -1078,6 +1078,87 @@ artifact.
 
 ---
 
+# Plugins
+
+Source: https://opencognit.com/docs/en/plugins
+
+> Extend OpenCognit — commands, task sources, notifications, themes and panels, each plugin sandboxed with visible permissions.
+
+The **Plugins** page (left rail) extends OpenCognit: new commands in the palette, tasks from other
+services, notifications to Slack, Telegram or Mattermost, themes and small tools in the side panel. Each
+plugin runs sandboxed and may only do what you confirm when you install it.
+
+## Install
+
+- **Catalog:** at the top you find **Recommended**, **Recently added**, **By OpenCognit** (reviewed and
+  signed) and **Community** (reviewed, by other developers). Filter by category, search by name or author.
+- **Details** opens the plugin's page: description, preview, what it adds, what it can access, version,
+  license and repository.
+- **Review and install** shows exactly what the plugin may do first. It only runs after **Install**.
+- **Add plugin** (top right) loads your own plugins **from a Git address** (public repo) or **from a
+  folder**. Those are marked “not reviewed” — only install what you know.
+
+## What plugins add
+
+| Kind | Where you find it |
+|---|---|
+| **Commands** | Command palette (`Ctrl+K`), e.g. “GitLab issues: fetch” |
+| **Task sources** | Todoist, Trello, Asana, GitLab, Jira Server, Gitea/Forgejo, ClickUp, Notion, Sentry → tasks on the [board](https://opencognit.com/docs/en/tasks) |
+| **Notifications** | A message when an agent is done or asks something: Telegram, Slack, Discord, ntfy, Pushover, Google Chat, Mattermost |
+| **Themes** | Settings → Appearance, e.g. Dracula, Nord, Catppuccin, Tokyo Night |
+| **Panels** | Side panel on the right, **Plugins** tab |
+
+## Panels in the side panel
+
+Plugins with a panel (for example Notes, Dev Toolbox, Pomodoro) appear in the side panel under the
+**Plugins** tab. The tab shows the selected panel; clicking it opens the list of all panels. **…** in the
+header reloads a panel or jumps to the plugin's details. Panels follow the colors of your style.
+
+## Settings and tokens
+
+Many plugins need a setting, such as an access token or a workspace. Enter it on the details page under
+**Settings**. Tokens are stored encrypted in your system keyring, never in plain text; a saved token is
+not shown again (leave the field empty to keep it).
+
+## Your own server
+
+Some plugins can work with a server you run yourself — GitLab, Jira Server, Gitea/Forgejo or Mattermost,
+for example. The install dialog then says “Connect to an address you enter yourself”. That alone allows
+nothing:
+
+1. Enter the address in the plugin's settings, e.g. `gitlab.example.com`, and save.
+2. OpenCognit asks right at the field: **Allow the plugin to connect to this address?** Only after
+   **Allow and save** may it connect there.
+3. “Can access” then lists the address as “entered by you”; the log records the approval.
+
+Rules: exactly one address per field, `https` only, no path or credentials. Addresses on your own network
+or this computer (`192.168.…`, `….local`) need a port, e.g. `192.168.1.20:3000` — then `http` works too,
+but only on exactly that port. Changing the address asks again; clearing the field revokes access at once.
+
+## Permissions and security
+
+Every plugin runs in its own hidden window without access to files, the terminal or the network. What it
+may do is declared in its manifest and shown before you install:
+
+- **Agents:** see which run and when they finish — or send them messages (checked by the
+  [guardrails](https://opencognit.com/docs/en/guardrails)).
+- **Tasks:** read the board, or create and change tasks.
+- **Network:** only to the hosts it names (and your confirmed own address), never to others.
+- **Never:** read or write files, run commands, see other plugins or your CLI configuration.
+
+If an update wants more permissions than before, OpenCognit pauses the plugin until you agree
+(**Review permissions**). **What did it do?** on the details page shows each plugin's log. **…** at the
+top right pauses all plugins at once and starts them again.
+
+## Write your own
+
+Two files in a folder are enough: `opencognit-plugin.json` (name, permissions, what it contributes) and
+`plugin.js`. **Add plugin → From folder** starts it in developer mode; every change reloads it. Guide, API
+and examples: [github.com/OpenCognitOS/opencognit-plugins](https://github.com/OpenCognitOS/opencognit-plugins).
+Plugins there are MIT licensed; they join the catalog after a review.
+
+---
+
 # Usage
 
 Source: https://opencognit.com/docs/en/usage
@@ -1668,6 +1749,8 @@ sends over the network:
 |---|---|---|
 | At start and every 6 hours | `github.com` (release repo) | Fetches the version file and its signature, without any identifier. Can be switched off in Settings → Updates |
 | With the update check | `opencognit.com` | Fetches the price table for the usage dashboard. Off when the update check is off |
+| Only on the Plugins page | `opencognit.com` | Fetches the signed plugin catalog and its preview images, no identifier |
+| Only for installed plugins | the hosts each plugin names | What the plugin needs for its service — shown before install, addresses of your own only after you confirm them ([Plugins](https://opencognit.com/docs/en/plugins)) |
 | Before an agent installs a package | `registry.npmjs.org`, `pypi.org` | The package name, to check whether it exists and how old it is |
 | Once a day and on “Check now” under Settings → System (off with “Check for updates automatically”) | `registry.npmjs.org` | Only the package names of Claude Code, Codex and Gemini CLI, to learn the latest version |
 | Only on the Skills page | `skills.sh`, `api.github.com`, `github.com` | Your search term; installing clones the skill's repository |

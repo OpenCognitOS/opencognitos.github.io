@@ -23,6 +23,7 @@ Key facts:
 - [Claude Code](https://opencognit.com/claude-code/)
 - [Code Graph](https://opencognit.com/code-graph/)
 - [Codex](https://opencognit.com/codex/)
+- [Compare](https://opencognit.com/compare/)
 - [Copilot CLI](https://opencognit.com/copilot-cli/)
 - [Gemini CLI](https://opencognit.com/gemini-cli/)
 - [Guardrails](https://opencognit.com/guardrails/)
@@ -31,6 +32,7 @@ Key facts:
 - [Mistral Vibe](https://opencognit.com/mistral-vibe/)
 - [Opencode](https://opencognit.com/opencode/)
 - [Orchestrator](https://opencognit.com/orchestrator/)
+- [Security](https://opencognit.com/security/)
 - [Usage](https://opencognit.com/usage/)
 - [Changelog](https://opencognit.com/changelog/)
 
@@ -53,6 +55,7 @@ Key facts:
 - [Remote control from your phone](https://opencognit.com/docs/en/remote): Follow and drive sessions on the go and approve commands — through your own tailnet.
 - [Local models](https://opencognit.com/docs/en/local-models): Codex with Ollama on your own computer — and workspaces where cloud CLIs are blocked.
 - [Artifacts](https://opencognit.com/docs/en/artifacts): Pages, reports, diagrams, images and videos from your agents in one place, with versions.
+- [Plugins](https://opencognit.com/docs/en/plugins): Extend OpenCognit — commands, task sources, notifications, themes and panels, each plugin sandboxed with visible permissions.
 - [Usage](https://opencognit.com/docs/en/usage): Tokens of every CLI, API value, subscription savings — and the export for billing.
 
 ## Reference
