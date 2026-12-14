@@ -1,46 +1,47 @@
 1:"$Sreact.fragment"
-3:I[27880,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js","/_next/static/chunks/14ugrkv0hl8qn.js","/_next/static/chunks/31wzn6r5j0tte.js","/_next/static/chunks/0ye5x5srs7cvo.js","/_next/static/chunks/3wl6lu9l5y805.js","/_next/static/chunks/335jok-e8326-.js"],"FeaturePage"]
+3:I[27880,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js","/_next/static/chunks/14ugrkv0hl8qn.js","/_next/static/chunks/31wzn6r5j0tte.js","/_next/static/chunks/1tkrzfkhlsbql.js","/_next/static/chunks/3a6gqs64pqrix.js","/_next/static/chunks/335jok-e8326-.js"],"FeaturePage"]
 4:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"OutletBoundary"]
 5:"$Sreact.suspense"
 9:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"ViewportBoundary"]
 a:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"MetadataBoundary"]
 :HL["/_next/static/chunks/0vu24i0rsuwk0.css","style"]
 2:T4ca,{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Was, wenn ich einen Push erlauben will?","acceptedAnswer":{"@type":"Answer","text":"Klick in der Karte auf Einmal erlauben oder Für die Session erlauben. Ablehnen schickt dem Agenten eine Absage mit Begründung."}},{"@type":"Question","name":"Kann ein Agent eine Regel umgehen?","acceptedAnswer":{"@type":"Answer","text":"Befehle werden vorher ausgepackt (bash -c, eval, $(…), Variablen), und der Agent bekommt eine Absage mit der Bitte, sie nicht zu umgehen."}},{"@type":"Question","name":"Ändert das meine CLI-Einstellungen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der Hook kommt nur in Sessions, die OpenCognit startet; ~/.claude, ~/.codex und ~/.gemini bleiben unberührt."}},{"@type":"Question","name":"Kann ich eigene Regeln anlegen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Jede Regel ist ein regulärer Ausdruck mit Stufe — eigene legst du unter Einstellungen → Guardrails an."}},{"@type":"Question","name":"Was kostet es?","acceptedAnswer":{"@type":"Answer","text":"Kostenlos mit bis zu 4 Agenten und 2 Projekten. Pro kaufst du einmal — kein Abo zusätzlich zu deinem Tarif."}}]}8:X
-23:X
-23:C
-0:{"buildId":"XsEhRfCSboRF08XgM80D9","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"slug":"guardrails","language":"de","stats":{"stars":184,"downloads":1098}}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0vu24i0rsuwk0.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/14ugrkv0hl8qn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/31wzn6r5j0tte.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/0ye5x5srs7cvo.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/3wl6lu9l5y805.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/335jok-e8326-.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e0c09"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Guardrails für KI-Coding-Agenten — rm -rf blocken, git push zur Freigabe | OpenCognit"}],["$","meta","1",{"name":"description","content":"OpenCognit prüft jeden Shell-Befehl von Claude Code, Codex, Gemini, Kimi und Hermes, bevor er läuft: git reset --hard und rm -rf blocken, git push und Deployments zur Freigabe halten, Commits nach Schlüsseln durchsuchen. Linux, Windows & macOS."}],["$","link","2",{"rel":"author","href":"https://opencognit.com"}],["$","meta","3",{"name":"author","content":"OpenCognit"}],["$","meta","4",{"name":"keywords","content":"ADE,agent development environment,agentic development environment,ADE for Claude Code,safe ADE,run multiple Claude Code sessions,parallel Claude Code,Claude Code desktop app,Claude Code GUI,Codex desktop app,Gemini CLI desktop,coding agent manager,git worktrees for agents,AI IDE,IDE for coding agents,multi-agent coding,parallel coding agents,coding agents,Claude Code,OpenAI Codex,Gemini CLI,Kimi Code,Hermes Agent,agent orchestration,AI guardrails,local-first,no telemetry,one-time purchase"}],["$","meta","5",{"name":"creator","content":"OpenCognit"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://opencognit.com/de/guardrails/"}],["$","link","8",{"rel":"alternate","hrefLang":"en","href":"https://opencognit.com/guardrails/"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e"]}]}]}],"$L1f"]}],"isPartial":"$@20","staleTime":"$8","varyParams":null},{"rsc":"$L21","isPartial":"$@22","staleTime":"$8","varyParams":"$23"},{"rsc":"$L24","isPartial":"$@25","staleTime":"$8","varyParams":"$23"}],"isUpgradeableISRFallback":false,"a":"$@26","rootVaryParams":null,"needsRuntimeRequest":"$@27"}
-28:I[27201,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"IconMark"]
-29:I[39756,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"default"]
-2a:I[37457,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"default"]
+24:X
+24:C
+0:{"buildId":"fO6OGJM-Zczc9AXzVBsvx","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"slug":"guardrails","language":"de","stats":{"stars":184,"downloads":1098}}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0vu24i0rsuwk0.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/14ugrkv0hl8qn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/31wzn6r5j0tte.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1tkrzfkhlsbql.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/3a6gqs64pqrix.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/335jok-e8326-.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e0c09"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Guardrails für KI-Coding-Agenten — rm -rf blocken, git push zur Freigabe | OpenCognit"}],["$","meta","1",{"name":"description","content":"OpenCognit prüft jeden Shell-Befehl von Claude Code, Codex, Gemini, Kimi und Hermes, bevor er läuft: git reset --hard und rm -rf blocken, git push und Deployments zur Freigabe halten, Commits nach Schlüsseln durchsuchen. Linux, Windows & macOS."}],["$","link","2",{"rel":"author","href":"https://opencognit.com"}],["$","meta","3",{"name":"author","content":"OpenCognit"}],["$","meta","4",{"name":"keywords","content":"ADE,ADE for agents,ADE for AI agents,ADE for coding agents,agent development environment,agentic development environment,ADE for Claude Code,safe ADE,run multiple Claude Code sessions,parallel Claude Code,Claude Code desktop app,Claude Code GUI,Codex desktop app,Gemini CLI desktop,coding agent manager,git worktrees for agents,AI IDE,IDE for coding agents,multi-agent coding,parallel coding agents,coding agents,Claude Code,OpenAI Codex,Gemini CLI,Kimi Code,Hermes Agent,agent orchestration,AI guardrails,local-first,no telemetry,one-time purchase"}],["$","meta","5",{"name":"creator","content":"OpenCognit"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://opencognit.com/de/guardrails/"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f"]}]}]}],"$L20"]}],"isPartial":"$@21","staleTime":"$8","varyParams":null},{"rsc":"$L22","isPartial":"$@23","staleTime":"$8","varyParams":"$24"},{"rsc":"$L25","isPartial":"$@26","staleTime":"$8","varyParams":"$24"}],"isUpgradeableISRFallback":false,"a":"$@27","rootVaryParams":null,"needsRuntimeRequest":"$@28"}
+29:I[27201,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"IconMark"]
+2a:I[39756,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"default"]
+2b:I[37457,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"default"]
 6:null
-b:["$","link","9",{"rel":"alternate","hrefLang":"de","href":"https://opencognit.com/de/guardrails/"}]
-c:["$","link","10",{"rel":"alternate","hrefLang":"x-default","href":"https://opencognit.com/guardrails/"}]
-d:["$","meta","11",{"property":"og:title","content":"Guardrails für KI-Coding-Agenten — rm -rf blocken, git push zur Freigabe | OpenCognit"}]
-e:["$","meta","12",{"property":"og:description","content":"OpenCognit prüft jeden Shell-Befehl von Claude Code, Codex, Gemini, Kimi und Hermes, bevor er läuft: git reset --hard und rm -rf blocken, git push und Deployments zur Freigabe halten, Commits nach Schlüsseln durchsuchen. Linux, Windows & macOS."}]
-f:["$","meta","13",{"property":"og:url","content":"https://opencognit.com/de/guardrails/"}]
-10:["$","meta","14",{"property":"og:locale","content":"de_DE"}]
-11:["$","meta","15",{"property":"og:image","content":"https://opencognit.com/antik/seo/waechter.jpg"}]
-12:["$","meta","16",{"property":"og:image:width","content":"2400"}]
-13:["$","meta","17",{"property":"og:image:height","content":"1256"}]
-14:["$","meta","18",{"property":"og:type","content":"website"}]
-15:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
-16:["$","meta","20",{"name":"twitter:title","content":"Guardrails für KI-Coding-Agenten — rm -rf blocken, git push zur Freigabe | OpenCognit"}]
-17:["$","meta","21",{"name":"twitter:description","content":"OpenCognit prüft jeden Shell-Befehl von Claude Code, Codex, Gemini, Kimi und Hermes, bevor er läuft: git reset --hard und rm -rf blocken, git push und Deployments zur Freigabe halten, Commits nach Schlüsseln durchsuchen. Linux, Windows & macOS."}]
-18:["$","meta","22",{"name":"twitter:image","content":"https://opencognit.com/antik/seo/waechter.jpg"}]
-19:["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}]
-1a:["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}]
-1b:["$","link","25",{"rel":"icon","href":"/favicon-48x48.png","sizes":"48x48","type":"image/png"}]
-1c:["$","link","26",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}]
-1d:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
-1e:["$","$L28","28",{}]
-1f:["$","meta",null,{"name":"next-size-adjust","content":""}]
-21:["$","$1","c",{"children":[null,["$","$L29",null,{"parallelRouterKey":"children","template":["$","$L2a",null,{}]}]]}]
-24:["$","$1","c",{"children":[null,["$","$L29",null,{"parallelRouterKey":"children","template":["$","$L2a",null,{}]}]]}]
-27:true
+b:["$","link","8",{"rel":"alternate","hrefLang":"en","href":"https://opencognit.com/guardrails/"}]
+c:["$","link","9",{"rel":"alternate","hrefLang":"de","href":"https://opencognit.com/de/guardrails/"}]
+d:["$","link","10",{"rel":"alternate","hrefLang":"x-default","href":"https://opencognit.com/guardrails/"}]
+e:["$","meta","11",{"property":"og:title","content":"Guardrails für KI-Coding-Agenten — rm -rf blocken, git push zur Freigabe | OpenCognit"}]
+f:["$","meta","12",{"property":"og:description","content":"OpenCognit prüft jeden Shell-Befehl von Claude Code, Codex, Gemini, Kimi und Hermes, bevor er läuft: git reset --hard und rm -rf blocken, git push und Deployments zur Freigabe halten, Commits nach Schlüsseln durchsuchen. Linux, Windows & macOS."}]
+10:["$","meta","13",{"property":"og:url","content":"https://opencognit.com/de/guardrails/"}]
+11:["$","meta","14",{"property":"og:locale","content":"de_DE"}]
+12:["$","meta","15",{"property":"og:image","content":"https://opencognit.com/antik/seo/waechter.jpg"}]
+13:["$","meta","16",{"property":"og:image:width","content":"2400"}]
+14:["$","meta","17",{"property":"og:image:height","content":"1256"}]
+15:["$","meta","18",{"property":"og:type","content":"website"}]
+16:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
+17:["$","meta","20",{"name":"twitter:title","content":"Guardrails für KI-Coding-Agenten — rm -rf blocken, git push zur Freigabe | OpenCognit"}]
+18:["$","meta","21",{"name":"twitter:description","content":"OpenCognit prüft jeden Shell-Befehl von Claude Code, Codex, Gemini, Kimi und Hermes, bevor er läuft: git reset --hard und rm -rf blocken, git push und Deployments zur Freigabe halten, Commits nach Schlüsseln durchsuchen. Linux, Windows & macOS."}]
+19:["$","meta","22",{"name":"twitter:image","content":"https://opencognit.com/antik/seo/waechter.jpg"}]
+1a:["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}]
+1b:["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}]
+1c:["$","link","25",{"rel":"icon","href":"/favicon-48x48.png","sizes":"48x48","type":"image/png"}]
+1d:["$","link","26",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}]
+1e:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
+1f:["$","$L29","28",{}]
+20:["$","meta",null,{"name":"next-size-adjust","content":""}]
+22:["$","$1","c",{"children":[null,["$","$L2a",null,{"parallelRouterKey":"children","template":["$","$L2b",null,{}]}]]}]
+25:["$","$1","c",{"children":[null,["$","$L2a",null,{"parallelRouterKey":"children","template":["$","$L2b",null,{}]}]]}]
+28:true
 8:300
 8:C
-26:0
-20:"$undefined"
-22:"$undefined"
-25:"$undefined"
+27:0
+23:"$undefined"
+26:"$undefined"
 7:"$undefined"
+21:"$undefined"
