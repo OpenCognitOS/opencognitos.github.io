@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "asOf": "2026-12-14",
+  "claude": {
+    "models": [
+      {
+        "value": "claude-opus-5-5",
+        "label": "Opus 5.5"
+      },
+      {
+        "value": "claude-sonnet-5-5",
+        "label": "Sonnet 5.5"
+      },
+      {
+        "value": "claude-fable-5-2",
+        "label": "Fable 5.2"
+      },
+      {
+        "value": "claude-haiku-5-5",
+        "label": "Haiku 5.5"
+      }
+    ],
+    "efforts": [
+      {
+        "value": "low",
+        "label": "Low"
+      },
+      {
+        "value": "medium",
+        "label": "Medium"
+      },
+      {
+        "value": "high",
+        "label": "High"
+      },
+      {
+        "value": "xhigh",
+        "label": "Extra High"
+      },
+      {
+        "value": "max",
+        "label": "Max"
+      }
+    ]
+  },
+  "contextWindows": [
+    {
+      "match": "(fable|mythos)-5",
+      "tokens": 1000000
+    },
+    {
+      "match": "(opus|sonnet|haiku)-5",
+      "tokens": 1000000
+    },
+    {
+      "match": "haiku-4|haiku-3|claude-3",
+      "tokens": 200000
+    }
+  ],
+  "notices": []
+}
