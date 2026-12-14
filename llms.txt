@@ -21,6 +21,7 @@ Key facts:
 - [App](https://opencognit.com/app/)
 - [Brain](https://opencognit.com/brain/)
 - [Claude Code](https://opencognit.com/claude-code/)
+- [CLI](https://opencognit.com/cli/)
 - [Code Graph](https://opencognit.com/code-graph/)
 - [Codex](https://opencognit.com/codex/)
 - [Compare](https://opencognit.com/compare/)
