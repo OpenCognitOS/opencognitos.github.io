@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-14",
   "prices": [
     {
       "group": "opencode",
@@ -32,6 +32,16 @@
     },
     {
       "group": "opencode",
+      "match": "minimax",
+      "label": "MiniMax M4",
+      "input": 0.8,
+      "output": 3.1,
+      "cacheReadFactor": 0.1,
+      "cacheWriteFactor": 1,
+      "estimate": true
+    },
+    {
+      "group": "opencode",
       "match": "glm-?5[-.]3-?flashx",
       "label": "GLM-5.3 FlashX",
       "input": 0.37,
@@ -53,7 +63,7 @@
     {
       "group": "opencode",
       "match": "glm",
-      "label": "GLM-5.3 (und sonstige GLM)",
+      "label": "GLM-5.4 / 5.3 (und sonstige GLM)",
       "input": 1.4,
       "output": 4.4,
       "cacheReadFactor": 0.2,
@@ -489,6 +499,14 @@
     },
     {
       "group": "codex",
+      "match": "gpt-6\\.3-astra",
+      "label": "GPT-6.3 Astra",
+      "input": 8,
+      "output": 40,
+      "cacheReadFactor": 0.05
+    },
+    {
+      "group": "codex",
       "match": "gpt-6\\.2-astra",
       "label": "GPT-6.2 Astra",
       "input": 8,
@@ -688,6 +706,39 @@
       "cacheReadFactor": 0.1,
       "estimate": true,
       "fallback": true
+    },
+    {
+      "group": "gemini",
+      "match": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "input": 4,
+      "output": 20,
+      "cacheReadFactor": 0.05,
+      "since": "2026-12-01"
+    },
+    {
+      "group": "gemini",
+      "match": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "input": 2,
+      "output": 10,
+      "cacheReadFactor": 0.05
+    },
+    {
+      "group": "gemini",
+      "match": "gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "input": 3,
+      "output": 15,
+      "cacheReadFactor": 0.05
+    },
+    {
+      "group": "gemini",
+      "match": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "input": 1.5,
+      "output": 7.5,
+      "cacheReadFactor": 0.1
     },
     {
       "group": "gemini",
