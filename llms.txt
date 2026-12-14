@@ -26,6 +26,7 @@ Key facts:
 - [Codex](https://opencognit.com/codex/)
 - [Compare](https://opencognit.com/compare/)
 - [Copilot CLI](https://opencognit.com/copilot-cli/)
+- [Enterprise](https://opencognit.com/enterprise/)
 - [Gemini CLI](https://opencognit.com/gemini-cli/)
 - [Guardrails](https://opencognit.com/guardrails/)
 - [Hermes](https://opencognit.com/hermes/)
