@@ -154,7 +154,17 @@ VS Code, independent of the agents. Several shells as tabs; drag the top edge to
 - **Ports** — every local server a terminal starts (e.g. `npm run dev` → `localhost:3000`), with a
   green dot while it runs: **Open in browser**, **Copy**, **Stop**.
 - **Problems** — failing tests and crashed agents of the project, with **Let it fix**.
-- Top right: new shell, **split** (two shells side by side), **kill**, **maximize**.
+- Top right: **▶ scripts** (from `package.json` or a Makefile, each script in its own tab), new shell,
+  **split** (two shells side by side), **kill**, **maximize**. Double-click a tab to rename it.
+- **Ctrl+F** searches the terminal (Enter = next, Shift+Enter = previous match).
+- **Right-click** opens a menu: copy, paste, select all, find, clear — and **send selection to agent**:
+  select an error message and hand it to an agent of the project in one click.
+- **Ctrl+click** an address to open it in the app’s browser, a file path like `src/app.ts:42` to open the
+  file in the editor at that line — in every terminal, the agents’ too.
+
+CLI updates and installs from the settings run here as well, in their own tab. When your CLIs have new
+versions, **“CLI updates”** shows at the far right of the status bar — click it for the list with
+**Update**.
 
 When the conductor starts a dev server, it lands here — the grid stays reserved for agents.
 
@@ -1174,24 +1184,32 @@ old histories after 30 days; OpenCognit keeps the totals.
 At the top pick **Today**, **7 days**, **30 days** or **All** and a **project** (or all of them).
 Clicking a project in the list filters as well.
 
-## Key figures
+## Overview
 
-- **Tokens** — input and output together.
-- **API value** — what the same usage would cost through the API at list prices.
-- **Subscription savings** — API value minus your subscription price for the period (enter it below).
-- **From cache** — the share of input that came from the cache.
-- **Processed locally** — tokens of [local models](https://opencognit.com/docs/en/local-models) (Ollama, LM Studio). They
-  cost nothing and count as €0 in the API value; the list by model shows “(local)”.
+- **Key figures** at the top: API value, tokens, replies and share from cache, each with a mini trend and
+  the change against the previous period (only when that period was fully tracked).
+- **Trend:** value or tokens over time, the peak labelled, the split per CLI on hover.
+- **When you work:** a week grid of the last 6 weeks.
+- **Today:** what ran today, live with the number of working agents.
+- **OpenCognit noticed** and the **workflow coach:** hints from your numbers (model choice, cache, local
+  models), all computed locally.
+- **Where the tokens go**, the **split** by CLI, model or project, **efficiency** (0–100), plus tables by
+  model and by project.
 
-Below: tokens per day as a chart, split by **project** and by **model**.
+## Prices and subscriptions
 
-## Subscriptions, currency, prices
+The **Prices** tab shows what the numbers are based on:
 
-- **Subscriptions:** enter the monthly price of your subscriptions (US dollars) — OpenCognit computes
-  the savings from it. For Claude the app suggests your plan's price.
-- **Currency and rate:** show euros or US dollars.
-- **Price table:** official list prices per model; Kimi is estimated. You can enter your own prices per
-  row. The app fetches new prices with the update check, without a new version.
+- **Price table:** first only the models you use, with the value that ran through each row (“All” shows
+  the rest, plus a search). Cache reads as a price per million. Enter your own price per row and reset it
+  per row; it applies right away, also to past usage. New list prices arrive with the update check.
+- **Local on your computer:** [local models](https://opencognit.com/docs/en/local-models) with tokens and replies, $0.
+  Recognised: Ollama names like `qwen3-coder:30b` (also via Claude Code), OpenCode with `ollama/` or
+  `lmstudio/`, Codex with `--oss`. Ollama cloud models (`…:cloud`) don’t count as local.
+- **How OpenCognit calculates:** tokens × list price = API value, with your numbers.
+- **Subscriptions:** monthly price per CLI (US dollars), and how much value they returned in the last
+  30 days.
+- **Currency:** euros or US dollars, with the rate.
 
 ## Export as CSV
 
@@ -1206,18 +1224,13 @@ accountant. In German the file uses semicolons and decimal commas, as German Exc
 - Kiro stores no tokens; OpenCognit counts its rounds per model and folder.
 - Kimi does not store the model per session; OpenCognit counts the default model from the Kimi config.
 
-## Agent scorecard
+## Scorecard
 
-Below the tables, the **agent scorecard** shows how well each CLI solved the orchestrator's tasks — measured by
-the test gate, for the selected period and project:
-
-- **Green first try** — share of tasks whose tests were green at the first report
-- **Green overall** — green, also after fix rounds
-- **Avg rounds** — how often OpenCognit had to send red tests back to the agent
-- **Avg time** and **Stuck** (blocked, question, no report or failed)
-
-The most reliable CLI is marked. The orchestrator sees the same numbers (tool `agent_scorecard`) and uses them
-when choosing an agent. The log stays on your machine.
+The **Scorecard** page (left rail) compares your agents: one card per CLI with a grade A–C (A from 85 of
+100 points, B from 65). Results count for half (tests after each run, the orchestrator’s test gate), plus
+reliability (crashes, stuck tasks), safety (guardrail stops) and cost per reply. A grade appears from
+3 test runs. Below: **which agent fits what**, the **variant duel** (whose variant you adopted) and
+**tests green** over 8 weeks. Everything comes from the app’s local logs.
 
 ---
 
@@ -1416,7 +1429,9 @@ Open the settings with **Ctrl+,**. Search every section at the top left.
 - **Accounts** — several accounts per CLI.
 - **Limit detection** — text patterns OpenCognit uses to recognize a reached limit.
 - **Steering** — when input is sent to a working agent.
-- **Terminal** — buffer size per session.
+- **Terminal** — shell for plain terminals (system or custom), font size, line height, GPU, colour
+  contrast, scroll speed, copy on select, paste on right-click (otherwise a menu), word separators,
+  scrollback lines and buffer per session. Changes apply right away.
 - **Security** — all protection switches in one place: guardrails on/off, check agent commands,
   snapshots before every agent round, test light, **test guard** (Off / Report / Strict) and
   “Threads: only ask for risky actions”. The top line tells you if anything is switched off.
