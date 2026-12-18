@@ -1,47 +1,51 @@
 1:"$Sreact.fragment"
-3:I[27880,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js","/_next/static/chunks/14ugrkv0hl8qn.js","/_next/static/chunks/42fukz5_yr0a3.js","/_next/static/chunks/1tkrzfkhlsbql.js","/_next/static/chunks/2vkqu3p7irwif.js","/_next/static/chunks/3bb9_6tl11oag.js"],"FeaturePage"]
-4:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"OutletBoundary"]
+3:I[27880,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js","/_next/static/chunks/14ugrkv0hl8qn.js","/_next/static/chunks/3b7_knuy44pkg.js","/_next/static/chunks/1tkrzfkhlsbql.js","/_next/static/chunks/0x50a9lpnci5f.js","/_next/static/chunks/3bb9_6tl11oag.js"],"FeaturePage"]
+4:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"OutletBoundary"]
 5:"$Sreact.suspense"
-9:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"ViewportBoundary"]
-a:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"MetadataBoundary"]
+9:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"ViewportBoundary"]
+a:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"MetadataBoundary"]
 :HL["/_next/static/chunks/0vu24i0rsuwk0.css","style"]
+:HL["/_next/static/chunks/0m10zedhr74my.css","style"]
 2:T4d2,{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Brauche ich einen Anthropic-API-Schlüssel?","acceptedAnswer":{"@type":"Answer","text":"Nein. OpenCognit startet das Claude Code, das du schon installiert hast, mit deinem eigenen Login und Abo."}},{"@type":"Question","name":"Ändert OpenCognit meine Claude-Einstellungen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Sessions starten mit einer eigenen Einstellungsdatei für die Befehlsprüfung; dein ~/.claude bleibt, wie es ist."}},{"@type":"Question","name":"Geht mein Code noch woanders hin?","acceptedAnswer":{"@type":"Answer","text":"Nur dorthin, wohin Claude Code ihn selbst schickt. OpenCognit hat keine Telemetrie und kein Konto — alles andere bleibt auf deinem Rechner."}},{"@type":"Question","name":"Läuft es auf macOS?","acceptedAnswer":{"@type":"Answer","text":"Ja, als Beta für Macs mit Apple Silicon — Installation mit einem Terminal-Befehl. Linux und Windows sind voll unterstützt."}},{"@type":"Question","name":"Was kostet es?","acceptedAnswer":{"@type":"Answer","text":"Kostenlos mit bis zu 4 Agenten und 2 Projekten. Pro kaufst du einmal — kein Abo zusätzlich zu deinem Claude-Tarif."}}]}8:X
-24:X
-24:C
-0:{"buildId":"Er3sIAHoyNUrptrlKQwzS","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"slug":"claude-code","language":"de","stats":null}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0vu24i0rsuwk0.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/14ugrkv0hl8qn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/42fukz5_yr0a3.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1tkrzfkhlsbql.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/2vkqu3p7irwif.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/3bb9_6tl11oag.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e0c09"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Claude Code Desktop-App für Linux, Windows & macOS — Sessions nebeneinander | OpenCognit"}],["$","meta","1",{"name":"description","content":"Mehrere Claude-Code-Sessions nebeneinander in echten Terminals, neben Codex, Gemini, Kimi und Hermes. Mit deinem eigenen Claude-Abo, Prüfung jedes Bash-Befehls, getrennten Konten und Sessions, die einen Neustart überleben. Linux, Windows & macOS."}],["$","link","2",{"rel":"author","href":"https://opencognit.com"}],["$","meta","3",{"name":"author","content":"OpenCognit"}],["$","meta","4",{"name":"keywords","content":"ADE,ADE for agents,ADE for AI agents,ADE for coding agents,agent development environment,agentic development environment,ADE for Claude Code,safe ADE,run multiple Claude Code sessions,parallel Claude Code,Claude Code desktop app,Claude Code GUI,Codex desktop app,Gemini CLI desktop,coding agent manager,git worktrees for agents,AI IDE,IDE for coding agents,multi-agent coding,parallel coding agents,coding agents,Claude Code,OpenAI Codex,Gemini CLI,Kimi Code,Hermes Agent,agent orchestration,AI guardrails,local-first,no telemetry,one-time purchase"}],["$","meta","5",{"name":"creator","content":"OpenCognit"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://opencognit.com/de/claude-code/"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f"]}]}]}],"$L20"]}],"isPartial":"$@21","staleTime":"$8","varyParams":null},{"rsc":"$L22","isPartial":"$@23","staleTime":"$8","varyParams":"$24"},{"rsc":"$L25","isPartial":"$@26","staleTime":"$8","varyParams":"$24"}],"isUpgradeableISRFallback":false,"a":"$@27","rootVaryParams":null,"needsRuntimeRequest":"$@28"}
-29:I[27201,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"IconMark"]
-2a:I[39756,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"default"]
-2b:I[37457,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"default"]
+27:X
+27:C
+0:{"buildId":"-TiFKr_cdj75-Qcfn-vUl","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"slug":"claude-code","language":"de","stats":{"stars":185,"downloads":1187}}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0vu24i0rsuwk0.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0m10zedhr74my.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/14ugrkv0hl8qn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3b7_knuy44pkg.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1tkrzfkhlsbql.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/0x50a9lpnci5f.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/3bb9_6tl11oag.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e0c09"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Claude Code Desktop-App für Linux, Windows & macOS — Sessions nebeneinander | OpenCognit"}],["$","meta","1",{"name":"description","content":"Mehrere Claude-Code-Sessions nebeneinander in echten Terminals, neben Codex, Gemini, Kimi und Hermes. Mit deinem eigenen Claude-Abo, Prüfung jedes Bash-Befehls, getrennten Konten und Sessions, die einen Neustart überleben. Linux, Windows & macOS."}],["$","link","2",{"rel":"author","href":"https://opencognit.com"}],["$","meta","3",{"name":"author","content":"OpenCognit"}],["$","meta","4",{"name":"keywords","content":"ADE,ADE for agents,ADE for AI agents,ADE for coding agents,agent development environment,agentic development environment,ADE for Claude Code,safe ADE,run multiple Claude Code sessions,parallel Claude Code,Claude Code desktop app,Claude Code GUI,Codex desktop app,Gemini CLI desktop,coding agent manager,git worktrees for agents,AI IDE,IDE for coding agents,multi-agent coding,parallel coding agents,coding agents,Claude Code,OpenAI Codex,Gemini CLI,Kimi Code,Hermes Agent,agent orchestration,AI guardrails,local-first,no telemetry,one-time purchase"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22"]}]}]}],"$L23"]}],"isPartial":"$@24","staleTime":"$8","varyParams":null},{"rsc":"$L25","isPartial":"$@26","staleTime":"$8","varyParams":"$27"},{"rsc":"$L28","isPartial":"$@29","staleTime":"$8","varyParams":"$27"}],"isUpgradeableISRFallback":false,"a":"$@2a","rootVaryParams":null,"needsRuntimeRequest":"$@2b"}
+2c:I[27201,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"IconMark"]
+2d:I[39756,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"default"]
+2e:I[37457,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"default"]
 6:null
-b:["$","link","8",{"rel":"alternate","hrefLang":"en","href":"https://opencognit.com/claude-code/"}]
-c:["$","link","9",{"rel":"alternate","hrefLang":"de","href":"https://opencognit.com/de/claude-code/"}]
-d:["$","link","10",{"rel":"alternate","hrefLang":"x-default","href":"https://opencognit.com/claude-code/"}]
-e:["$","meta","11",{"property":"og:title","content":"Claude Code Desktop-App für Linux, Windows & macOS — Sessions nebeneinander | OpenCognit"}]
-f:["$","meta","12",{"property":"og:description","content":"Mehrere Claude-Code-Sessions nebeneinander in echten Terminals, neben Codex, Gemini, Kimi und Hermes. Mit deinem eigenen Claude-Abo, Prüfung jedes Bash-Befehls, getrennten Konten und Sessions, die einen Neustart überleben. Linux, Windows & macOS."}]
-10:["$","meta","13",{"property":"og:url","content":"https://opencognit.com/de/claude-code/"}]
-11:["$","meta","14",{"property":"og:locale","content":"de_DE"}]
-12:["$","meta","15",{"property":"og:image","content":"https://opencognit.com/antik/seo/werkstatt.jpg"}]
-13:["$","meta","16",{"property":"og:image:width","content":"2400"}]
-14:["$","meta","17",{"property":"og:image:height","content":"1256"}]
-15:["$","meta","18",{"property":"og:type","content":"website"}]
-16:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
-17:["$","meta","20",{"name":"twitter:title","content":"Claude Code Desktop-App für Linux, Windows & macOS — Sessions nebeneinander | OpenCognit"}]
-18:["$","meta","21",{"name":"twitter:description","content":"Mehrere Claude-Code-Sessions nebeneinander in echten Terminals, neben Codex, Gemini, Kimi und Hermes. Mit deinem eigenen Claude-Abo, Prüfung jedes Bash-Befehls, getrennten Konten und Sessions, die einen Neustart überleben. Linux, Windows & macOS."}]
-19:["$","meta","22",{"name":"twitter:image","content":"https://opencognit.com/antik/seo/werkstatt.jpg"}]
-1a:["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}]
-1b:["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}]
-1c:["$","link","25",{"rel":"icon","href":"/favicon-48x48.png","sizes":"48x48","type":"image/png"}]
-1d:["$","link","26",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}]
-1e:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
-1f:["$","$L29","28",{}]
-20:["$","meta",null,{"name":"next-size-adjust","content":""}]
-22:["$","$1","c",{"children":[null,["$","$L2a",null,{"parallelRouterKey":"children","template":["$","$L2b",null,{}]}]]}]
-25:["$","$1","c",{"children":[null,["$","$L2a",null,{"parallelRouterKey":"children","template":["$","$L2b",null,{}]}]]}]
-28:true
+b:["$","meta","5",{"name":"creator","content":"OpenCognit"}]
+c:["$","meta","6",{"name":"robots","content":"index, follow"}]
+d:["$","link","7",{"rel":"canonical","href":"https://opencognit.com/de/claude-code/"}]
+e:["$","link","8",{"rel":"alternate","hrefLang":"en","href":"https://opencognit.com/claude-code/"}]
+f:["$","link","9",{"rel":"alternate","hrefLang":"de","href":"https://opencognit.com/de/claude-code/"}]
+10:["$","link","10",{"rel":"alternate","hrefLang":"x-default","href":"https://opencognit.com/claude-code/"}]
+11:["$","meta","11",{"property":"og:title","content":"Claude Code Desktop-App für Linux, Windows & macOS — Sessions nebeneinander | OpenCognit"}]
+12:["$","meta","12",{"property":"og:description","content":"Mehrere Claude-Code-Sessions nebeneinander in echten Terminals, neben Codex, Gemini, Kimi und Hermes. Mit deinem eigenen Claude-Abo, Prüfung jedes Bash-Befehls, getrennten Konten und Sessions, die einen Neustart überleben. Linux, Windows & macOS."}]
+13:["$","meta","13",{"property":"og:url","content":"https://opencognit.com/de/claude-code/"}]
+14:["$","meta","14",{"property":"og:locale","content":"de_DE"}]
+15:["$","meta","15",{"property":"og:image","content":"https://opencognit.com/antik/seo/werkstatt.jpg"}]
+16:["$","meta","16",{"property":"og:image:width","content":"2400"}]
+17:["$","meta","17",{"property":"og:image:height","content":"1256"}]
+18:["$","meta","18",{"property":"og:type","content":"website"}]
+19:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
+1a:["$","meta","20",{"name":"twitter:title","content":"Claude Code Desktop-App für Linux, Windows & macOS — Sessions nebeneinander | OpenCognit"}]
+1b:["$","meta","21",{"name":"twitter:description","content":"Mehrere Claude-Code-Sessions nebeneinander in echten Terminals, neben Codex, Gemini, Kimi und Hermes. Mit deinem eigenen Claude-Abo, Prüfung jedes Bash-Befehls, getrennten Konten und Sessions, die einen Neustart überleben. Linux, Windows & macOS."}]
+1c:["$","meta","22",{"name":"twitter:image","content":"https://opencognit.com/antik/seo/werkstatt.jpg"}]
+1d:["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}]
+1e:["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}]
+1f:["$","link","25",{"rel":"icon","href":"/favicon-48x48.png","sizes":"48x48","type":"image/png"}]
+20:["$","link","26",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}]
+21:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
+22:["$","$L2c","28",{}]
+23:["$","meta",null,{"name":"next-size-adjust","content":""}]
+25:["$","$1","c",{"children":[null,["$","$L2d",null,{"parallelRouterKey":"children","template":["$","$L2e",null,{}]}]]}]
+28:["$","$1","c",{"children":[null,["$","$L2d",null,{"parallelRouterKey":"children","template":["$","$L2e",null,{}]}]]}]
+2b:true
 8:300
 8:C
-27:0
-23:"$undefined"
+2a:0
 26:"$undefined"
+29:"$undefined"
 7:"$undefined"
-21:"$undefined"
+24:"$undefined"
