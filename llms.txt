@@ -24,7 +24,6 @@ Key facts:
 - [CLI](https://opencognit.com/cli/)
 - [Code Graph](https://opencognit.com/code-graph/)
 - [Codex](https://opencognit.com/codex/)
-- [Compare](https://opencognit.com/compare/)
 - [Copilot CLI](https://opencognit.com/copilot-cli/)
 - [Enterprise](https://opencognit.com/enterprise/)
 - [Gemini CLI](https://opencognit.com/gemini-cli/)
