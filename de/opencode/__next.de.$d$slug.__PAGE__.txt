@@ -1,44 +1,46 @@
 1:"$Sreact.fragment"
-3:I[27880,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js","/_next/static/chunks/14ugrkv0hl8qn.js","/_next/static/chunks/42fukz5_yr0a3.js","/_next/static/chunks/1tkrzfkhlsbql.js","/_next/static/chunks/2vkqu3p7irwif.js","/_next/static/chunks/3bb9_6tl11oag.js"],"FeaturePage"]
-4:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"OutletBoundary"]
+3:I[27880,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js","/_next/static/chunks/14ugrkv0hl8qn.js","/_next/static/chunks/3b7_knuy44pkg.js","/_next/static/chunks/1tkrzfkhlsbql.js","/_next/static/chunks/0x50a9lpnci5f.js","/_next/static/chunks/3bb9_6tl11oag.js"],"FeaturePage"]
+4:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"OutletBoundary"]
 5:"$Sreact.suspense"
-9:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"ViewportBoundary"]
-a:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"MetadataBoundary"]
+9:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"ViewportBoundary"]
+a:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"MetadataBoundary"]
 :HL["/_next/static/chunks/0vu24i0rsuwk0.css","style"]
+:HL["/_next/static/chunks/0m10zedhr74my.css","style"]
 2:T410,{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Ändert OpenCognit meine OpenCode-Konfiguration?","acceptedAnswer":{"@type":"Answer","text":"Nein. OpenCognit fügt sein Guardrail-Plugin und die Anweisungen nur für seine eigenen Sessions hinzu; ~/.config/opencode wird nie verändert."}},{"@type":"Question","name":"Welche Modelle kann ich nutzen?","acceptedAnswer":{"@type":"Answer","text":"Alles, wofür OpenCode eingerichtet ist — der Thread zeigt die Modelle, die OpenCode meldet, auch die kostenlosen."}},{"@type":"Question","name":"Kann OpenCode der Orchestrator sein?","acceptedAnswer":{"@type":"Answer","text":"Noch nicht — der Orchestrator selbst läuft auf Claude Code, Kimi Code oder Hermes. Er kann aber OpenCode-Agenten starten und ihnen Aufträge geben."}},{"@type":"Question","name":"Was kostet es?","acceptedAnswer":{"@type":"Answer","text":"Kostenlos mit bis zu 4 Agenten und 2 Projekten. Pro kaufst du einmal — kein Abo zusätzlich zu deinem Tarif."}}]}8:X
-21:X
-21:C
-0:{"buildId":"Er3sIAHoyNUrptrlKQwzS","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"slug":"opencode","language":"de","stats":null}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0vu24i0rsuwk0.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/14ugrkv0hl8qn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/42fukz5_yr0a3.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1tkrzfkhlsbql.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/2vkqu3p7irwif.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/3bb9_6tl11oag.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e0c09"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"OpenCode als Desktop-App für Linux, Windows & macOS — Terminal, Thread, Guardrails | OpenCognit"}],["$","meta","1",{"name":"description","content":"OpenCode in echten Terminals oder als Thread mit Freigaben, neben Claude Code, Codex, Copilot und Gemini. Jeder Befehl wird vorher geprüft — mit jedem Modell, das OpenCode unterstützt."}],["$","link","2",{"rel":"author","href":"https://opencognit.com"}],["$","meta","3",{"name":"author","content":"OpenCognit"}],["$","meta","4",{"name":"keywords","content":"ADE,ADE for agents,ADE for AI agents,ADE for coding agents,agent development environment,agentic development environment,ADE for Claude Code,safe ADE,run multiple Claude Code sessions,parallel Claude Code,Claude Code desktop app,Claude Code GUI,Codex desktop app,Gemini CLI desktop,coding agent manager,git worktrees for agents,AI IDE,IDE for coding agents,multi-agent coding,parallel coding agents,coding agents,Claude Code,OpenAI Codex,Gemini CLI,Kimi Code,Hermes Agent,agent orchestration,AI guardrails,local-first,no telemetry,one-time purchase"}],["$","meta","5",{"name":"creator","content":"OpenCognit"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://opencognit.com/de/opencode/"}],["$","link","8",{"rel":"alternate","hrefLang":"en","href":"https://opencognit.com/opencode/"}],["$","link","9",{"rel":"alternate","hrefLang":"de","href":"https://opencognit.com/de/opencode/"}],["$","link","10",{"rel":"alternate","hrefLang":"x-default","href":"https://opencognit.com/opencode/"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c"]}]}]}],"$L1d"]}],"isPartial":"$@1e","staleTime":"$8","varyParams":null},{"rsc":"$L1f","isPartial":"$@20","staleTime":"$8","varyParams":"$21"},{"rsc":"$L22","isPartial":"$@23","staleTime":"$8","varyParams":"$21"}],"isUpgradeableISRFallback":false,"a":"$@24","rootVaryParams":null,"needsRuntimeRequest":"$@25"}
-26:I[27201,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"IconMark"]
-27:I[39756,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"default"]
-28:I[37457,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/3qz-g1upwxsl5.js","/_next/static/chunks/2n8bf4fidmdly.js"],"default"]
+22:X
+22:C
+0:{"buildId":"-TiFKr_cdj75-Qcfn-vUl","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"slug":"opencode","language":"de","stats":{"stars":185,"downloads":1187}}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0vu24i0rsuwk0.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0m10zedhr74my.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/14ugrkv0hl8qn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3b7_knuy44pkg.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1tkrzfkhlsbql.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/0x50a9lpnci5f.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/3bb9_6tl11oag.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e0c09"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"OpenCode als Desktop-App für Linux, Windows & macOS — Terminal, Thread, Guardrails | OpenCognit"}],["$","meta","1",{"name":"description","content":"OpenCode in echten Terminals oder als Thread mit Freigaben, neben Claude Code, Codex, Copilot und Gemini. Jeder Befehl wird vorher geprüft — mit jedem Modell, das OpenCode unterstützt."}],["$","link","2",{"rel":"author","href":"https://opencognit.com"}],["$","meta","3",{"name":"author","content":"OpenCognit"}],["$","meta","4",{"name":"keywords","content":"ADE,ADE for agents,ADE for AI agents,ADE for coding agents,agent development environment,agentic development environment,ADE for Claude Code,safe ADE,run multiple Claude Code sessions,parallel Claude Code,Claude Code desktop app,Claude Code GUI,Codex desktop app,Gemini CLI desktop,coding agent manager,git worktrees for agents,AI IDE,IDE for coding agents,multi-agent coding,parallel coding agents,coding agents,Claude Code,OpenAI Codex,Gemini CLI,Kimi Code,Hermes Agent,agent orchestration,AI guardrails,local-first,no telemetry,one-time purchase"}],["$","meta","5",{"name":"creator","content":"OpenCognit"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://opencognit.com/de/opencode/"}],["$","link","8",{"rel":"alternate","hrefLang":"en","href":"https://opencognit.com/opencode/"}],["$","link","9",{"rel":"alternate","hrefLang":"de","href":"https://opencognit.com/de/opencode/"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d"]}]}]}],"$L1e"]}],"isPartial":"$@1f","staleTime":"$8","varyParams":null},{"rsc":"$L20","isPartial":"$@21","staleTime":"$8","varyParams":"$22"},{"rsc":"$L23","isPartial":"$@24","staleTime":"$8","varyParams":"$22"}],"isUpgradeableISRFallback":false,"a":"$@25","rootVaryParams":null,"needsRuntimeRequest":"$@26"}
+27:I[27201,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"IconMark"]
+28:I[39756,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"default"]
+29:I[37457,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"default"]
 6:null
-b:["$","meta","11",{"property":"og:title","content":"OpenCode als Desktop-App für Linux, Windows & macOS — Terminal, Thread, Guardrails | OpenCognit"}]
-c:["$","meta","12",{"property":"og:description","content":"OpenCode in echten Terminals oder als Thread mit Freigaben, neben Claude Code, Codex, Copilot und Gemini. Jeder Befehl wird vorher geprüft — mit jedem Modell, das OpenCode unterstützt."}]
-d:["$","meta","13",{"property":"og:url","content":"https://opencognit.com/de/opencode/"}]
-e:["$","meta","14",{"property":"og:locale","content":"de_DE"}]
-f:["$","meta","15",{"property":"og:image","content":"https://opencognit.com/antik/seo/opencode.jpg"}]
-10:["$","meta","16",{"property":"og:image:width","content":"2400"}]
-11:["$","meta","17",{"property":"og:image:height","content":"1256"}]
-12:["$","meta","18",{"property":"og:type","content":"website"}]
-13:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
-14:["$","meta","20",{"name":"twitter:title","content":"OpenCode als Desktop-App für Linux, Windows & macOS — Terminal, Thread, Guardrails | OpenCognit"}]
-15:["$","meta","21",{"name":"twitter:description","content":"OpenCode in echten Terminals oder als Thread mit Freigaben, neben Claude Code, Codex, Copilot und Gemini. Jeder Befehl wird vorher geprüft — mit jedem Modell, das OpenCode unterstützt."}]
-16:["$","meta","22",{"name":"twitter:image","content":"https://opencognit.com/antik/seo/opencode.jpg"}]
-17:["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}]
-18:["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}]
-19:["$","link","25",{"rel":"icon","href":"/favicon-48x48.png","sizes":"48x48","type":"image/png"}]
-1a:["$","link","26",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}]
-1b:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
-1c:["$","$L26","28",{}]
-1d:["$","meta",null,{"name":"next-size-adjust","content":""}]
-1f:["$","$1","c",{"children":[null,["$","$L27",null,{"parallelRouterKey":"children","template":["$","$L28",null,{}]}]]}]
-22:["$","$1","c",{"children":[null,["$","$L27",null,{"parallelRouterKey":"children","template":["$","$L28",null,{}]}]]}]
-25:true
+b:["$","link","10",{"rel":"alternate","hrefLang":"x-default","href":"https://opencognit.com/opencode/"}]
+c:["$","meta","11",{"property":"og:title","content":"OpenCode als Desktop-App für Linux, Windows & macOS — Terminal, Thread, Guardrails | OpenCognit"}]
+d:["$","meta","12",{"property":"og:description","content":"OpenCode in echten Terminals oder als Thread mit Freigaben, neben Claude Code, Codex, Copilot und Gemini. Jeder Befehl wird vorher geprüft — mit jedem Modell, das OpenCode unterstützt."}]
+e:["$","meta","13",{"property":"og:url","content":"https://opencognit.com/de/opencode/"}]
+f:["$","meta","14",{"property":"og:locale","content":"de_DE"}]
+10:["$","meta","15",{"property":"og:image","content":"https://opencognit.com/antik/seo/opencode.jpg"}]
+11:["$","meta","16",{"property":"og:image:width","content":"2400"}]
+12:["$","meta","17",{"property":"og:image:height","content":"1256"}]
+13:["$","meta","18",{"property":"og:type","content":"website"}]
+14:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
+15:["$","meta","20",{"name":"twitter:title","content":"OpenCode als Desktop-App für Linux, Windows & macOS — Terminal, Thread, Guardrails | OpenCognit"}]
+16:["$","meta","21",{"name":"twitter:description","content":"OpenCode in echten Terminals oder als Thread mit Freigaben, neben Claude Code, Codex, Copilot und Gemini. Jeder Befehl wird vorher geprüft — mit jedem Modell, das OpenCode unterstützt."}]
+17:["$","meta","22",{"name":"twitter:image","content":"https://opencognit.com/antik/seo/opencode.jpg"}]
+18:["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}]
+19:["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}]
+1a:["$","link","25",{"rel":"icon","href":"/favicon-48x48.png","sizes":"48x48","type":"image/png"}]
+1b:["$","link","26",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}]
+1c:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
+1d:["$","$L27","28",{}]
+1e:["$","meta",null,{"name":"next-size-adjust","content":""}]
+20:["$","$1","c",{"children":[null,["$","$L28",null,{"parallelRouterKey":"children","template":["$","$L29",null,{}]}]]}]
+23:["$","$1","c",{"children":[null,["$","$L28",null,{"parallelRouterKey":"children","template":["$","$L29",null,{}]}]]}]
+26:true
 8:300
 8:C
-24:0
-1e:"$undefined"
-20:"$undefined"
-23:"$undefined"
+25:0
+1f:"$undefined"
+21:"$undefined"
+24:"$undefined"
 7:"$undefined"
