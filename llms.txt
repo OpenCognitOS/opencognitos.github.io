@@ -17,6 +17,7 @@ Key facts:
 
 - [What is an agent development environment (ADE)?](https://opencognit.com/agent-development-environment/)
 - [Agent Workflows](https://opencognit.com/agent-workflows/)
+- [Agentic Coding Tools](https://opencognit.com/agentic-coding-tools/)
 - [Agentic Ide](https://opencognit.com/agentic-ide/)
 - [App](https://opencognit.com/app/)
 - [Brain](https://opencognit.com/brain/)
@@ -24,6 +25,8 @@ Key facts:
 - [CLI](https://opencognit.com/cli/)
 - [Code Graph](https://opencognit.com/code-graph/)
 - [Codex](https://opencognit.com/codex/)
+- [Coding Agents](https://opencognit.com/coding-agents/)
+- [Coding Harness](https://opencognit.com/coding-harness/)
 - [Copilot CLI](https://opencognit.com/copilot-cli/)
 - [Enterprise](https://opencognit.com/enterprise/)
 - [Gemini CLI](https://opencognit.com/gemini-cli/)

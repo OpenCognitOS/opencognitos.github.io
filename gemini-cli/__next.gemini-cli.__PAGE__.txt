@@ -1,45 +1,44 @@
 1:"$Sreact.fragment"
-3:I[27880,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js","/_next/static/chunks/14ugrkv0hl8qn.js","/_next/static/chunks/3b7_knuy44pkg.js","/_next/static/chunks/1tkrzfkhlsbql.js","/_next/static/chunks/0x50a9lpnci5f.js","/_next/static/chunks/3bb9_6tl11oag.js"],"FeaturePage"]
-4:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"OutletBoundary"]
+3:I[27880,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/179kp5ce7ev5j.js","/_next/static/chunks/3fihbjsck4_q3.js","/_next/static/chunks/14ugrkv0hl8qn.js","/_next/static/chunks/3b7_knuy44pkg.js","/_next/static/chunks/0q72qgzuz079n.js","/_next/static/chunks/0wr6k4qqxei0_.js","/_next/static/chunks/0xdfp8nqcvj4w.js"],"FeaturePage"]
+4:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/179kp5ce7ev5j.js","/_next/static/chunks/3fihbjsck4_q3.js"],"OutletBoundary"]
 5:"$Sreact.suspense"
-9:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"ViewportBoundary"]
-a:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"MetadataBoundary"]
-:HL["/_next/static/chunks/0vu24i0rsuwk0.css","style"]
+9:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/179kp5ce7ev5j.js","/_next/static/chunks/3fihbjsck4_q3.js"],"ViewportBoundary"]
+a:I[97367,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/179kp5ce7ev5j.js","/_next/static/chunks/3fihbjsck4_q3.js"],"MetadataBoundary"]
 :HL["/_next/static/chunks/0m10zedhr74my.css","style"]
+:HL["/_next/static/chunks/0vu24i0rsuwk0.css","style"]
 2:T458,{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need a Gemini API key?","acceptedAnswer":{"@type":"Answer","text":"No. OpenCognit starts the Gemini CLI you already have installed, with your own login."}},{"@type":"Question","name":"Does OpenCognit change my Gemini settings?","acceptedAnswer":{"@type":"Answer","text":"No. Sessions get their own settings file; your ~/.gemini stays as it is."}},{"@type":"Question","name":"Can Gemini be the orchestrator?","acceptedAnswer":{"@type":"Answer","text":"No — Gemini runs as a terminal agent. Threads and the orchestrator are available with Claude Code, Kimi Code and Hermes."}},{"@type":"Question","name":"Does it run on macOS?","acceptedAnswer":{"@type":"Answer","text":"Yes, as a beta for Apple Silicon Macs — installed with one terminal command. Linux and Windows are fully supported."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Free with up to 4 agents and 2 projects. Pro is a one-time purchase — no subscription on top of your plan."}}]}8:X
-23:X
-23:C
-0:{"buildId":"-TiFKr_cdj75-Qcfn-vUl","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"slug":"gemini-cli","language":"en","stats":{"stars":185,"downloads":1187}}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0vu24i0rsuwk0.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0m10zedhr74my.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/14ugrkv0hl8qn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3b7_knuy44pkg.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1tkrzfkhlsbql.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/0x50a9lpnci5f.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/3bb9_6tl11oag.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e0c09"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Gemini CLI desktop app for Linux, Windows & macOS — Gemini next to Claude and Codex | OpenCognit"}],["$","meta","1",{"name":"description","content":"Run Google’s Gemini CLI in real terminals next to Claude Code, Codex, Kimi and Hermes — with a check on every shell command, a live map of the files it touches and its tokens counted per project."}],["$","link","2",{"rel":"author","href":"https://opencognit.com"}],["$","meta","3",{"name":"author","content":"OpenCognit"}],["$","meta","4",{"name":"keywords","content":"ADE,ADE for agents,ADE for AI agents,ADE for coding agents,agent development environment,agentic development environment,ADE for Claude Code,safe ADE,run multiple Claude Code sessions,parallel Claude Code,Claude Code desktop app,Claude Code GUI,Codex desktop app,Gemini CLI desktop,coding agent manager,git worktrees for agents,AI IDE,IDE for coding agents,multi-agent coding,parallel coding agents,coding agents,Claude Code,OpenAI Codex,Gemini CLI,Kimi Code,Hermes Agent,agent orchestration,AI guardrails,local-first,no telemetry,one-time purchase"}],["$","meta","5",{"name":"creator","content":"OpenCognit"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://opencognit.com/gemini-cli/"}],["$","link","8",{"rel":"alternate","hrefLang":"en","href":"https://opencognit.com/gemini-cli/"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e"]}]}]}],"$L1f"]}],"isPartial":"$@20","staleTime":"$8","varyParams":null},{"rsc":"$L21","isPartial":"$@22","staleTime":"$8","varyParams":"$23"}],"isUpgradeableISRFallback":false,"a":"$@24","rootVaryParams":null,"needsRuntimeRequest":"$@25"}
-26:I[27201,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"IconMark"]
-27:I[39756,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"default"]
-28:I[37457,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/055sqylomihix.js","/_next/static/chunks/3fihbjsck4_q3.js"],"default"]
+22:X
+22:C
+0:{"buildId":"7uUShPIIL_DSNUItQmROM","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"slug":"gemini-cli","language":"en","stats":{"stars":185,"downloads":1200}}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0m10zedhr74my.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0vu24i0rsuwk0.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/14ugrkv0hl8qn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3b7_knuy44pkg.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/0q72qgzuz079n.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/0wr6k4qqxei0_.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/0xdfp8nqcvj4w.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e0c09"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Gemini CLI desktop app for Linux, Windows & macOS | OpenCognit"}],["$","meta","1",{"name":"description","content":"Run Gemini CLI with your Google login in a terminal or a chat thread. Review changes, check commands and track token usage by project."}],["$","link","2",{"rel":"author","href":"https://opencognit.com"}],["$","meta","3",{"name":"author","content":"OpenCognit"}],["$","meta","4",{"name":"keywords","content":"ADE,ADE for agents,ADE for AI agents,ADE for coding agents,agent development environment,agentic development environment,ADE for Claude Code,safe ADE,run multiple Claude Code sessions,parallel Claude Code,Claude Code desktop app,Claude Code GUI,Codex desktop app,Gemini CLI desktop,coding agent manager,git worktrees for agents,AI IDE,IDE for coding agents,multi-agent coding,parallel coding agents,coding agents,Claude Code,OpenAI Codex,Gemini CLI,Kimi Code,Hermes Agent,agent orchestration,AI guardrails,local-first,no telemetry,one-time purchase"}],["$","meta","5",{"name":"creator","content":"OpenCognit"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://opencognit.com/gemini-cli/"}],["$","link","8",{"rel":"alternate","hrefLang":"en","href":"https://opencognit.com/gemini-cli/"}],["$","link","9",{"rel":"alternate","hrefLang":"de","href":"https://opencognit.com/de/gemini-cli/"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d"]}]}]}],"$L1e"]}],"isPartial":"$@1f","staleTime":"$8","varyParams":null},{"rsc":"$L20","isPartial":"$@21","staleTime":"$8","varyParams":"$22"}],"isUpgradeableISRFallback":false,"a":"$@23","rootVaryParams":null,"needsRuntimeRequest":"$@24"}
+25:I[27201,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/179kp5ce7ev5j.js","/_next/static/chunks/3fihbjsck4_q3.js"],"IconMark"]
+26:I[39756,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/179kp5ce7ev5j.js","/_next/static/chunks/3fihbjsck4_q3.js"],"default"]
+27:I[37457,["/_next/static/chunks/0f0t3hgftyl5x.js","/_next/static/chunks/179kp5ce7ev5j.js","/_next/static/chunks/3fihbjsck4_q3.js"],"default"]
 6:null
-b:["$","link","9",{"rel":"alternate","hrefLang":"de","href":"https://opencognit.com/de/gemini-cli/"}]
-c:["$","link","10",{"rel":"alternate","hrefLang":"x-default","href":"https://opencognit.com/gemini-cli/"}]
-d:["$","meta","11",{"property":"og:title","content":"Gemini CLI desktop app for Linux, Windows & macOS — Gemini next to Claude and Codex | OpenCognit"}]
-e:["$","meta","12",{"property":"og:description","content":"Run Google’s Gemini CLI in real terminals next to Claude Code, Codex, Kimi and Hermes — with a check on every shell command, a live map of the files it touches and its tokens counted per project."}]
-f:["$","meta","13",{"property":"og:url","content":"https://opencognit.com/gemini-cli/"}]
-10:["$","meta","14",{"property":"og:locale","content":"en_US"}]
-11:["$","meta","15",{"property":"og:image","content":"https://opencognit.com/antik/seo/werkstatt.jpg"}]
-12:["$","meta","16",{"property":"og:image:width","content":"2400"}]
-13:["$","meta","17",{"property":"og:image:height","content":"1256"}]
-14:["$","meta","18",{"property":"og:type","content":"website"}]
-15:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
-16:["$","meta","20",{"name":"twitter:title","content":"Gemini CLI desktop app for Linux, Windows & macOS — Gemini next to Claude and Codex | OpenCognit"}]
-17:["$","meta","21",{"name":"twitter:description","content":"Run Google’s Gemini CLI in real terminals next to Claude Code, Codex, Kimi and Hermes — with a check on every shell command, a live map of the files it touches and its tokens counted per project."}]
-18:["$","meta","22",{"name":"twitter:image","content":"https://opencognit.com/antik/seo/werkstatt.jpg"}]
-19:["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}]
-1a:["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}]
-1b:["$","link","25",{"rel":"icon","href":"/favicon-48x48.png","sizes":"48x48","type":"image/png"}]
-1c:["$","link","26",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}]
-1d:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
-1e:["$","$L26","28",{}]
-1f:["$","meta",null,{"name":"next-size-adjust","content":""}]
-21:["$","$1","c",{"children":[null,["$","$L27",null,{"parallelRouterKey":"children","template":["$","$L28",null,{}]}]]}]
-25:true
+b:["$","link","10",{"rel":"alternate","hrefLang":"x-default","href":"https://opencognit.com/gemini-cli/"}]
+c:["$","meta","11",{"property":"og:title","content":"Gemini CLI desktop app for Linux, Windows & macOS | OpenCognit"}]
+d:["$","meta","12",{"property":"og:description","content":"Run Gemini CLI with your Google login in a terminal or a chat thread. Review changes, check commands and track token usage by project."}]
+e:["$","meta","13",{"property":"og:url","content":"https://opencognit.com/gemini-cli/"}]
+f:["$","meta","14",{"property":"og:locale","content":"en_US"}]
+10:["$","meta","15",{"property":"og:image","content":"https://opencognit.com/antik/seo/werkstatt.jpg"}]
+11:["$","meta","16",{"property":"og:image:width","content":"2400"}]
+12:["$","meta","17",{"property":"og:image:height","content":"1256"}]
+13:["$","meta","18",{"property":"og:type","content":"website"}]
+14:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
+15:["$","meta","20",{"name":"twitter:title","content":"Gemini CLI desktop app for Linux, Windows & macOS | OpenCognit"}]
+16:["$","meta","21",{"name":"twitter:description","content":"Run Gemini CLI with your Google login in a terminal or a chat thread. Review changes, check commands and track token usage by project."}]
+17:["$","meta","22",{"name":"twitter:image","content":"https://opencognit.com/antik/seo/werkstatt.jpg"}]
+18:["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}]
+19:["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}]
+1a:["$","link","25",{"rel":"icon","href":"/favicon-48x48.png","sizes":"48x48","type":"image/png"}]
+1b:["$","link","26",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}]
+1c:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
+1d:["$","$L25","28",{}]
+1e:["$","meta",null,{"name":"next-size-adjust","content":""}]
+20:["$","$1","c",{"children":[null,["$","$L26",null,{"parallelRouterKey":"children","template":["$","$L27",null,{}]}]]}]
+24:true
 8:300
 8:C
-24:0
-20:"$undefined"
-22:"$undefined"
+23:0
+1f:"$undefined"
+21:"$undefined"
 7:"$undefined"
