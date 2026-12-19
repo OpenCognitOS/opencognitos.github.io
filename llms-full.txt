@@ -23,12 +23,12 @@ Source: https://opencognit.com/docs/en/
 
 OpenCognit brings Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Mistral Vibe, Kimi Code and Hermes into **one** desktop app. Instead of
 ten terminal windows you see every agent of every project in one grid, approve their actions with a
-click, read their changes in the built-in editor and watch live in the **Graph** (Neurons, Atlas, Layers) who is working on what.
+click, read their changes in the built-in editor and watch live in the **Graph** (Graphify, Neurons, Layers) who is working on what.
 
 - [Getting started](https://opencognit.com/docs/en/getting-started): Install, set up your CLIs, first project.
 - [Workspaces & grid](https://opencognit.com/docs/en/workspaces): Several projects and CLIs side by side.
 - [Threads & approvals](https://opencognit.com/docs/en/threads): Conversations with visible steps and approval cards.
-- [Graph](https://opencognit.com/docs/en/kosmos): Neurons, Atlas and Layers: see live who works on what.
+- [Graph](https://opencognit.com/docs/en/kosmos): Graphify, Neurons and Layers: see live who works on what.
 
 ## What OpenCognit is
 
@@ -145,6 +145,24 @@ puts the sessions of every workspace side by side. Double-click a session to ope
 
 Each tile shows its state: **working**, **waiting for you** (question or approval) or **exited**.
 When an agent waits, you can get a notification.
+
+## Split the focus view
+
+**Split view** at the top right of a session puts a second area next to it or below — another agent, a
+terminal or the browser. You can split further, up to eight areas. Drag the edges to resize.
+
+## Projects on a server or in WSL (beta)
+
+**+ → Server or WSL …** opens a project that lives elsewhere. Agents and terminals run there, you control
+them from here.
+
+- **Over SSH:** enter the server the way you type it after `ssh`, plus the folder. Sign-in works with an
+  SSH key only. Connect once in the terminal first so your computer knows the server.
+- **In WSL (Windows):** choose a Linux environment, then the folder inside it.
+- **Files, changes and the editor** use the program `sshfs` over SSH. Agents run without it.
+
+Not there yet: threads, own worktrees and the check of agent commands. Guardrails check what you type; for
+commands an agent runs on the server by itself, the CLI's own prompts apply.
 
 ## Terminal panel
 
@@ -270,11 +288,12 @@ A **thread** is an agent as a conversation instead of a terminal. You see answer
 | Engine | Connection | Model choice |
 |---|---|---|
 | Claude Code | stream-json | model and thinking effort |
+| Codex | ACP (adapter `@agentclientprotocol/codex-acp`) | the models the adapter offers |
 | Kimi Code | ACP | model and thinking effort |
 | Hermes | ACP | every model of your provider (e.g. via OpenRouter) |
 | Gemini CLI, OpenCode, Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor, Grok | ACP | the models the CLI offers |
 
-Codex runs in the terminal only. Every thread gets the agent toolbox — preview, artifacts, editor and
+Every thread gets the agent toolbox — preview, artifacts, editor and
 code graph — like a terminal session.
 
 ## Approvals
@@ -289,6 +308,18 @@ Prefer confirming every action? Turn off **Settings → Security → “Threads:
 actions”**.
 
 On top of that, [guardrails](https://opencognit.com/docs/en/guardrails) check input against your rules.
+
+## What an answer shows
+
+- **Text and steps in turn:** you see what the agent says and does in the order it happened. Once the
+  answer is done, the way there folds into one line; a click opens every step.
+- **Charts and diagrams:** agents can put charts and Mermaid diagrams right into an answer.
+- **Interactive views:** small views to try out, e.g. a calculator with sliders. They run shielded,
+  without internet and without access to your files or the app.
+- **Plan:** the **Plan** tab in the side panel shows the steps and subagents of the current agent, live.
+
+How it looks is up to you under **Settings → Thread chat**: message colour, font, size, the sign of a
+working agent, folding, interactive views on or off.
 
 ## Working in a thread
 
@@ -549,22 +580,21 @@ with an agent" and [autonomous mode](https://opencognit.com/docs/en/guardrails#a
 
 Source: https://opencognit.com/docs/en/kosmos
 
-> Five views of your project — knowledge, planning, tasks live, result and the code itself. Each answers one question.
+> Four views of your project — the code itself, knowledge, tasks live and result. Each answers one question.
 
-The **Graph** shows your project and what the agents do in it. At the top you pick one of **five views**.
+The **Graph** shows your project and what the agents do in it. At the top you pick one of **four views**.
 Each answers one question and lets you act right away:
 
 | View | Question | What you do there |
 |---|---|---|
 | **Graphify** | What depends on what — and what does a change affect? | Find the spot, open it in the editor |
 | **Neurons** | What do my agents know about the project? | Fill gaps, record decisions |
-| **Atlas** | Who owns what, where does it get risky? | Plan tasks for an area |
 | **Tasks** | What is happening right now, where do I need to look? | Answer, approve, rewind |
 | **Layers** | What is done — and can I trust it? | Adopt, follow up, get a review |
 
 All views share the same areas (the largest folders of the project) in the same colors. Rings, Links and
-Timeline have been folded into these four as of 0.7.0. The **control room** in Neurons gives the overview
-of all four.
+Timeline were folded in as of 0.7.0; the Atlas was dropped in 0.19 — planning happens in the plan bar and
+on the task board. The **control room** in Neurons gives the overview.
 
 ## Neurons
 
@@ -589,9 +619,8 @@ The start view shows your project as a neural web, arranged like a brain map:
 - **Needs you** at the top: approvals (straight *Allow once* or *Deny*), questions, stuck CLIs, limits.
 - On the left **folders** with real line counts and the **agents** with activity, file and **task status**
   ("task t-4f2a · working / running tests / done / needs you").
-- On the right the **overview** of the four views — a click jumps there: **Tasks** (how many work,
-  stalls), **Result** (how much is verified, what is red), **Planning** (overlaps, areas without tests)
-  and **Knowledge** (gaps).
+- On the right the **overview** — a click jumps there: **Tasks** (how many work, stalls), **Result**
+  (how much is verified, what is red) and **Knowledge** (gaps).
 - Below: figures, hot spot, quota forecast, log, raster and heat map.
 
 ### Knowledge
@@ -608,21 +637,6 @@ about your project:
 
 The view slows down when it is not visible and simplifies distant neurons, so it stays smooth even with
 many agents.
-
-## Atlas — plan
-
-The **Atlas** shows the project as a brain map across the whole surface: every area is a **lobe** of
-cells, as large as its file count.
-
-- Where agents work, the lobe **glows**; every agent stands next to it with a **name tag**.
-- Two agents in the same area get a **red ring** — risk of conflict.
-- Areas whose code has **no tests** get a dotted outline. (Tests in their own folder such as `tests/`
-  count for the files they match.)
-- **Click an area** to open **Plan** on the right: who owns it (file scopes of open tasks), whether tasks
-  overlap and whether tests exist. Below, write a **new task for this area** — it goes to the
-  orchestrator, which assigns it with exactly that file scope. Overlaps get solved before the work
-  starts instead of being merged afterwards.
-- A click on an agent opens its chat, **Esc** shows everything again.
 
 ## Tasks — live
 
@@ -834,7 +848,7 @@ With dictation you simply speak your tasks. The text lands where you are:
 On your first dictation OpenCognit asks whether to download the speech model (**about 670 MB, once**).
 After that, recognition runs fully **offline** — no account, no upload, no cost.
 
-The model (NVIDIA Parakeet TDT 0.6B v3, CC-BY-4.0) understands English, German and 23 more
+The model (Parakeet Ultra by Moondream, based on NVIDIA Parakeet TDT 0.6B v3, CC-BY-4.0) understands English, German and 23 more
 European languages and detects the language by itself.
 
 ## If nothing happens
@@ -1423,7 +1437,11 @@ Open the settings with **Ctrl+,**. Search every section at the top left.
   check for updates automatically; **keep running in the background** (see below).
 - **Custom instructions** — apply to all threads and the conductor, e.g. “Answer in English”,
   “Use pnpm”, “Never push without asking”.
-- **Appearance** — style “OpenCognit” (warm black, gold) or “Neutral” (graphite or white with a blue accent, plain for the workplace); light, dark or system; language German or English.
+- **Appearance** — four styles: “OpenCognit” (warm black, gold), “Selene” (pure black, light shows the state),
+  “Graphite” (grey-black) and “Neutral” (blue accent, plain for the workplace); light, dark or system; the sign of
+  a working agent. In Selene you choose colour and strength of the light on the edge.
+- **Thread chat** — look of the conversations, see [Threads](https://opencognit.com/docs/en/threads).
+- **Environment** — checks whether everything OpenCognit needs is installed and repairs what is missing.
 - **Notifications** — a notice when an agent waits for you, optionally with sound; short notices to
   your phone through ntfy; **remote control from your phone** (see [Remote control](https://opencognit.com/docs/en/remote)).
 - **Accounts** — several accounts per CLI.
@@ -1459,6 +1477,13 @@ Turn it off under **System → Keep running in the background** — closing then
 On Linux the icon needs a tray in your desktop. KDE, Xfce, Cinnamon and Ubuntu have one; on GNOME
 (e.g. Fedora Workstation) the **AppIndicator** extension provides it. Without a tray, closing quits
 as before.
+
+## Agents survive a restart
+
+With **System → Agents survive a restart**, terminals run in a process of their own. After a restart, an
+update or a crash of OpenCognit the agents are still there, in the middle of their work. When you quit,
+OpenCognit asks whether they should go on. This is on by default on Linux; on Windows and macOS you turn it on
+yourself. Threads are not included, and on Windows an update still ends the agents.
 
 ## Title bar
 

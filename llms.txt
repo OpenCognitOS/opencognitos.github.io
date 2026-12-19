@@ -52,7 +52,7 @@ Key facts:
 - [Threads & approvals](https://opencognit.com/docs/en/threads): Conversations with agents where every step is visible and risky actions wait for you.
 - [Conductor](https://opencognit.com/docs/en/orchestrator): An agent that starts other agents and hands them tasks.
 - [Harness](https://opencognit.com/docs/en/harness): What your agents know, what they work with and what they may do — the same for every CLI.
-- [Graph](https://opencognit.com/docs/en/kosmos): Five views of your project — knowledge, planning, tasks live, result and the code itself. Each answers one question.
+- [Graph](https://opencognit.com/docs/en/kosmos): Four views of your project — the code itself, knowledge, tasks live and result. Each answers one question.
 - [Editor, search & Git](https://opencognit.com/docs/en/editor-git): Edit files — next to the terminals or on their own, with before/after —, search the project, review changes and commit.
 - [Tasks & routines](https://opencognit.com/docs/en/tasks): Task board with dependencies and recurring routines.
 - [Dictation](https://opencognit.com/docs/en/dictation): Speak your tasks instead of typing — hold Ctrl+Space, speak, release. Recognition runs locally on your computer.
