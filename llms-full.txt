@@ -580,21 +580,49 @@ with an agent" and [autonomous mode](https://opencognit.com/docs/en/guardrails#a
 
 Source: https://opencognit.com/docs/en/kosmos
 
-> Four views of your project — the code itself, knowledge, tasks live and result. Each answers one question.
+> Five views of your project — structure, the code itself, knowledge, tasks live and result. Each answers one question.
 
-The **Graph** shows your project and what the agents do in it. At the top you pick one of **four views**.
+The **Graph** shows your project and what the agents do in it. At the top you pick one of **five views**.
 Each answers one question and lets you act right away:
 
 | View | Question | What you do there |
 |---|---|---|
+| **Architecture** | How is the project built? | Understand the structure, find cycles and broken rules |
 | **Graphify** | What depends on what — and what does a change affect? | Find the spot, open it in the editor |
 | **Neurons** | What do my agents know about the project? | Fill gaps, record decisions |
 | **Tasks** | What is happening right now, where do I need to look? | Answer, approve, rewind |
 | **Layers** | What is done — and can I trust it? | Adopt, follow up, get a review |
 
-All views share the same areas (the largest folders of the project) in the same colors. Rings, Links and
+Graphify, Neurons, Tasks and Layers share the same areas (the largest folders of the project) in the same colors. Rings, Links and
 Timeline were folded in as of 0.7.0; the Atlas was dropped in 0.19 — planning happens in the plan bar and
 on the task board. The **control room** in Neurons gives the overview.
+
+## Architecture
+
+Your project on one sheet: modules as cards in coloured groups, arrows for what uses what. The app reads the source
+code on your computer for it, without AI.
+
+- **Point at a module:** only its neighbours stay — what it uses and, in violet, what uses it. A click keeps the
+  selection and shows files, tests and all references.
+- **Point at an arrow:** it says what the reference is for and how many files have it.
+- **Implied references** adds the ones a longer path already covers.
+- **Matrix** shows the same references as a table.
+- **Checks** lists cycles, references against the usual direction, modules without tests and very large files.
+
+Without any setup the division follows folders and file names. Your own names, flows and rules live in
+`.opencognit/architecture.json` in the project. **Let an agent name it** starts an agent that works the file out,
+which uses its quota. Read the map again afterwards.
+
+```json
+{
+  "groups": [{ "name": "Interface", "modules": [{ "name": "Editor", "files": ["src/editor/**"] }] }],
+  "flows": [{ "name": "Page load", "steps": [{ "title": "Fetch the document", "modules": ["Editor"], "detail": "load()" }] }],
+  "references": { "Editor -> Net": "fetches the document" },
+  "rules": [{ "from": "Interface", "to": "Data", "why": "only through the API" }]
+}
+```
+
+Tablets show the same map, phones the modules as a list.
 
 ## Neurons
 
