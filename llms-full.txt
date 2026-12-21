@@ -608,6 +608,17 @@ code on your computer for it, without AI.
 - **Implied references** adds the ones a longer path already covers.
 - **Matrix** shows the same references as a table.
 - **Checks** lists cycles, references against the usual direction, modules without tests and very large files.
+- **Agents** shows where work is going on: when an agent reads or changes files of a module, its card carries the
+  agent's initials. The module's panel lists the agents; a click takes you to the session.
+- **Changes** shows uncommitted changes per module, also from the agents' worktrees.
+- **Put an agent on it** in a module's panel: write the task and pick the CLI; the agent starts knowing where the
+  module lies, what it uses and who uses it.
+- **Search** lights up matching modules, Enter jumps to the first. **Shift + click** on a second module (or "Way to …"
+  in the panel) shows the way between the two.
+- **Full screen** fits the whole map into the window; drag to move it, Esc takes you back.
+- **Export** saves the map as PNG or SVG or copies it as Mermaid, for example for the README.
+- **History** shows what changed from commit to commit: new and removed modules, sizes, cycles. **Read earlier
+  states** reads older commits straight from git, without checking anything out.
 
 Without any setup the division follows folders and file names. Your own names, flows and rules live in
 `.opencognit/architecture.json` in the project. **Let an agent name it** starts an agent that works the file out,
@@ -621,6 +632,9 @@ which uses its quota. Read the map again afterwards.
   "rules": [{ "from": "Interface", "to": "Data", "why": "only through the API" }]
 }
 ```
+
+**Rules as a guardrail:** when the file holds rules, OpenCognit checks every commit of an agent. If it contains a
+reference a rule forbids, the agent waits for your approval.
 
 Tablets show the same map, phones the modules as a list.
 
