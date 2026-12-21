@@ -121,6 +121,26 @@
     },
     {
       "group": "vibe",
+      "match": "mistral-5-nano",
+      "label": "Mistral 5 Nano",
+      "input": 0.105,
+      "output": 0.3,
+      "cacheReadFactor": 0.12,
+      "cacheWriteFactor": 1,
+      "estimate": true
+    },
+    {
+      "group": "vibe",
+      "match": "mistral-5-flash",
+      "label": "Mistral 5 Flash",
+      "input": 0.21,
+      "output": 0.6,
+      "cacheReadFactor": 0.12,
+      "cacheWriteFactor": 1,
+      "estimate": true
+    },
+    {
+      "group": "vibe",
       "match": "mistral-small|small-4",
       "label": "Mistral Small 4",
       "input": 0.15,
@@ -746,6 +766,14 @@
       "label": "Gemini 4 Neon",
       "input": 3,
       "output": 15,
+      "cacheReadFactor": 0.05
+    },
+    {
+      "group": "gemini",
+      "match": "gemini-helium",
+      "label": "Gemini Helium",
+      "input": 1.5,
+      "output": 7.5,
       "cacheReadFactor": 0.05
     },
     {
