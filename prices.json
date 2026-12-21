@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-21",
   "prices": [
     {
       "group": "opencode",
@@ -356,6 +356,14 @@
     },
     {
       "group": "claude",
+      "match": "opus-5-6",
+      "label": "Claude Opus 5.6",
+      "input": 4,
+      "output": 20,
+      "cacheReadFactor": 0.05
+    },
+    {
+      "group": "claude",
       "match": "opus-5-5",
       "label": "Claude Opus 5.5",
       "input": 4,
@@ -377,6 +385,14 @@
       "input": 15,
       "output": 75,
       "cacheReadFactor": 0.1
+    },
+    {
+      "group": "claude",
+      "match": "sonnet-5-6",
+      "label": "Claude Sonnet 5.6",
+      "input": 2,
+      "output": 10,
+      "cacheReadFactor": 0.05
     },
     {
       "group": "claude",
