@@ -1535,9 +1535,9 @@ Source: https://opencognit.com/docs/en/license
 | Agents at the same time | 4 | unlimited |
 | Projects | 2 | unlimited |
 | Features | all core features | all |
-| Price | $0 | $129 one-time |
+| Price | $0 | $49 one-time |
 
-Shells in the terminal panel do not count as agents. In euro countries Pro costs €129;
+Shells in the terminal panel do not count as agents. In euro countries Pro costs €49;
 Stripe shows your local currency at checkout.
 
 Pro is a **one-time purchase** — no subscription. It includes **every update, forever** — there is nothing to renew.
