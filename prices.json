@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "prices": [
     {
       "group": "opencode",
@@ -471,6 +471,16 @@
       "cacheReadFactor": 0.1,
       "estimate": true,
       "fallback": true
+    },
+    {
+      "group": "kimi",
+      "match": "k3\\.2.*flash",
+      "label": "Kimi K3.2 Flash",
+      "input": 0.3,
+      "output": 1.2,
+      "cacheReadFactor": 0.02,
+      "cacheWriteFactor": 1,
+      "estimate": true
     },
     {
       "group": "kimi",
