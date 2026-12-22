@@ -1,0 +1,1 @@
+import{M as e,a as t,j as n}from"./dist-Baf5MVH5.js";import{t as r}from"./dist-CfiW4qLy.js";async function i(i,a){if(!a||!i||i.length>2e4)return[];let o=t.matchLanguageName(r,a,!1);if(!o)return[];let s=(await o.load()).language.parser.parse(i),c=[];return e(s,n,(e,t,n)=>{c.push({from:e,to:t,classes:n})}),c}export{i as codeRanges};

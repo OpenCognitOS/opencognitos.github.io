@@ -1,0 +1,1 @@
+export{t as default}from"./redux-dark-color-C7JtaNdz.js";

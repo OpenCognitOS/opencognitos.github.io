@@ -1,29 +1,69 @@
-// Ladebildschirm: läuft vor React (aus index.html ausgelagert, damit die CSP keine Inline-Skripte erlauben muss)
-// Läuft vor React: Untertitel in der gespeicherten Sprache, goldene Tiefenpartikel (wie im Kosmos)
+// Ladebildschirm (Ringe + Partikel): läuft vor React (ausgelagert, damit die CSP keine Inline-Skripte erlauben muss).
+// Steht in index.html VOR dem Markup: setzt zuerst Stil und Hell/Dunkel aus dem zuletzt gespeicherten Aussehen,
+// damit schon das erste Bild die richtige Grundfarbe hat. Elemente werden erst bei Bedarf gesucht.
+// Die App meldet ihre echten Startschritte über window.__ocSplash.step() und blendet ihn mit leave() aus (src/splash.ts).
 (function () {
+  var root = document.documentElement
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  var look = {}
   try {
-    var lang = (JSON.parse(localStorage.getItem('opencognit.appearance') || 'null') || {}).language
-    if (!lang || lang === 'system') lang = /^de/i.test(navigator.language) ? 'de' : 'en'
-    if (lang === 'en') document.querySelector('.splash-sub').textContent = 'Waking up your agents …'
-    if (lang === 'en') document.querySelector('.splash-welcome').textContent = 'Welcome to'
+    look = JSON.parse(localStorage.getItem('opencognit.appearance') || 'null') || {}
   } catch {}
-  // Goldene Tiefenpartikel: einmal anlegen, danach animiert nur noch der Compositor (siehe index.html)
+  var pluginTheme = false
   try {
-    var sky = document.getElementById('splash-sky')
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    var frag = document.createDocumentFragment()
-    for (var i = 0; i < 46; i++) {
-      // z = Tiefe: ferne Teilchen klein, blass und langsam — nahe groß und schneller
-      var z = Math.random(), size = 4 + z * z * 34, dur = 26 - z * 16
-      var m = document.createElement('span')
-      m.className = 'splash-mote'
-      m.style.cssText = 'left:' + (Math.random() * 100).toFixed(2) + '%;width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) + 'px;' +
-        '--a:' + (0.35 + 0.45 * (1 - z)).toFixed(2) + ';--dx:' + ((Math.random() - 0.5) * 60).toFixed(0) + 'px;' +
-        'animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's;' +
-        (still ? 'animation:none;top:' + (Math.random() * 100).toFixed(1) + '%;opacity:' + (0.2 + 0.3 * (1 - z)).toFixed(2) + ';' : '')
-      frag.appendChild(m)
-    }
-    sky.appendChild(frag)
+    pluginTheme = !!JSON.parse(localStorage.getItem('opencognit.pluginTheme') || 'null')
   } catch {}
-  document.currentScript.remove()
+  var theme = look.theme === 'light' || look.theme === 'dark' ? look.theme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  var style = pluginTheme ? 'graphit' : look.style === 'selene' ? 'graphit' : look.style === 'graphit' || look.style === 'neutral' ? look.style : 'opencognit'
+  root.dataset.splashTone = theme
+  root.dataset.splashStyle = style
+
+  var lang = look.language
+  if (!lang || lang === 'system') lang = /^de/i.test(navigator.language) ? 'de' : 'en'
+  var LABELS = {
+    de: { start: 'Starten', settings: 'Einstellungen laden', ui: 'Oberfläche aufbauen', workspaces: 'Workspaces öffnen', ready: 'Bereit' },
+    en: { start: 'Starting', settings: 'Loading settings', ui: 'Building the interface', workspaces: 'Opening workspaces', ready: 'Ready' },
+  }[lang === 'en' ? 'en' : 'de']
+
+  var shown = 0
+  var $ = function (sel) { return document.querySelector(sel) }
+  // Fortschritt nur aus echten Schritten; die Linie gleitet per CSS-Übergang (Compositor) zum neuen Stand
+  function step(p, key) {
+    var track = $('#splash .splash-track'), label = $('#splash .splash-step')
+    p = Math.max(shown, Math.min(1, p))
+    shown = p
+    if (track) track.style.setProperty('--p', p.toFixed(3))
+    if (label && LABELS[key]) label.textContent = LABELS[key]
+  }
+  // erster Stand, sobald das Markup da ist
+  document.addEventListener('DOMContentLoaded', function () { if (shown < 0.08) step(0.08, 'start') })
+
+  // erfüllt nach dem ersten gezeichneten Bild — main.tsx lädt die App erst danach (sonst käme das Bild erst nach ihr)
+  var ready = new Promise(function (resolve) {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { resolve() }) })
+  })
+
+  var left = false
+  window.__ocSplash = {
+    ready: ready,
+    step: step,
+    lang: lang === 'en' ? 'en' : 'de',
+    leave: function () {
+      if (left) return
+      left = true
+      var splash = $('#splash')
+      var done = function () {
+        delete window.__ocSplash
+        delete root.dataset.splashTone
+        delete root.dataset.splashStyle
+      }
+      if (!splash) return done()
+      splash.classList.add('is-leaving')
+      setTimeout(function () { splash.classList.add('is-done') }, still ? 0 : 120)
+      setTimeout(function () {
+        splash.remove()
+        done()
+      }, still ? 50 : 650)
+    },
+  }
 })()

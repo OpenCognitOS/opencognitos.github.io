@@ -1,0 +1,1 @@
+import{t as e}from"./react-Da5n-dND.js";var t=e(e=>({id:null,open:t=>e({id:t}),close:()=>e({id:null})}));function n(e){return e.mainView===`sessions`&&e.activeView===`focus`?`focus`:`peek`}var r=`opencognit:terminal-refit`;function i(e){window.dispatchEvent(new CustomEvent(r,{detail:e}))}export{t as i,n,i as r,r as t};
