@@ -1106,15 +1106,34 @@ Switch the view at the top right and sort by last change, name or project.
   artifact** (`N` / `⇧ N`).
 - Pages sit on the board as a still image. **▶ Interact** runs their scripts (still sandboxed), a
   double-click opens the artifact full size.
-- The **…** menu on every card: open, rename, open in editor, save as file, delete.
+- The **…** menu on every card: open, rename, open in editor, open folder, save as file, delete.
 
-## Variants on one board
+## Boards: what belongs together
 
-When an agent builds several versions or examples, it saves them under the same `board` name
-(`artifact_save` with `board: "<title>"`). Open one of them and you see **Board (count)** at the top:
-all variants side by side, free to move and zoom, the open one highlighted. A click selects another,
-**Single** shows it full size with versions and origin. Ask the agent for example:
-“Build three variants of the landing page and put them on the board ‘Landing page’.”
+A board keeps together what belongs to one job. In the overview it is **one card** with small pictures
+of its parts.
+
+- **On its own:** what a session saves shortly after one another lands on the same board.
+- **Named by the agent:** ask, for example: “Build three variants of the landing page and put them on the
+  board ‘Landing page’.”
+- **By hand:** **Select**, tick artifacts, **Combine**. A board always belongs to one project.
+
+Opened, all parts lie side by side. A click selects one, **Single** shows it full size with versions and
+origin. At the top left of the board:
+
+- **Arrange** tidies up so that nothing overlaps. **Undo** (`Ctrl + Z`) brings the old places back.
+- **Several at once:** Shift + click, or hold Shift and draw a frame; `Ctrl + A` selects all. They move
+  together and snap to the others; hold **Alt** to turn that off.
+- **Rename board.** An agent that still uses the old name finds the board anyway.
+- **Take off the board** removes single parts, **Break up board** (the … menu of the card) all of them.
+- **Save everything** puts the newest version of each part into a new folder in a place you choose.
+
+## Beside the conversation
+
+When an agent opens a result for you, it appears in the side panel on the right (tab **Artifact**) and you
+stay in the conversation. At the bottom of the panel you write what should change. **Open in Artifacts**
+leads to the full page. In threads, saved artifacts also appear as a card below the answer; a click opens
+them in the panel.
 
 ## Viewing
 
@@ -1176,7 +1195,7 @@ plugin runs sandboxed and may only do what you confirm when you install it.
 
 ## Panels in the side panel
 
-Plugins with a panel (for example Notes, Dev Toolbox, Pomodoro) appear in the side panel under the
+Plugins with a panel (for example Notes, Dev Toolbox, Pomodoro, Service Status, Site Watch, GitHub Actions, Vercel Deployments) appear in the side panel under the
 **Plugins** tab. The tab shows the selected panel; clicking it opens the list of all panels. **…** in the
 header reloads a panel or jumps to the plugin's details. Panels follow the colors of your style.
 

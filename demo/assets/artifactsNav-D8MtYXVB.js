@@ -1,1 +1,0 @@
-import{t as e}from"./react-Da5n-dND.js";var t=e(()=>({openId:null}));export{t};

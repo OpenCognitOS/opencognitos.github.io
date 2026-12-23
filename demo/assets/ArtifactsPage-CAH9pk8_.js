@@ -1,0 +1,1 @@
+export{t as ArtifactsPage}from"./ArtifactsPage-C1LKa7SY.js";
