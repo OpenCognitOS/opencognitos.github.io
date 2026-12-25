@@ -74,9 +74,10 @@ or the **.deb** package, on Windows the **setup installer**.
 
 ### Setup assistant
 
-On first launch an assistant guides you through four steps: language and theme, coding agents,
-privacy, first project. For agents it shows which CLIs were found, starts the login if needed and
-gives the official install command for missing CLIs.
+On first launch an assistant guides you through three steps: language and theme, coding agents and
+your first project. Agents that are ready come first. You install missing ones with a click, and signing in
+starts there too: in a terminal right on the page, with the official command of the CLI. OpenCognit notices by
+itself when it worked. You can run the assistant again under **Settings → About**.
 
 ### Open your first project
 
@@ -345,7 +346,7 @@ suitable agents, hands out tasks, reads their progress and passes work between t
 
 ## Who can conduct
 
-Claude Code, Kimi Code or Hermes. The choice applies to new chats; existing ones keep their CLI.
+Claude Code, Codex, Kimi Code or Hermes. The choice applies to new chats; existing ones keep their CLI.
 
 ## What the conductor can do
 
@@ -359,8 +360,7 @@ Claude Code, Kimi Code or Hermes. The choice applies to new chats; existing ones
 
 It can put **every installed CLI** to work — Claude Code, Codex, Gemini CLI, Kimi, Hermes, OpenCode,
 Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor and Grok — and picks by strength. Mixing them is
-encouraged: one builds, an agent from another vendor reviews. With the command check on, it starts
-Grok as a thread, so every step is checked.
+encouraged: one builds, an agent from another vendor reviews.
 
 You confirm large start requests (many agents at once) beforehand. How many agents may run in total
 is set under **Settings → System**.
@@ -503,6 +503,22 @@ Agents can ask at any time who else is working on what:
 - **Rules** — guardrails, checking agent commands, package guard, secret scan, test gate and "local models
   only" at a glance, with a jump to edit them.
 
+## Does it really arrive?
+
+The rest of the page shows what is set up. This table on the **Overview** shows what has really reported back to
+OpenCognit, for every installed CLI: when the command check was last active and how many commands it has seen,
+whether the briefing and the project rules arrive, and whether the tools are loaded.
+
+- **active** — the check has reported, with the time
+- **new version, not confirmed yet** — the CLI was updated and has not reported since
+- **nothing reported yet** — no proof so far
+- **runs unchecked** — an agent works without its check reporting, or the check could not be set up
+
+**Test** starts the CLI briefly in a test folder of its own and sends one short message: it should run a harmless
+command that carries the code word of the test folder and its own name. OpenCognit blocks the command and sees from
+it whether the check, the briefing and the rules arrive. That costs one request from your quota. If the CLI asks
+whether you trust the folder, answer it once and the test goes on.
+
 ## What is checked
 
 - `AGENTS.md` is missing
@@ -511,7 +527,8 @@ Agents can ask at any time who else is working on what:
 - `CLAUDE.md` doesn't point to `AGENTS.md`
 - `AGENTS.md` is very large (from ~12,000 characters it costs noticeable tokens in every session)
 - **stale references**: mentioned files or folders that no longer exist and `npm run …` commands missing
-  from `package.json`
+  from `package.json`. Examples, generated files and files of a neighbouring project named in the same line
+  do not count
 - MCP servers set up for only some of the CLIs
 
 ## Memory hygiene
@@ -540,8 +557,8 @@ a decision, it points that out instead of following the old note. Memory hygiene
 | **C** | 55–74 | could be better |
 | **D** | 0–54 | slows your agents down |
 
-Deductions: no `AGENTS.md` −40, `AGENTS.md` too large −25/−35, rules not consistent −20, guardrails off −20,
-no test command −10, dead references, gaps and outdated decisions −5 each. Only CLIs installed on your machine
+Deductions: no `AGENTS.md` −40, `AGENTS.md` too large −25/−35, rules not consistent −20, guardrails off −20, a CLI that runs unchecked −20,
+no test command −10, dead references, gaps and outdated decisions −5 each. Until a command check has reported for the first time, B is the best grade. Only CLIs installed on your machine
 count. Mark a project without tests (content, for example) under **Rules → Test gate → Not needed**, and an
 intended MCP gap under **Tools → Not needed**.
 
@@ -580,15 +597,16 @@ with an agent" and [autonomous mode](https://opencognit.com/docs/en/guardrails#a
 
 Source: https://opencognit.com/docs/en/kosmos
 
-> Five views of your project — structure, the code itself, knowledge, tasks live and result. Each answers one question.
+> Six views of your project — structure, the code itself and as a globe, knowledge, tasks live and result. Each answers one question.
 
-The **Graph** shows your project and what the agents do in it. At the top you pick one of **five views**.
+The **Graph** shows your project and what the agents do in it. At the top you pick one of **six views**.
 Each answers one question and lets you act right away:
 
 | View | Question | What you do there |
 |---|---|---|
 | **Architecture** | How is the project built? | Understand the structure, find cycles and broken rules |
 | **Graphify** | What depends on what — and what does a change affect? | Find the spot, open it in the editor |
+| **Globe** | Which topics does the code have, and where are the agents? | Find a file or topic, look at connections |
 | **Neurons** | What do my agents know about the project? | Fill gaps, record decisions |
 | **Tasks** | What is happening right now, where do I need to look? | Answer, approve, rewind |
 | **Layers** | What is done — and can I trust it? | Adopt, follow up, get a review |
@@ -606,8 +624,9 @@ code on your computer for it, without AI.
   selection and shows files, tests and all references.
 - **Point at an arrow:** it says what the reference is for and how many files have it.
 - **Implied references** adds the ones a longer path already covers.
-- **Matrix** shows the same references as a table.
-- **Checks** lists cycles, references against the usual direction, modules without tests and very large files.
+- **Connections** shows the same references as a ring or a matrix.
+- **Checks** lists cycles, references against the usual direction, modules without tests and very large files. One click
+  gives a finding **to an agent**; for cycles it says where they are best cut open.
 - **Agents** shows where work is going on: when an agent reads or changes files of a module, its card carries the
   agent's initials. The module's panel lists the agents; a click takes you to the session.
 - **Changes** shows uncommitted changes per module, also from the agents' worktrees.
@@ -638,19 +657,24 @@ reference a rule forbids, the agent waits for your approval.
 
 Tablets show the same map, phones the modules as a list.
 
+## Globe
+
+The code as a globe: topics as areas, files as points. You turn it with the mouse. A click on a topic or a file shows the
+most important files and connections, and leads on to the editor. **Right now** names the files agents are reading or
+changing.
+
 ## Neurons
 
-The start view shows your project as a neural web, arranged like a brain map:
+Your project as a glowing web: each dot a file, each line a dependency.
 
-- Related areas (imports, shared changes) sit next to each other, each in its own color.
-- One trunk per subfolder, every tip a file; large folders are spread over several trunks, and subfolder
-  names appear as you fly closer.
-- Connections only exist where there are real relations.
-- When an agent works, impulses run along the branches and the core fires. Its name tag shows what it is
-  on; a click opens its chat.
-- **Scroll** zooms toward the mouse, **drag** looks around, a click on a neuron flies there, **Esc**
-  returns to the overview. Zoom out and you see the **universe**: every other workspace as its own neuron
-  around it — where agents work there, their branches flash.
+- Files that work together lie next to each other as a **topic**, with a color and a place of its own. They are the
+  same topics as in the Globe. Topics that have much to do with each other are neighbors.
+- The bigger a dot, the more files depend on it. Files without dependencies are small, loose dots.
+- A click on a file shows everything that uses it and everything it needs; the rest steps back.
+- **Topics** in the bar at the top right opens the list. A click there highlights a topic.
+- When an agent works, its light travels to the file; a change runs as a wave to everything that depends on it.
+  Its name tag shows what it is on; a click opens its chat.
+- **Scroll** zooms toward the mouse and shows more file names, **drag** moves, **Esc** returns to the overview.
 - Two agents in the same area or on the same file are reported as a conflict.
 - A short **live ticker** lists the latest accesses (“Claude Code #2 edits Hero.tsx”).
 
@@ -784,6 +808,10 @@ Source: https://opencognit.com/docs/en/editor-git
 The built-in editor (CodeMirror) with file tree and tabs. **Ctrl+S** saves. If an agent changes the
 file while it is open, the editor warns you instead of overwriting.
 
+- **Restart:** open tabs and unsaved text are back afterwards.
+- **File tree:** right-click to create files and folders, rename or delete.
+- **Comparison with the last commit** shows what changed in the file.
+
 You can also edit files right in the **side panel** (tab **Editor**): a dot marks unsaved changes,
 **Ctrl+S** or **Save** writes, **↻** reloads. Images are shown; very large files open externally.
 
@@ -849,20 +877,70 @@ green, failed); if it fails, OpenCognit tells you.
 
 ---
 
-# Tasks & routines
+# Tasks, autopilot & schedule
 
 Source: https://opencognit.com/docs/en/tasks
 
-> Task board with dependencies and recurring routines.
+> Plan cards, let agents work them off and run them at set times, with checks and a report.
 
-The **task board** collects tasks per workspace in columns (open, in progress, done).
+**Plan** has two pages: the **task board** with your cards and the **schedule** for everything that runs at set times.
 
-- **Dependencies:** a task can wait for others; blocked tasks are marked.
-- **Hand to an agent:** one click starts an agent with the task.
-- **Routines:** tasks repeat daily, on weekdays or weekly at a set time — with the CLI of your
-  choice. Missed routines run after startup; **Run now** starts immediately.
+## The board
 
-The [conductor](https://opencognit.com/docs/en/orchestrator) can read the board and create tasks.
+Five columns: **To do**, **In progress**, **Needs you**, **Review**, **Done**. Cards move by themselves.
+
+- **Done when:** write on the card how to tell that it is finished. The agent gets it, and the orchestrator later checks
+  against it.
+- **Only change these files** and **Meant for** limit what the agent touches and who does the card.
+- **Depends on:** a card only starts once the ones before it are done. The agent gets their results.
+- **Start** hands a card to an agent. When it reports done, OpenCognit runs the project's tests. Red tests go back to it
+  up to twice.
+- **Needs you:** questions, red tests and failed attempts end up here. You answer right on the card.
+
+When you approve a plan in the orchestrator, every step becomes a card.
+
+## Autopilot
+
+The **autopilot** works off the chosen cards one after the other. The app decides what starts, when to wait and when to
+stop. The agents only do their card.
+
+- **A copy of its own:** every card is made in its own copy of the project, from its present state, including changes you
+  have not committed yet. Only what is tested together with the rest comes into the project. Nothing is committed. A
+  snapshot is taken before each takeover.
+- **Limits:** how many agents at the same time, how long at most, how much quota to leave.
+- **Green cards are accepted by** you or the orchestrator. It reads the changes and compares them with the card. Without
+  green tests it is always your decision.
+- **Waiting:** when the quota is used up, it goes on once it is back, or another agent takes over.
+- **Without Git** there are no copies. The cards then run one by one in the project folder, and you accept them yourself.
+
+Pushing and other risky commands still go through your [guardrails](https://opencognit.com/docs/en/guardrails).
+
+## Schedule
+
+**New routine** sets who works when:
+
+| Who | What happens |
+|---|---|
+| **One agent** | gets the same task every time |
+| **Autopilot** | works off cards of the board, for example on weekdays from 1 to 6 |
+| **Orchestrator** | turns your goal into a plan. It only becomes cards once you agree |
+
+- **Autopilot:** cards are chosen when it starts, either only those with “Done when” or all open ones. After the end
+  nothing new starts, running agents finish their card.
+- **Orchestrator:** it may read and plan, but start nothing. As long as a plan waits for you there is no second one.
+- **Pre-check:** a command before the run. If it prints nothing, the date is skipped and costs no tokens.
+- **Catch-up window:** whether and for how long a missed date is made up for.
+- **One-off** plans a single task that runs in its own worktree.
+
+The pencil in the row opens a routine for editing and deleting, **Now** starts it at once.
+
+The computer has to be on at that time and OpenCognit running.
+
+## Report
+
+**Recent runs** shows what happened. A click opens the report: what is done, what needs you and why, what stayed open and
+what the agents used. If you accept a card afterwards, the report follows. A plan of the orchestrator lies there with all
+its steps; **Create cards** puts them on the board without starting anything.
 
 ---
 
@@ -1035,8 +1113,8 @@ and every cloud CLI is blocked.
 
 ## Turning it on
 
-- **In a workspace's plus menu:** switch **Local models only**. Above it, OpenCognit shows whether
-  Ollama is running and how many models it has.
+- **In the project details:** right-click the workspace, **Edit details**, switch **Local models
+  only**. The plus menu then shows whether Ollama is running and how many models it has.
 - **When setting up (“New sessions”):** tick **Local models only (Ollama)** and pick the **model**
   below (or “Codex decides”). Starting sets the workspace to “local only”.
 
@@ -1135,6 +1213,9 @@ stay in the conversation. At the bottom of the panel you write what should chang
 leads to the full page. In threads, saved artifacts also appear as a card below the answer; a click opens
 them in the panel.
 
+The arrows in the panel leaf through **all artifacts of the project**, a dot marks new ones. The overview there has its
+own search.
+
 ## Viewing
 
 At the top you filter by kind (pages, reports, images & videos, diagrams), project and agent, or search
@@ -1151,6 +1232,9 @@ by title. A click opens the artifact large:
 
 - **Ask the agent for a change** sends your request to the session that built the artifact. It saves
   the result as a new version.
+- **Give to an agent** hands the artifact to any running session or to a new agent, also of another CLI. Agents also read
+  by themselves what others saved in the same project.
+- **Pin** keeps an artifact at the front, **Duplicate** makes a copy of its own.
 - **Open in editor** shows the source file in the project (if the agent saved a file).
 - **Save as file** copies the selected version to a place of your choice.
 - **Delete** removes the artifact with all versions. The file in the project stays.
@@ -1328,15 +1412,16 @@ Source: https://opencognit.com/docs/en/clis
 | Qwen Code | ✓ | ✓ | ✓ | — |
 | Kiro | ✓ | ✓ | ✓ | — |
 | Cursor | ✓ | ✓ | ✓ | — |
-| Grok | ✓ | — | ✓ | — |
+| Grok | ✓ | ✓ | ✓ | — |
 
 **Orchestrator chat** means the CLI the orchestrator itself runs on. The orchestrator can put every
 CLI in this table to work.
 
-**Grok** runs in the terminal without the command check: its current version runs every session in
-one shared background service, which ignores per-session settings. Your input is still checked. With
-the command check on, start Grok as a thread — there every step is checked — and the orchestrator
-does that by itself.
+**Cursor and Grok** have been the same program since December 2026. OpenCognit starts both in the terminal
+with a configuration folder of their own per session, so the command check, the briefing and the tools arrive.
+Your `~/.grok` stays as it is; settings you change inside the session are carried back there.
+
+Whether the check really works for a CLI is shown on the [Harness page](https://opencognit.com/docs/en/harness#does-it-really-arrive).
 
 You can also open a **plain terminal**.
 
@@ -1405,8 +1490,8 @@ or that keeps running — it is part of the app.
   the app always knows which agent is asking.
 - **Your configuration stays untouched:** The entry only applies to sessions from OpenCognit. Nothing is
   written to `~/.claude`, `~/.codex` and so on; if you start the CLI yourself in a terminal, it isn't there.
-- **Which CLIs:** in the terminal every CLI except Hermes, Cursor and Grok — Claude Code, Codex, Gemini CLI, Kimi Code, OpenCode,
-  Copilot CLI, Mistral Vibe, Qwen Code and Kiro; in threads every engine.
+- **Which CLIs:** in the terminal every CLI except Hermes — Claude Code, Codex, Gemini CLI, Kimi Code, OpenCode,
+  Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor and Grok; in threads every engine.
 
 Its tools:
 
@@ -1498,8 +1583,10 @@ Open the settings with **Ctrl+,**. Search every section at the top left.
   check for updates automatically; **keep running in the background** (see below).
 - **Custom instructions** — apply to all threads and the conductor, e.g. “Answer in English”,
   “Use pnpm”, “Never push without asking”.
-- **Appearance** — four styles: “OpenCognit” (warm black, gold), “Selene” (pure black, light shows the state),
-  “Graphite” (grey-black) and “Neutral” (blue accent, plain for the workplace); light, dark or system; the sign of
+- **Appearance** — five styles: “OpenCognit” (warm black, gold), “Selene” (pure black, light shows the state),
+  “Graphite” (grey-black), “Neutral” (blue accent, plain for the workplace) and “Christmas” (fir green
+  with a garland, a tree and a snowy start page; snow, lights and frost can be switched off one by one); which Cogni
+  lives in the sidebar; light, dark or system; the sign of
   a working agent. In Selene you choose colour and strength of the light on the edge.
 - **Thread chat** — look of the conversations, see [Threads](https://opencognit.com/docs/en/threads).
 - **Environment** — checks whether everything OpenCognit needs is installed and repairs what is missing.
@@ -1622,7 +1709,7 @@ text too, line by line.
 
 This is the more important part: an agent does not type its commands into your terminal, it runs
 them **itself**. To check those as well, OpenCognit starts every terminal session of **Claude Code,
-Codex, Gemini, Kimi, Hermes, OpenCode, Copilot CLI, Mistral Vibe, Qwen Code, Kiro and Cursor** with a
+Codex, Gemini, Kimi, Hermes, OpenCode, Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor and Grok** with a
 small check hook (each of these CLIs offers an interface for it):
 
 1. Before Claude runs a shell command, it asks the hook.
@@ -1659,14 +1746,14 @@ and only apply there. Change permanent settings in your own configuration as usu
 picks them up on the next start. If you have your own hooks in Hermes, or hooks in Kimi in the short
 form (`hooks = [ … ]`), the session starts without the check hook so nothing of yours is overwritten.
 
-**OpenCode, Copilot CLI, Mistral Vibe, Qwen Code, Kiro and Cursor:** same principle — OpenCode gets
+**OpenCode, Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor and Grok:** same principle — OpenCode gets
 a plugin, the others a configuration folder or settings file of their own for that session (Kiro an
 agent of its own named `opencognit`, based on your default agent). Your own configuration stays
-untouched. OpenCode, Copilot, Qwen Code and Cursor can ask you themselves; for Mistral Vibe and Kiro an
+untouched. OpenCode, Copilot, Qwen Code, Cursor and Grok can ask you themselves; for Mistral Vibe and Kiro an
 approval rule becomes a refusal until you allow it in the app.
 
-**Grok** has no command check in the terminal (its shared background service ignores per-session
-settings); only your input is checked there. Run Grok as a thread to have every step checked.
+If the check of an agent does not report although it is working, OpenCognit says so: as a notice, in the bell
+and on the [Harness page](https://opencognit.com/docs/en/harness#does-it-really-arrive).
 
 The same hook briefly reports every file read or change to OpenCognit — so the
 [Graph](https://opencognit.com/docs/en/kosmos) shows live what the agents are working on.
@@ -1811,7 +1898,7 @@ The notification bell at the top right also shows open approvals.
 
 ## Limits
 
-- The agent hook covers every CLI in the terminal except **Grok**; in threads, guardrails apply
+- The agent hook covers every CLI in the terminal; in threads, guardrails apply
   through the approval cards for every engine.
 - **Download first, run later:** if an agent downloads a file (`curl -o`, `wget`, `curl … > file`)
   and later runs it in the same session (`bash`, `sh`, `./file`, `python` …), that needs approval

@@ -52,9 +52,9 @@ Key facts:
 - [Threads & approvals](https://opencognit.com/docs/en/threads): Conversations with agents where every step is visible and risky actions wait for you.
 - [Conductor](https://opencognit.com/docs/en/orchestrator): An agent that starts other agents and hands them tasks.
 - [Harness](https://opencognit.com/docs/en/harness): What your agents know, what they work with and what they may do — the same for every CLI.
-- [Graph](https://opencognit.com/docs/en/kosmos): Five views of your project — structure, the code itself, knowledge, tasks live and result. Each answers one question.
+- [Graph](https://opencognit.com/docs/en/kosmos): Six views of your project — structure, the code itself and as a globe, knowledge, tasks live and result. Each answers one question.
 - [Editor, search & Git](https://opencognit.com/docs/en/editor-git): Edit files — next to the terminals or on their own, with before/after —, search the project, review changes and commit.
-- [Tasks & routines](https://opencognit.com/docs/en/tasks): Task board with dependencies and recurring routines.
+- [Tasks, autopilot & schedule](https://opencognit.com/docs/en/tasks): Plan cards, let agents work them off and run them at set times, with checks and a report.
 - [Dictation](https://opencognit.com/docs/en/dictation): Speak your tasks instead of typing — hold Ctrl+Space, speak, release. Recognition runs locally on your computer.
 - [Remote control from your phone](https://opencognit.com/docs/en/remote): Follow and drive sessions on the go and approve commands — through your own tailnet.
 - [Local models](https://opencognit.com/docs/en/local-models): Codex with Ollama on your own computer — and workspaces where cloud CLIs are blocked.
