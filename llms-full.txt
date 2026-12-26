@@ -149,7 +149,7 @@ When an agent waits, you can get a notification.
 
 ## Split the focus view
 
-**Split view** at the top right of a session puts a second area next to it or below — another agent, a
+**Open something beside this** at the top right of a session puts a second area next to it or below — another agent, a
 terminal or the browser. You can split further, up to eight areas. Drag the edges to resize.
 
 ## Projects on a server or in WSL (beta)
@@ -309,6 +309,12 @@ Prefer confirming every action? Turn off **Settings → Security → “Threads:
 actions”**.
 
 On top of that, [guardrails](https://opencognit.com/docs/en/guardrails) check input against your rules.
+
+## Keep an eye on the context
+
+Below the input, a ring shows how full the context window is. With Claude Code, a click shows what fills it
+(messages, tools, skills, memory files), which MCP servers and skills the agent can reach, and what the thread has
+used so far. **Compact chat** makes room: the agent keeps only what matters of the conversation, your chat stays as it is. Other CLIs show the fill if they report it.
 
 ## What an answer shows
 

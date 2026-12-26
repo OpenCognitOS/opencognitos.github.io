@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-26",
   "claude": {
     "models": [
       {
@@ -26,6 +26,38 @@
       {
         "value": "claude-sonnet-5-5",
         "label": "Sonnet 5.5"
+      },
+      {
+        "value": "claude-fable-5-1",
+        "label": "Fable 5.1"
+      },
+      {
+        "value": "claude-haiku-4-5-20251001",
+        "label": "Haiku 4.5"
+      },
+      {
+        "value": "claude-sonnet-5",
+        "label": "Sonnet 5"
+      },
+      {
+        "value": "claude-opus-5",
+        "label": "Opus 5"
+      },
+      {
+        "value": "claude-fable-5",
+        "label": "Fable 5"
+      },
+      {
+        "value": "claude-opus-4-8",
+        "label": "Opus 4.8"
+      },
+      {
+        "value": "claude-opus-4-7",
+        "label": "Opus 4.7"
+      },
+      {
+        "value": "claude-opus-4-6",
+        "label": "Opus 4.6"
       }
     ],
     "efforts": [
@@ -44,6 +76,52 @@
       {
         "value": "xhigh",
         "label": "Extra High"
+      },
+      {
+        "value": "max",
+        "label": "Max"
+      }
+    ]
+  },
+  "kimi": {
+    "models": [
+      {
+        "value": "kimi-code/k3.1-pro",
+        "label": "K3.1 Pro"
+      },
+      {
+        "value": "kimi-code/k3.2-flash",
+        "label": "K3.2 Flash"
+      },
+      {
+        "value": "kimi-code/k3.1-pro-highspeed",
+        "label": "K3.1 Pro Highspeed"
+      },
+      {
+        "value": "kimi-code/kimi-for-coding",
+        "label": "K2.8 Preview"
+      },
+      {
+        "value": "kimi-code/kimi-for-coding-highspeed",
+        "label": "K2.7 Code Highspeed"
+      },
+      {
+        "value": "kimi-code/k3",
+        "label": "K3"
+      },
+      {
+        "value": "kimi-code/k3-256k",
+        "label": "K3-256k"
+      }
+    ],
+    "efforts": [
+      {
+        "value": "low",
+        "label": "Low"
+      },
+      {
+        "value": "high",
+        "label": "High"
       },
       {
         "value": "max",
