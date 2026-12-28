@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-28",
   "claude": {
     "models": [
       {
@@ -145,7 +145,11 @@
   ],
   "proPrice": {
     "eur": 49,
-    "usd": 49
+    "usd": 49,
+    "renew": {
+      "eur": 29,
+      "usd": 29
+    }
   },
   "notices": []
 }
