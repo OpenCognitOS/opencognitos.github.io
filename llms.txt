@@ -36,6 +36,7 @@ Key facts:
 - [Mistral Vibe](https://opencognit.com/mistral-vibe/)
 - [Opencode](https://opencognit.com/opencode/)
 - [Orchestrator](https://opencognit.com/orchestrator/)
+- [Plugins](https://opencognit.com/plugins/)
 - [Security](https://opencognit.com/security/)
 - [Usage](https://opencognit.com/usage/)
 - [Changelog](https://opencognit.com/changelog/)
@@ -52,7 +53,7 @@ Key facts:
 - [Threads & approvals](https://opencognit.com/docs/en/threads): Conversations with agents where every step is visible and risky actions wait for you.
 - [Conductor](https://opencognit.com/docs/en/orchestrator): An agent that starts other agents and hands them tasks.
 - [Harness](https://opencognit.com/docs/en/harness): What your agents know, what they work with and what they may do — the same for every CLI.
-- [Graph](https://opencognit.com/docs/en/kosmos): Six views of your project — structure, the code itself and as a globe, knowledge, tasks live and result. Each answers one question.
+- [Graph](https://opencognit.com/docs/en/kosmos): Four views of your project — structure, the code itself and as a globe, and knowledge. Each answers one question.
 - [Editor, search & Git](https://opencognit.com/docs/en/editor-git): Edit files — next to the terminals or on their own, with before/after —, search the project, review changes and commit.
 - [Tasks, autopilot & schedule](https://opencognit.com/docs/en/tasks): Plan cards, let agents work them off and run them at set times, with checks and a report.
 - [Dictation](https://opencognit.com/docs/en/dictation): Speak your tasks instead of typing — hold Ctrl+Space, speak, release. Recognition runs locally on your computer.
@@ -65,7 +66,7 @@ Key facts:
 ## Reference
 
 - [CLIs & accounts](https://opencognit.com/docs/en/clis): Which coding CLIs OpenCognit supports and how multiple accounts work.
-- [MCP servers](https://opencognit.com/docs/en/mcp): Which tool servers your CLIs have and which are connected right now — without typing /mcp.
+- [MCP servers](https://opencognit.com/docs/en/mcp): Which servers your CLIs have, where one is missing and how to add it with one click.
 - [Keyboard shortcuts](https://opencognit.com/docs/en/shortcuts): All shortcuts at a glance. In the app press F1 at any time.
 - [Settings](https://opencognit.com/docs/en/settings): What you can configure in OpenCognit.
 - [License & updates](https://opencognit.com/docs/en/license): Free tier, Pro license and updates.

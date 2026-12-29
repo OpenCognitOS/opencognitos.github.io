@@ -23,12 +23,12 @@ Source: https://opencognit.com/docs/en/
 
 OpenCognit brings Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Mistral Vibe, Kimi Code and Hermes into **one** desktop app. Instead of
 ten terminal windows you see every agent of every project in one grid, approve their actions with a
-click, read their changes in the built-in editor and watch live in the **Graph** (Graphify, Neurons, Layers) who is working on what.
+click, read their changes in the built-in editor and watch live in the **Graph** (Architecture, Globe, Graphify, Neurons) who is working on what.
 
 - [Getting started](https://opencognit.com/docs/en/getting-started): Install, set up your CLIs, first project.
 - [Workspaces & grid](https://opencognit.com/docs/en/workspaces): Several projects and CLIs side by side.
 - [Threads & approvals](https://opencognit.com/docs/en/threads): Conversations with visible steps and approval cards.
-- [Graph](https://opencognit.com/docs/en/kosmos): Graphify, Neurons and Layers: see live who works on what.
+- [Graph](https://opencognit.com/docs/en/kosmos): Architecture, Globe, Graphify and Neurons: see live who works on what.
 
 ## What OpenCognit is
 
@@ -42,7 +42,7 @@ click, read their changes in the built-in editor and watch live in the **Graph**
 - **Not an AI model.** The intelligence comes from your CLIs and their subscriptions.
 - **Not a cloud service.** Your code only goes to the provider of the CLI you are using — exactly as
   if you ran it yourself in a terminal.
-- **Not an autopilot.** Risky actions in threads wait for your approval.
+- **Nothing without you.** Risky actions in threads wait for your approval.
 
 ## Platforms
 
@@ -211,6 +211,10 @@ Besides **working**, **waiting for you** and **exited**:
 On the right are context, plan, browser, [access](https://opencognit.com/docs/en/threads#access-what-the-agent-has-touched), artifacts, editor,
 changes, agents, history and orchestrator. **Drag the tabs** to reorder them; the order is remembered.
 
+**Browser:** A new tab shows the pages running on your computer right now, those of this project first, with the agent
+that started them. One click opens a page. In the menu with the three dots: find on page (**Ctrl+F**), zoom (**Ctrl +** /
+**Ctrl −**, back with **Ctrl+0**) and reload without cache (**Ctrl+Shift+R**).
+
 **Agent browser:** Claude Code, Codex, Kimi Code and Gemini CLI can drive the built-in preview
 themselves — open a page, read it, click, fill in fields, take a screenshot, switch to phone view,
 read console errors. That way they check their work instead of launching their own browser. Above
@@ -287,14 +291,25 @@ Quick look too.
 
 ## Inbox
 
-In the **status bar**, the **inbox** collects everything waiting for you — across all agents of the
-project: approvals, questions, failing tests, finished rounds and reached limits. **J / K** selects,
+In the **status bar**, the **inbox** collects everything waiting for you — across all agents of all
+projects: approvals, questions, failing tests, finished rounds and reached limits. **J / K** selects,
 **Enter** handles the entry (e.g. grant an approval, “let it fix”).
+A simple question of a thread chat you answer right there, with one click. With nothing open, the inbox shows what happened last.
 
 ## Status bar
 
-The bar at the bottom always shows: branch with ahead/behind, how many agents are working, the
-inbox, limits, test status, CLI quota and the license. Every entry takes you where you handle it.
+The left of the bar shows what is going on: branch with ahead/behind and the files not committed yet, how
+many agents are working, the inbox, the autopilot with cards done and time left, local servers, limits and
+tests. The right shows the state of your computer. What has nothing to say does not appear. Every entry
+takes you where you handle it.
+
+### Local servers
+
+When an agent starts a server, **localhost** with its port stands in the bar, or their number if there are
+several. A click lists them with program, agent and how long they have been running. Click the address to
+open it in the browser on the right; **Close** ends exactly this server, the agent goes on. On Linux,
+servers whose agent you have already ended stay in sight too. Servers in Docker, in WSL and over SSH do not
+appear here.
 
 So agents don’t ask about every little thing, threads only ask for **risky** actions — see
 [Threads & approvals](https://opencognit.com/docs/en/threads).
@@ -341,6 +356,13 @@ project files and harmless commands run without asking. Then an **approval card*
 **Allow**, **Always allow** or **Deny** (with a reason). Multiple-choice questions are answered right
 in the card.
 
+When the agent wants to change a file, the card shows the change itself, with line numbers. Nothing is written before
+you allow it.
+
+While your message box is empty, the keyboard decides: **Enter** allows, **Shift+Enter** always allows it in this
+thread, **Esc** denies. If a guardrail rule asks for approval, you need **Ctrl+Enter**. For questions, the numbers **1**
+to **9** choose an answer and Enter goes on.
+
 Prefer confirming every action? Turn off **Settings → Security → “Threads: only ask for risky
 actions”**.
 
@@ -368,6 +390,11 @@ It then only stands there as a command.
 
 - **Text and steps in turn:** you see what the agent says and does in the order it happened. Once the
   answer is done, the way there folds into one line; a click opens every step.
+- **Files being written:** with Claude Code you see a file while it is being written: its name, the lines so far and the
+  last of them.
+- **Changed files** stand at the end of the answer. A click shows the lines, a click on a line opens it in the editor.
+- **Reading along:** your message moves to the top and the answer grows below it. When it gets longer than the window,
+  its beginning stays in place. **Jump to bottom** goes to the end and stays there.
 - **Charts and diagrams:** agents can put charts and Mermaid diagrams right into an answer.
 - **Pictures:** when Codex paints a picture, you first see an empty frame and then the picture large in the chat. You
   can save it, look at the prompt, or attach it to your next message with **Work on it**.
@@ -384,6 +411,14 @@ working agent, folding, interactive views and link previews on or off.
   = full size); agents that understand images get them directly.
 - **Copy and forward:** under every message you can copy the text or send it to another agent with
   **Send to agent**. Long text (e.g. pasted code) arrives there as a file instead of a wall of text.
+- **Ask about a passage:** mark text in the conversation and click **Ask about this**. The passage then stands above the
+  message box and goes along with your question.
+- **Suggested next message:** after an answer, Claude Code can put a suggestion faintly into the empty box. **Tab** takes
+  it, nothing is sent before you press Enter. It costs one small extra request per answer and can be switched off under
+  **Settings → Thread chat**.
+- **Tables:** a click on a heading sorts, a second one turns it around, a third one brings back the old order. The button
+  at the top right copies the table for a spreadsheet.
+- **Smileys:** `:D` or `:)` becomes a smiley in the conversation. The agent gets what you typed.
 - **Change a message:** hover one of your messages and click the pencil. With **From here again** the agent goes on
   from there and no longer knows what came after it. On wish the files go back to how they were before; what is
   there now is saved first. The old conversation stays: ‹ 1 / 2 › switches between the versions. This works with
@@ -398,6 +433,8 @@ working agent, folding, interactive views and link previews on or off.
 - **Prompt library:** **Ctrl+R** opens saved and earlier prompts.
 - **Usage:** tokens, cost equivalent and context usage per thread.
 - **Handoff:** hand a thread to another engine — the new agent gets a summary of the conversation.
+- **Terminal or thread chat:** the menu in the head of a session continues the same conversation in the other form, with
+  everything that is already there. This works with Claude Code.
 - **Custom instructions** apply to all threads, see [Settings](https://opencognit.com/docs/en/settings).
 
 ---
@@ -430,7 +467,7 @@ Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor and Grok — and picks by str
 encouraged: one builds, an agent from another vendor reviews.
 
 You confirm large start requests (many agents at once) beforehand. How many agents may run in total
-is set under **Settings → System**.
+is set under **Settings → General**.
 
 ## Tasks, reports and file areas
 
@@ -471,7 +508,7 @@ instead of interpreting screens.
   state: first to another account of the same CLI, otherwise to another signed-in CLI. Accounts that
   are at their limit themselves are skipped. The chat shows who took over, and the conductor sees it
   in the report. If no replacement is free, the agent waits and continues by itself once the limit
-  resets. You can turn this off under **Settings → System → Hand tasks over at the limit**.
+  resets. You can turn this off under **Settings → General → Hand tasks over at the limit**.
 - **Survives restarts.** If you restart OpenCognit, open tasks aren't lost. Waiting ones get
   delivered, and every agent continues exactly its own conversation.
 
@@ -536,6 +573,17 @@ same rules, the same checks and the same knowledge for every agent.
 The **Harness** shield in the left bar opens the overview. At the bottom of the sidebar a line shows whether there is
 something to do in the active project (● with the number of notes).
 
+## What belongs to it
+
+A harness is everything around the agent. In OpenCognit it has three parts:
+
+- **What they know:** the briefing from OpenCognit, your `AGENTS.md`, the memory of the project and the lessons from
+  earlier work.
+- **What they work with:** MCP servers give access to other programs, skills are guides for certain tasks.
+- **What they may do:** your rules check commands before they run.
+
+On top of that comes the proof of what really arrives at each CLI.
+
 ## Two layers
 
 - **Project layer: `AGENTS.md`** in the project folder. Codex, Kimi, Hermes and the other CLIs read it directly, Claude
@@ -556,12 +604,8 @@ Agents can ask at any time who else is working on what:
 
 ## The page
 
-- **Overview** — at the top what improves the grade most, below it the loop of your agents, see
-  [Overview](#overview).
-- **Instructions** — at the top **"What your agent reads at startup"**: the briefing and `AGENTS.md` with
-  their share of tokens. Below that what each CLI reads and whether it is consistent, findings for
-  `AGENTS.md`, the memory — and on the right the briefing word for word for every CLI.
-- **Lessons** — what agents have learned from mistakes in this project, see [Learn from mistakes](#learn-from-mistakes).
+- **Overview** — everything at a glance: what your agents know, what they work with, what they may do and what they have
+  learned, plus the grade. See [Overview](#overview).
 - **MCP** — the [MCP servers](https://opencognit.com/docs/en/mcp) of all CLIs, including OpenCognit's own.
 - **Skills** — the installed skills per CLI.
 - **Rules** — guardrails, checking agent commands, package guard, secret scan, test gate and "local models
@@ -571,27 +615,48 @@ Agents can ask at any time who else is working on what:
 
 ## Overview
 
-**What helps most** shows up to three points that improve your grade the most, each with the number of points and a
-button for it. **All details** unfolds every note with a **"What to do"** sentence.
+One picture shows the whole loop. **What does this do?** next to the title explains it in a small window.
 
-Below it you see the loop:
-
-- **On the left, what they are given:** briefing, `AGENTS.md`, memory, tools and rules. A click opens the details. Orange
-  means too much or a gap, red switched off, faint empty.
-- **In the middle the harness grade** from A to D, the ring shows the points out of 100. Hover over the ball to see the
-  scale and how the grade comes about.
-- **On the right, what really arrives:** your installed CLIs, each with a sign for **Rules**, **Tools** and **Guard**.
+- **On the left, what they are given:** briefing, `AGENTS.md` and memory, below them tools and skills, then the rules. A
+  click opens a field on the right with what is in it: change and save `AGENTS.md` right there, add decisions, switch rules.
+  For tools, skills and rules **Everything about it** leads to the matching tab. Orange means too much or a gap, red switched
+  off, faint empty. The bar below shows how much an agent reads at the start; what is too much turns orange.
+- **In the middle the harness grade** from A to D with the points out of 100. Hover over the ball to see the scale and
+  how the grade comes about.
+- **On the right, what really arrives:** your installed CLIs. Words say what is going on, for example "all there",
+  "partly confirmed" or which MCP server is missing, next to the button that helps: **Test**, **Add** or **Merge**.
   Beyond a certain number, CLIs that have not reported yet are folded.
-- **At the bottom the way back:** lessons that agents have learned during their work.
+- **Bottom left, what helps most:** the two points that improve your grade the most. **All details** unfolds every note
+  with a **"What to do"** sentence. **Set up everything …** does it all in one go, see
+  [Set up everything](#set-up-everything).
+- **At the bottom in the middle the way back:** [lessons](#learn-from-mistakes) that agents have learned during their work.
+  Accept or decline a proposal right there, a click on it shows all of them.
 
-While an agent works, points of light move along the lines.
+The brighter a strand, the more is confirmed. Light runs along the strands only while an agent runs in this project.
+
+## Set up everything
+
+**Set up everything …** shows what is still missing in this project. Everything is ticked, untick what you do not want:
+
+1. Create `AGENTS.md` or merge the rules of the single CLIs. **What changes** shows it file by file first.
+2. Copy missing MCP servers.
+3. Turn on the command check.
+4. Have an agent improve `AGENTS.md`: if it is almost empty, the agent writes down structure, commands and conventions. If
+   it is too long or outdated, it tidies up. Read the task first under **Agent and task**.
+5. Test the CLIs. You choose which ones.
+
+The first three steps use no quota, the last two run through your CLIs. The overview shows the progress; you can leave the
+page meanwhile. If a step fails, the others go on, and it says what went wrong.
+
+If OpenCognit does not find the test command by itself, write it into `AGENTS.md` on a line of its own:
+``Test command: `make check` ``. A single call of a known tool is allowed, without `&&` or `;`.
 
 ## Does it really arrive?
 
 The left side shows what is set up. The right side shows what has really reported back to OpenCognit. Click a CLI for the
 details: when the command check was last active and how many commands it has seen, whether the briefing and the project
-rules arrive, and whether the tools are loaded. **What it reads at the start** shows the briefing of that CLI word for
-word.
+rules arrive, and whether the tools are loaded. **What it reads at the start** shows which files that CLI
+reads and its briefing word for word.
 
 - **active** — the check has reported, with the time
 - **new version, not confirmed yet** — the CLI was updated and has not reported since
@@ -607,7 +672,7 @@ whether you trust the folder, answer it once and the test goes on.
 
 When something in your project costs an agent several tries, it can propose a **lesson**, for example: "When: running a
 single test. Then: use `npx vitest run <file>`, `npm test` takes no file name." You get a notice in the bell and decide
-in the **Lessons** tab:
+at the bottom of the overview:
 
 - **Accept** — every agent that starts afterwards gets the lesson with its briefing, whatever the CLI.
 - **Edit** — you reword it first.
@@ -642,7 +707,8 @@ If the briefing is switched off, lessons reach no agent either.
 
 Decisions that the orchestrator or you record are stored with a date in `AGENTS.md` under **Decisions** —
 every agent reads them. But what was decided yesterday can be wrong today, and agents often follow old notes
-more faithfully than the current code. That's why the **Instructions** tab checks the memory too:
+more faithfully than the current code. That's why OpenCognit checks the memory too.
+You find it on the left of the overview under **Memory**:
 
 - **Possibly outdated** — the decision names a file that changed in Git after its date (with the number of
   changes and the latest date)
@@ -667,7 +733,7 @@ a decision, it points that out instead of following the old note. Memory hygiene
 Deductions: no `AGENTS.md` −40, `AGENTS.md` too large −25/−35, rules not consistent −20, guardrails off −20, a CLI that runs unchecked −20,
 no test command −10, dead references, gaps and outdated decisions −5 each. Until a command check has reported for the first time, B is the best grade. Only CLIs installed on your machine
 count. Mark a project without tests (content, for example) under **Rules → Test gate → Not needed**, and an
-intended MCP gap under **Tools → Not needed**.
+intended MCP gap in the **MCP** tab with **Fine this way, stop reporting**.
 
 The active project's grade shows as a colored letter in the sidebar. If a project's grade drops, OpenCognit
 tells you once with **View** — it checks at startup, after every agent round and when you come back to the
@@ -676,7 +742,7 @@ window.
 ## Improve with an agent
 
 If `AGENTS.md` is too large or names files and commands that don't exist, **Improve with an agent** is
-ready, on the overview as **Have it shortened …** or **Have it corrected …**. You pick an installed agent and see the full task first: trim to under 8,000
+ready, also as a step of **Set up everything**. You pick an installed agent and see the full task first: trim to under 8,000
 characters, move details to `docs/` and link them, fix dead references, keep decisions verbatim, invent
 nothing. The agent runs as a [thread](https://opencognit.com/docs/en/threads) — you see and allow every file change first; the
 task shows up on the board and the result as a Git diff. It runs on your own subscription.
@@ -692,21 +758,15 @@ decisions. Folder trees, environment variables and deployment guides belong in `
 both read `AGENTS.md` anyway. Nothing is written until you confirm; afterwards you see the change as a
 normal git diff.
 
-## Free and Pro
-
-The page, all findings, the grade, the briefing including its per-CLI preview, lessons, memory hygiene, "Improve
-with an agent" and [autonomous mode](https://opencognit.com/docs/en/guardrails#autonomous-mode) are free. Merging, creating
-`AGENTS.md` and copying MCP servers are part of **Pro**.
-
 ---
 
 # Graph
 
 Source: https://opencognit.com/docs/en/kosmos
 
-> Six views of your project — structure, the code itself and as a globe, knowledge, tasks live and result. Each answers one question.
+> Four views of your project — structure, the code itself and as a globe, and knowledge. Each answers one question.
 
-The **Graph** shows your project and what the agents do in it. At the top you pick one of **six views**.
+The **Graph** shows your project and what the agents do in it. At the top you pick one of **four views**.
 Each answers one question and lets you act right away:
 
 | View | Question | What you do there |
@@ -715,12 +775,10 @@ Each answers one question and lets you act right away:
 | **Graphify** | What depends on what — and what does a change affect? | Find the spot, open it in the editor |
 | **Globe** | Which topics does the code have, and where are the agents? | Find a file or topic, look at connections |
 | **Neurons** | What do my agents know about the project? | Fill gaps, record decisions |
-| **Tasks** | What is happening right now, where do I need to look? | Answer, approve, rewind |
-| **Layers** | What is done — and can I trust it? | Adopt, follow up, get a review |
 
-Graphify, Neurons, Tasks and Layers share the same areas (the largest folders of the project) in the same colors. Rings, Links and
-Timeline were folded in as of 0.7.0; the Atlas was dropped in 0.19 — planning happens in the plan bar and
-on the task board. The **control room** in Neurons gives the overview.
+Graphify and Neurons share the same areas (the largest folders of the project) in the same colors. Rings, Links and
+Timeline were folded in as of 0.7.0; the Atlas was dropped in 0.19, Tasks and Layers in 0.24.1 — planning happens in
+the plan bar and on the task board, the grid shows who is working. The **control room** in Neurons gives the overview.
 
 ## Architecture
 
@@ -792,9 +850,8 @@ Your project as a glowing web: each dot a file, each line a dependency.
 - **Needs you** at the top: approvals (straight *Allow once* or *Deny*), questions, stuck CLIs, limits.
 - On the left **folders** with real line counts and the **agents** with activity, file and **task status**
   ("task t-4f2a · working / running tests / done / needs you").
-- On the right the **overview** — a click jumps there: **Tasks** (how many work, stalls), **Result**
-  (how much is verified, what is red) and **Knowledge** (gaps).
-- Below: figures, hot spot, quota forecast, log, raster and heat map.
+- On the right finished work **to review**, gaps in the **knowledge**, a jump to the task board and the quota forecast.
+- Below: every file access of the last hour, one line per agent.
 
 ### Knowledge
 
@@ -810,48 +867,6 @@ about your project:
 
 The view slows down when it is not visible and simplifies distant neurons, so it stays smooth even with
 many agents.
-
-## Tasks — live
-
-The **Tasks** view shows what every agent is doing right now, step by step, and in which folders:
-
-- Every agent has a **tile**: what it is doing, its last steps and a **border that fills up** as the task
-  progresses (estimated from its steps; done = closed and briefly bright).
-- The **areas** are on the left, **threads** in between: reads flow to the tile, edits flow back into the
-  folder, each with a small label (READ, EDIT). Fresh threads glow in the agent's color and cool down to
-  an ember over about 25 seconds — you see where work happened a moment ago.
-- **Stalls** ("last step 6 min ago"), **questions** and **approvals** stand out on the tile.
-- **Needs you** below the tiles: allow or deny guardrail holds, answer questions with Yes/No or your own
-  words — without switching to the terminal.
-- **Rewind**: drag the timeline at the bottom (or press play) and the view shows any moment of the
-  session, with markers for start, questions, approvals, test results and done. "Live" returns.
-- A click on a tile opens the agent's chat.
-
-Everything comes from your machine: sessions, event log, audit log and file accesses of the last 24 hours.
-The view only draws while something moves.
-
-Visible right away are threads, the orchestrator and **Claude Code, Codex and Gemini in the terminal**
-(via their check hook, see [Guardrails](https://opencognit.com/docs/en/guardrails)). Other CLIs in the terminal appear once
-their log is readable.
-
-## Layers — result
-
-**Layers** builds the project like a neural network: **agents** on the left, **areas** in the middle,
-the **result** on the right. Impulses run from left to right while work goes on.
-
-As soon as an agent has delivered something, the **Result** column appears on the right — per agent:
-
-- **Report** — what the agent reported, or "round done · 3 files"
-- **Tests** — green, red or running (including the app's mandatory check)
-- **Review** — a second opinion from an agent of **another vendor**: "Review by …" starts e.g. Codex for
-  what Claude built, in the same folder. The reviewer cannot change files and reports "looks good" or a
-  list of findings.
-- **Adopt**, **Follow up** (when red or with findings) and **Diff**
-
-A row only turns **gold** when the report is in, tests are not red and the review has no findings —
-what an agent merely claims does not count.
-
-The graph views draw at 30 frames per second, 8 in the background.
 
 ## Graphify — connections in the source
 
@@ -976,7 +991,7 @@ When an agent works in its own **worktree** and has committed, its tile shows **
 title and target branch prefilled, optionally as a draft. A badge then shows the CI state (running,
 green, failed); if it fails, OpenCognit tells you.
 
-- **GitHub:** through the GitHub CLI `gh` (once `gh auth login`).
+- **GitHub:** through the GitHub CLI `gh`. **Connect GitHub** in the footer sets it up and signs you in, without a terminal.
 - **GitLab:** through the GitLab CLI `glab` (once `glab auth login`, for your own servers with
   `--hostname git.company.com`). The button then reads **Create merge request** and the badge shows the
   **pipeline**. OpenCognit recognizes self-hosted GitLab servers by the `glab` login, by “gitlab” in
@@ -1664,8 +1679,8 @@ login. You choose the account when starting; when one hits its limit, OpenCognit
 
 ## Quota
 
-How much of your quota is used stands at the bottom of the window; a click on it opens all periods with
-the time left — for Claude Code from the CLI's own output; for **Codex**, **Kimi Code** (5 hours / 7 days), **Kiro** (credits) and **Grok**
+How much of your quota is used stands in the sidebar under **Harness**, with the time left. Close the card or the
+sidebar and the numbers move to the bottom of the window. They come for Claude Code from the CLI's own output; for **Codex**, **Kimi Code** (5 hours / 7 days), **Kiro** (credits) and **Grok**
 (day, week or month, depending on your plan) through each CLI's own query with your existing login.
 OpenCognit never refreshes a login.
 
@@ -1686,23 +1701,28 @@ How all CLIs get the same instructions is explained under [Harness](https://open
 
 Source: https://opencognit.com/docs/en/mcp
 
-> Which tool servers your CLIs have and which are connected right now — without typing /mcp.
+> Which servers your CLIs have, where one is missing and how to add it with one click.
 
 The MCP overview is the **MCP** tab of the [Harness](https://opencognit.com/docs/en/harness) page (shield in the left bar);
 the skills per CLI are next to it in the **Skills** tab.
 
 ## What you see
 
-One row per server, one column per CLI (every CLI except Hermes):
+One row per server. The logos are the CLIs installed on your computer: solid means the CLI has the server, pale and
+dashed means it does not. Next to them one sentence says how things stand:
 
-- **active** — connected in a running session (Kimi reports it itself, with the number of tools)
-- **set up** — it's in the CLI's configuration
-- **error** — the CLI reports that the connection fails
-- **—** — not set up for this CLI
+- **Everywhere** — nothing to do
+- **Missing in …** — stands at the top; **Add** sets it up in the other CLIs (after asking)
+- **Error in …** — the CLI reports that the connection fails (only Kimi reports this by itself at the moment)
+- **Only in …** — it contains a key, comes from a Claude plugin or applies to one project only; OpenCognit does not copy
+  such servers
+- **Fine this way** — you decided that the gap is intended
 
-Grouped by origin: **from OpenCognit** (the agent browser in every session, the conductor's tools),
-**your servers** (user and project settings) and **from plugins** (active Claude plugins). Click a
-name to see the command, the file and which session it runs in.
+A click on a server opens a field on the right: which CLI has it in which file, what it starts with, **Add** for a single
+CLI and **Fine this way, stop reporting**.
+
+Below are the servers that come with OpenCognit and often used ones to add with one click. Set up your own with
+**Add server**. The page does not show whether a server is running right now: hardly any CLI reports that.
 
 ## OpenCognit's own server
 
@@ -1718,6 +1738,8 @@ or that keeps running — it is part of the app.
   written to `~/.claude`, `~/.codex` and so on; if you start the CLI yourself in a terminal, it isn't there.
 - **Which CLIs:** in the terminal every CLI except Hermes — Claude Code, Codex, Gemini CLI, Kimi Code, OpenCode,
   Copilot CLI, Mistral Vibe, Qwen Code, Kiro, Cursor and Grok; in threads every engine.
+- **MCP version:** It speaks version 2026-07-28 (no handshake, every request stands on its own) and still the older
+  ones. Every CLI uses what it can.
 
 Its tools:
 
@@ -1739,9 +1761,8 @@ shown.**
 
 ## Copying a server
 
-If only one CLI has a server, **Add to Claude / Kimi / Codex** copies it over (after asking).
-OpenCognit adds it to Claude and Codex with their own command, to Kimi in its `mcp.json`. Servers
-with keys are not copied — set those up yourself.
+**Add** copies a server from the user settings of one CLI to the others. OpenCognit uses the CLI's own command or writes
+it into its settings file. It is available in new sessions. Servers with keys are not copied, set those up yourself.
 
 ---
 
@@ -1772,6 +1793,10 @@ Source: https://opencognit.com/docs/en/shortcuts
 |---|---|
 | Enter | Send message |
 | Shift+Enter | New line |
+| Enter / Esc (box empty) | Allow / deny an approval |
+| Shift+Enter (box empty) | Always allow it in this thread |
+| Ctrl+Enter (box empty) | Allow what a guardrail holds back |
+| 1 to 9 (box empty) | Choose the answer to a question |
 | Ctrl+R | Prompt library |
 | Ctrl+F | Search the conversation |
 | / and @ | Commands and skills, files of the project |
@@ -1806,9 +1831,9 @@ Source: https://opencognit.com/docs/en/settings
 
 Open the settings with **Ctrl+,**. Search every section at the top left.
 
-- **System** — keep the computer awake while agents work; continue by itself after the limit;
+- **General** — updates, language and look at a glance; keep the computer awake while agents work; continue by itself after the limit;
   hand tasks over to a free CLI or account at the limit; maximum number of parallel agents;
-  check for updates automatically; **keep running in the background** (see below).
+  **keep running in the background** (see below).
 - **Custom instructions** — apply to all threads and the conductor, e.g. “Answer in English”,
   “Use pnpm”, “Never push without asking”.
 - **Appearance** — five styles: “OpenCognit” (warm black, gold), “Selene” (pure black, light shows the state),
@@ -1884,9 +1909,14 @@ Source: https://opencognit.com/docs/en/license
 |---|---|---|
 | Agents at the same time | 4 | unlimited |
 | Projects | 2 | unlimited |
-| Features | all core features | all |
+| Autopilot: cards at once | 1 | up to 4 |
+| Schedule: active entries | 1 | unlimited |
+| All other features | yes | yes |
 | New versions | always | 12 months, then if you like |
 | Price | $0 | $49 one-time |
+
+No feature is locked, only the numbers are limited. An active entry is a routine that is not paused, or a one-time job
+that is still to come. Entries you created before 0.24.1 keep running.
 
 Shells in the terminal panel do not count as agents. In euro countries Pro costs €49;
 Stripe shows your local currency at checkout.
@@ -1917,7 +1947,7 @@ checked **offline** on your machine — there is no account and no sign-in.
 
 The app tells you when a new version is available; it is downloaded and installed only when you
 click. To check, the app reads a single version file from the OpenCognit server — without any
-identifier or license data. You can switch this off under **Settings → System**.
+identifier or license data. You can switch this off under **Settings → General**.
 
 ---
 
@@ -2184,7 +2214,7 @@ sends over the network:
 | Only on the Plugins page | `opencognit.com` | Fetches the signed plugin catalog and its preview images, no identifier |
 | Only for installed plugins | the hosts each plugin names | What the plugin needs for its service — shown before install, addresses of your own only after you confirm them ([Plugins](https://opencognit.com/docs/en/plugins)) |
 | Before an agent installs a package | `registry.npmjs.org`, `pypi.org` | The package name, to check whether it exists and how old it is |
-| Once a day and on “Check now” under Settings → System (off with “Check for updates automatically”) | `registry.npmjs.org` | Only the package names of Claude Code, Codex and Gemini CLI, to learn the latest version |
+| Once a day and on “Check now” under Settings → General (off with “Check for updates automatically”) | `registry.npmjs.org` | Only the package names of Claude Code, Codex and Gemini CLI, to learn the latest version |
 | Only on the Skills page | `skills.sh`, `api.github.com`, `github.com` | Your search term; installing clones the skill's repository |
 | Only when you set up dictation | `huggingface.co` | One-time download of the speech model. Recognition runs locally |
 | Only when Kimi Code is set up, every 3 minutes | Kimi's own address | Reads your quota with the login Kimi Code already uses |
