@@ -414,8 +414,8 @@ working agent, folding, interactive views and link previews on or off.
 - **Ask about a passage:** mark text in the conversation and click **Ask about this**. The passage then stands above the
   message box and goes along with your question.
 - **Suggested next message:** after an answer, Claude Code can put a suggestion faintly into the empty box. **Tab** takes
-  it, nothing is sent before you press Enter. It costs one small extra request per answer and can be switched off under
-  **Settings → Thread chat**.
+  it, nothing is sent before you press Enter. It costs one small extra request per answer, so it is off by default. Switch it on
+  under **Settings → Thread chat**.
 - **Tables:** a click on a heading sorts, a second one turns it around, a third one brings back the old order. The button
   at the top right copies the table for a spreadsheet.
 - **Smileys:** `:D` or `:)` becomes a smiley in the conversation. The agent gets what you typed.
