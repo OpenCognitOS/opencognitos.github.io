@@ -58,7 +58,7 @@ Key facts:
 - [Tasks, autopilot & schedule](https://opencognit.com/docs/en/tasks): Plan cards, let agents work them off and run them at set times, with checks and a report.
 - [Dictation](https://opencognit.com/docs/en/dictation): Speak your tasks instead of typing — hold Ctrl+Space, speak, release. Recognition runs locally on your computer.
 - [Remote control from your phone and tablet](https://opencognit.com/docs/en/remote): Follow and drive sessions on the go and approve commands — through your own tailnet.
-- [Local models](https://opencognit.com/docs/en/local-models): Codex with Ollama on your own computer — and workspaces where cloud CLIs are blocked.
+- [Local models](https://opencognit.com/docs/en/local-models): Codex and Claude Code with Ollama on your own computer — and workspaces where cloud CLIs are blocked.
 - [Artifacts](https://opencognit.com/docs/en/artifacts): Pages, reports, diagrams, images and videos from your agents in one place, with versions.
 - [Plugins](https://opencognit.com/docs/en/plugins): Extend OpenCognit — commands, task sources, notifications, themes and panels, each plugin sandboxed with visible permissions.
 - [Usage](https://opencognit.com/docs/en/usage): Tokens of every CLI, API value, subscription savings — and the export for billing.

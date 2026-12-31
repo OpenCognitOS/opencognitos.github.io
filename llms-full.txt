@@ -88,8 +88,9 @@ itself when it worked. You can run the assistant again under **Settings → Abou
 
 ### Open your first project
 
-Click **+** next to the grid, pick a project folder and a CLI — the agent starts right in that
-folder. The folder is added as a **workspace** in the sidebar.
+The start page offers two ways (keys **1** and **2**): **Open a project** takes a folder you already have, **New
+project** creates one, with a template or blank. When opening, choose folder and agent and start. The folder then
+stands in the sidebar as a **workspace**. More under [Workspaces & grid](https://opencognit.com/docs/en/workspaces#opening-a-project).
 
 ### Enter your license (optional)
 
@@ -124,16 +125,43 @@ apart by color.
 If you work with collection folders, that is folders with many projects in them, the section **Active** stands at the
 top: every project in which something is running, whatever folder it is in. The **Folders** follow below.
 
-## Starting agents
+## Opening a project
 
-- **+ next to the grid / “Add terminals”:** opens the one-page session start — pick a **preset**
-  (e.g. “Pair programming”), an **agent** card (CLIs that are not set up are greyed out), **how many**,
-  and see **“Will launch”** below (single seats and accounts can be changed), plus own worktree and
-  focus view. A new folder becomes a workspace.
+**Open a project** on the start page asks who is working on it. The project stands below the heading; click it to change
+the folder. The switch at the top right offers two ways, and the project stays chosen when you switch.
+
+**Choose the team**
+
+- **Agents on the left:** **+** and **−** set how many of each work along, up to twelve. Missing CLIs are behind
+  “… more”; a click installs them.
+- **Your window on the right:** this is how it looks after the start, as **Focus** or **Grid**. On each tile you switch
+  between **CLI** and **Thread** and pick the account if you have several.
+- **Presets for the team:** “Pair programming” and “Four-eyes review” stand above the preview. **+** saves your own
+  lineup.
+- **Own worktree per session** keeps the work of the agents apart, **Local models only** blocks cloud CLIs
+  (see [Local models](https://opencognit.com/docs/en/local-models)).
+- **Open without AI** only opens the project, without agents.
+
+**Let the orchestrator do it**
+
+Describe what should come out of it and choose which CLI leads. The [orchestrator](https://opencognit.com/docs/en/orchestrator) reads the code
+and hands out the work. **Ctrl+Enter** sends your goal. Without a goal, the empty chat opens.
+
+## Beginning a new project
+
+**New project** creates a folder. The templates are on the left: SaaS, landing page, REST API, command-line tool, browser
+extension or a blank project. On the right you see the first steps and what is ready right away: `AGENTS.md`,
+`CLAUDE.md`, `README.md`, `.gitignore` and Git. Give the project a name; **change** picks another place.
+
+The orchestrator then opens with a prepared task in the message box. You can still edit it, it is only sent when you
+press Enter.
+
+## Starting more agents
+
 - **Task bar (Ctrl+Shift+A):** one sentence is enough, see [Workflow](https://opencognit.com/docs/en/workflow).
 - **+ on a workspace:** new session in that project — as a **terminal** (the CLI as usual) or as a
   **thread** (conversation with approvals, see [Threads](https://opencognit.com/docs/en/threads)).
-- **Set up several …:** several agents at once, also with different accounts.
+- **Set up several …:** several agents at once, on the page that opens a project.
 
 ## Handing over to another CLI
 
@@ -395,6 +423,8 @@ It then only stands there as a command.
 - **Changed files** stand at the end of the answer. A click shows the lines, a click on a line opens it in the editor.
 - **Reading along:** your message moves to the top and the answer grows below it. When it gets longer than the window,
   its beginning stays in place. **Jump to bottom** goes to the end and stays there.
+- **Links:** web pages open in the browser of the app (with **Ctrl** in the browser of your system), files in the editor
+  at the line that was named.
 - **Charts and diagrams:** agents can put charts and Mermaid diagrams right into an answer.
 - **Pictures:** when Codex paints a picture, you first see an empty frame and then the picture large in the chat. You
   can save it, look at the prompt, or attach it to your next message with **Work on it**.
@@ -404,6 +434,25 @@ It then only stands there as a command.
 
 How it looks is up to you under **Settings → Thread chat**: message colour, font, size, the sign of a
 working agent, folding, interactive views and link previews on or off.
+
+## What the commands prove
+
+If the agent has run tests or other checks, the result stands below the answer: what passed, what failed and what is
+still open. It comes from the output of the commands, not from the text of the agent. A check only counts if it ran
+after the last change to the code.
+
+A command that runs longer than three seconds gets a card of its own with a button to stop it.
+
+## Cards from the app
+
+Ask the agent about your usage, for example, or for a routine. It can then put a part of the app into its answer: a draft
+of a routine, an artifact, the usage, the harness, the scorecard of the agents or Graphify. The app fills in the figures,
+not the agent. A routine only runs once you switch it on yourself.
+
+## If you are not signed in
+
+A card then appears in the conversation. **Sign in** starts the CLI's own sign-in in a terminal you can see. Your message
+waits meanwhile and is sent by itself afterwards. OpenCognit stores no passwords or keys.
 
 ## Working in a thread
 
@@ -425,7 +474,8 @@ working agent, folding, interactive views and link previews on or off.
   Claude Code.
 - **Name files:** **@** opens the files of the project. Changed files are marked.
 - **Commands:** **/** opens the menu. The commands of OpenCognit come first (for example `/new`, `/search`,
-  `/context`, `/access`, `/handoff`), then the commands and skills of the CLI.
+  `/context`, `/access`, `/handoff`), then the commands and skills of the CLI. Answers to
+  commands such as `/context` appear as a card. If the CLI does not know a command, the box asks once before sending it.
 - **Waiting messages:** what you write while the agent works waits above the input. You can change it, move it to
   the front or remove it. With Claude Code, **Give it now** hands it over in the middle of the work.
 - **Subagents** stand in the conversation: you see live what each one is doing, and its result in the end.
@@ -1265,10 +1315,10 @@ conversation, see [History on the computer](https://opencognit.com/docs/en/works
 
 Source: https://opencognit.com/docs/en/local-models
 
-> Codex with Ollama on your own computer — and workspaces where cloud CLIs are blocked.
+> Codex and Claude Code with Ollama on your own computer — and workspaces where cloud CLIs are blocked.
 
 Some code must not go to a cloud provider — client projects with strict rules, for example. For that
-there are workspaces with **“Local models only”**: Codex works with a model on your computer there,
+there are workspaces with **“Local models only”**: Codex or Claude Code works with a model on your computer there,
 and every cloud CLI is blocked.
 
 ## Requirements
@@ -1281,7 +1331,7 @@ and every cloud CLI is blocked.
 
 - **In the project details:** right-click the workspace, **Edit details**, switch **Local models
   only**. The plus menu then shows whether Ollama is running and how many models it has.
-- **When setting up (“New sessions”):** tick **Local models only (Ollama)** and pick the **model**
+- **When opening a project:** switch on **Local models only (Ollama)** and pick the **model**
   below (or “Codex decides”). Starting sets the workspace to “local only”.
 
 The workspace then carries the **local** badge in the sidebar.
@@ -1290,8 +1340,9 @@ The workspace then carries the **local** badge in the sidebar.
 
 - **Codex** starts as **Codex local (Ollama)** — with `--oss` and the chosen model. OpenCognit creates
   one local Codex per model; your regular Codex in other workspaces stays as it is.
-- **Blocked** are Claude Code, Gemini CLI, Kimi Code, Hermes, Codex without Ollama, threads and the
-  orchestrator — on every way to start: plus menu, “New sessions”, variants, handover, board and the
+- **Claude Code** starts as **Claude Code local (Ollama)**, also with a model on your computer.
+- **Blocked** are all other CLIs, Codex and Claude Code without Ollama, threads and the
+  orchestrator — on every way to start: plus menu, opening a project, variants, handover, board and the
   restore after a restart.
 - **Allowed** is the plain shell (“Terminal only”) — it is not an AI agent.
 - In [usage](https://opencognit.com/docs/en/usage), local models count as €0 and show up as **processed locally**.
